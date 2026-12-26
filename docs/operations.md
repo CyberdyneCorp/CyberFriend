@@ -834,8 +834,11 @@ and the rest of CyberWealth works as before.
 
 - **At rest.** One row per person in `person_secret` (migration 0037):
   AES-GCM ciphertext under `PERSONAL_SECRETS_KEY`, with
-  `person_secret:<person id>:cyberwealth` as associated data (a row copied onto
-  another person does not decrypt), and the last four characters in the clear.
+  `person_secret:<person id>:cyberwealth:<server address>` as associated data (a
+  row copied onto another person does not decrypt, nor does any key after
+  `cyberwealth` is pointed at another scheme, host or port), and the last four
+  characters in the clear. Moving CyberWealth therefore disconnects everyone
+  until they send their key again; changing only the path does not.
   The key is never logged, never shown back (replies and `/privacy` give the
   last four characters), and never reaches a model, a trace or memory: a
   message carrying `cwk_` is answered before the answer path. Rotating

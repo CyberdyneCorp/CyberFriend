@@ -609,6 +609,10 @@ UNSCOPED: dict[str, str] = {
         "returns one ciphertext, but only the requester's own: keyed on their "
         "platform identity in the WHERE clause, for the bearer of their own call"
     ),
+    "personal_keys_sql.RESEAL_KEY": (
+        "write; the same key sealed with its server's address, keyed on the person, "
+        "the kind and the ciphertext just read for its owner's call. Returns no row"
+    ),
     "personal_keys_sql.HELD_KEY_OF_REQUESTER": (
         "the last four characters and date of the requester's own key, keyed on "
         "their platform identity in the WHERE clause. Never the ciphertext"

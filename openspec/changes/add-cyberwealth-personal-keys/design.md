@@ -39,8 +39,15 @@ key retracts the stored message.
 `(person_id, kind)`, `kind IN ('cyberwealth')`. Connecting again replaces the
 row. The adapter seals with AES-GCM (the `TokenCipher` the admin console uses
 for tokens) under `PERSONAL_SECRETS_KEY`; associated data
-`person_secret:<person id>:<kind>`, so a ciphertext copied to another row does
-not open. A row that does not decrypt (rotated key, tampering) reads as no key
+`person_secret:<person id>:<kind>:<server address>`, so a ciphertext copied to
+another row does not open, and neither does any key once the `cyberwealth`
+server is configured at another scheme, host or port: a person gave the key to
+one service, and an admin session must not be enough to have it sent to
+another. The address is part of the seal rather than a column, so no migration
+is needed and it cannot be edited apart from the key. Keys sealed without it
+(before this, or while no server was configured) are sealed again on first
+use; until then they follow the configured address, as they always did. A row
+that does not decrypt (moved server, rotated key, tampering) reads as no key
 and logs an error; nothing is sent. `PERSONAL_SECRETS_KEY` is read by the bot
 alone and declared on its service in compose; Coolify injects every variable
 into every service, so nothing here assumes other processes lack it: only the
@@ -95,6 +102,9 @@ as 0.
 - A person who asks about their finances without a key gets an answer without
   that data and no hint in the answer; they learn of `/connect` from the
   capabilities reply and the docs (non-goal above).
-- Rotating `PERSONAL_SECRETS_KEY` silently disconnects everyone.
+- Rotating `PERSONAL_SECRETS_KEY`, or moving CyberWealth to another host,
+  silently disconnects everyone.
+- A release from before the address was sealed in cannot open the keys this one
+  has bound: after a rollback their owners connect again.
 - `mentions_key` withholds any channel message containing `cwk_`, including one
   that only talks about the prefix.

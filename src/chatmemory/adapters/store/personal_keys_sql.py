@@ -40,6 +40,13 @@ WHERE s.{_REQUESTER.strip()}
   AND NOT EXISTS (SELECT 1 FROM person_opt_out o WHERE o.person_id = s.person_id)
 """)
 
+#: The same key under another seal. Keyed on the ciphertext that was opened, so
+#: a key replaced or forgotten in between is left as it is.
+RESEAL_KEY = text("""
+UPDATE person_secret SET ciphertext = :bound
+WHERE person_id = :person_id AND kind = :kind AND ciphertext = :sealed
+""")
+
 FORGET_ALL_KEYS = text(f"""
 DELETE FROM person_secret WHERE {_REQUESTER}
 """)

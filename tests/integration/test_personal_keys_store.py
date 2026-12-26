@@ -33,8 +33,13 @@ SECRETS_KEY = "A" * 43 + "="
 ROTATED = "B" * 43 + "="
 
 
-def store(engine: AsyncEngine, secrets_key: str = SECRETS_KEY) -> PostgresPersonalKeyStore:
-    return PostgresPersonalKeyStore(engine, secrets_cipher(secrets_key))
+HERE, ELSEWHERE = "https://cyberwealth.example:443", "https://attacker.example:443"
+
+
+def store(
+    engine: AsyncEngine, secrets_key: str = SECRETS_KEY, address: str | None = HERE
+) -> PostgresPersonalKeyStore:
+    return PostgresPersonalKeyStore(engine, secrets_cipher(secrets_key), address)
 
 
 async def person_id(engine: AsyncEngine, person: PersonRef) -> int:
@@ -98,6 +103,47 @@ async def test_a_ciphertext_moved_to_another_person_does_not_open(clean: AsyncEn
 async def test_a_rotated_secrets_key_reads_no_key(clean: AsyncEngine) -> None:
     await store(clean).save(ALICE, CYBERWEALTH, KEY)
     assert await store(clean, ROTATED).key_for(ALICE, CYBERWEALTH) is None
+
+
+async def test_a_key_is_not_opened_for_a_server_at_another_address(clean: AsyncEngine) -> None:
+    """An admin who points `cyberwealth` elsewhere does not get people's keys there.
+
+    Moving it back makes them usable again: nothing was rewritten meanwhile.
+    """
+    await store(clean).save(ALICE, CYBERWEALTH, KEY)
+    before = await rows(clean)
+
+    assert await store(clean, address=ELSEWHERE).key_for(ALICE, CYBERWEALTH) is None
+    assert await store(clean, address=None).key_for(ALICE, CYBERWEALTH) is None
+
+    assert await rows(clean) == before
+    assert await store(clean).key_for(ALICE, CYBERWEALTH) == KEY
+
+
+async def test_a_key_saved_without_an_address_is_bound_by_its_first_use(
+    clean: AsyncEngine,
+) -> None:
+    """Keys from before the address was sealed in keep working, and only here."""
+    await store(clean, address=None).save(ALICE, CYBERWEALTH, KEY)
+    [(_, _, unbound, _)] = await rows(clean)
+
+    assert await store(clean).key_for(ALICE, CYBERWEALTH) == KEY
+
+    [(_, _, bound, last4)] = await rows(clean)
+    assert bound != unbound and last4 == KEY[-4:]
+    assert await store(clean).key_for(ALICE, CYBERWEALTH) == KEY
+    assert await store(clean, address=ELSEWHERE).key_for(ALICE, CYBERWEALTH) is None
+
+
+async def test_binding_leaves_a_key_replaced_meanwhile_alone(clean: AsyncEngine) -> None:
+    keys = store(clean)
+    await store(clean, address=None).save(ALICE, CYBERWEALTH, KEY)
+    [(person, _, unbound, _)] = await rows(clean)
+    await keys.save(ALICE, CYBERWEALTH, OTHER_KEY)
+
+    await keys._bind(person, CYBERWEALTH, unbound, KEY)  # noqa: SLF001 - the losing order
+
+    assert await keys.key_for(ALICE, CYBERWEALTH) == OTHER_KEY
 
 
 async def test_forget_deletes_only_the_askers_key(clean: AsyncEngine) -> None:
