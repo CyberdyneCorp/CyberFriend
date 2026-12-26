@@ -43,7 +43,7 @@ NOW = datetime(2026, 9, 18, 12, 0, tzinfo=UTC)
 LEO = PersonRef("discord", 7)
 BRUNO = PersonRef("discord", 9)
 WALLET = "0xdd8a0000000000000000000000000000000063d6"
-TYPED = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+TYPED = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
 
 
 def health(threshold: str = "1.3", **changes: Any) -> NewAlert:

@@ -91,7 +91,7 @@ def service(store: FakeStore) -> FeatureRequestService:
         ("leo (at) gmail (dot) com", ContactKind.EMAIL),
         ("fullwidth leo＠gmail.com", ContactKind.EMAIL),
         ("call +５５ １１ ９８７６５-４３２１", ContactKind.PHONE),
-        ("contact me on telegram @leoaraujo", ContactKind.CONTACT),
+        ("contact me on telegram @leomoreira", ContactKind.CONTACT),
         ("add me on discord leo#1234", ContactKind.CONTACT),
     ],
 )

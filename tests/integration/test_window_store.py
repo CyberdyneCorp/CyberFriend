@@ -507,7 +507,7 @@ async def test_a_rebuilt_window_keeps_the_author_name(clean: AsyncEngine) -> Non
             author=PersonRef("discord", 713763086305329162),
             content="the espresso machine is broken",
             created_at=datetime(2026, 9, 15, tzinfo=UTC),
-            author_display="leonardoaraujos",
+            author_display="leonardomoreira",
         )
     ])
 
@@ -523,5 +523,5 @@ async def test_a_rebuilt_window_keeps_the_author_name(clean: AsyncEngine) -> Non
         )
         window_text = rows.scalar_one()
 
-    assert "leonardoaraujos:" in window_text
+    assert "leonardomoreira:" in window_text
     assert "713763086305329162" not in window_text, "account id back in window text"

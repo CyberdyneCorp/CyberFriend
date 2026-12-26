@@ -27,7 +27,7 @@ from tests.unit.test_wallet_routing import (
     service,
 )
 
-ADDRESS = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+ADDRESS = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 SAVED = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68"
 
 
@@ -178,7 +178,7 @@ async def test_without_any_wallet_an_address_is_asked_for() -> None:
 # --- follow-ups ----------------------------------------------------------------
 #
 # Regression, from production. After "Que posicoes no Uniswap temos nesse
-# endereco : 0xB26B…", the follow-up "Show me details of the Uniswap v4 open
+# endereco : 0xa11C…", the follow-up "Show me details of the Uniswap v4 open
 # position" named no address and no "my", went to the corpus, and was answered
 # from a colleague's message linking a *different* position.
 

@@ -37,7 +37,7 @@ ISSUER = "https://auth.example.com"
 TOKEN_URL = f"{ISSUER}/oauth/token"
 PROVISION_URL = f"{ISSUER}/api/v1/users/provision"
 CLIENT = ProvisioningClient(issuer=ISSUER, client_id="cf-provision", client_secret="s3cret")
-REQUEST = ProvisioningRequest(email="leo@example.com", name="Leo Araujo", locale="pt-BR")
+REQUEST = ProvisioningRequest(email="leo@example.com", name="Leo Moreira", locale="pt-BR")
 
 
 @dataclass
@@ -125,7 +125,7 @@ async def test_202_is_accepted_and_only_email_name_and_locale_are_sent() -> None
     (sent,) = fake.provisions
     assert json.loads(sent.content) == {
         "email": "leo@example.com",
-        "name": "Leo Araujo",
+        "name": "Leo Moreira",
         "locale": "pt-BR",
     }
     assert sent.headers["Authorization"] == "Bearer tok-1"
@@ -335,7 +335,7 @@ async def test_nothing_personal_or_secret_is_logged() -> None:
         await provisioner(fake).request_account(REQUEST)
 
     written = json.dumps(logs, default=str)
-    for value in ("leo@example.com", "Leo Araujo", "s3cret", "tok-1"):
+    for value in ("leo@example.com", "Leo Moreira", "s3cret", "tok-1"):
         assert value not in written
     assert "s3cret" not in repr(CLIENT)
 

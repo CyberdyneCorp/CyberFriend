@@ -226,7 +226,7 @@ def test_real_names_are_accepted(name: str) -> None:
 
 
 def test_a_name_is_collapsed_to_one_line() -> None:
-    assert PersonalFact(FactKind.PREFERRED_NAME, "  Leo \n  Araujo ").value == "Leo Araujo"
+    assert PersonalFact(FactKind.PREFERRED_NAME, "  Leo \n  Moreira ").value == "Leo Moreira"
 
 
 def test_a_name_is_bounded() -> None:

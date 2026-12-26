@@ -150,7 +150,7 @@ async def test_consent_link_user_area_and_delete_everything(both: Both) -> None:
         assert both.fake.authorizations[-1]["prompt"] == "login"
 
         [notice] = (await _announce(bot)).sent
-        assert r"l\*\*\*@gmail.com" in notice.text and "Not you?" in notice.text
+        assert r"l\*\*\*@example.com" in notice.text and "Not you?" in notice.text
         assert [label for label, _ in notice.buttons] == ["Unlink"]
         assert (await _announce(bot)).sent == (), "announced once"
 

@@ -35,7 +35,7 @@ from tests.e2e.harness.discord_wire import (
 from tests.e2e.harness.model import UnscriptedCall
 from tests.e2e.harness.web import INFURA_HOSTS, FakeWeb, NetworkCanary, UnexpectedEgress
 
-WALLET = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+WALLET = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 
 ROOT = Path(__file__).resolve().parents[2]
 

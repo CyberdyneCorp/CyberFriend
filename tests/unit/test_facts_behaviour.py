@@ -480,7 +480,7 @@ async def test_facts_reach_the_prompt_fenced_and_contact_details_only_in_a_dm(
     await store.set_fact(LEO, PersonalFact(FactKind.PREFERRED_NAME, "Leo"))
     await store.set_fact(LEO, PersonalFact(FactKind.PREFERRED_LANGUAGE, "Portuguese"))
     await store.set_fact(LEO, PersonalFact(FactKind.EMAIL, EMAIL))
-    await store.set_fact(LEO, PersonalFact(FactKind.PHONE, "+55 21 98070 3795"))
+    await store.set_fact(LEO, PersonalFact(FactKind.PHONE, "+55 21 99999 0123"))
 
     await reply(service, request_for("what was decided about the deploy?"))
 
@@ -491,7 +491,7 @@ async def test_facts_reach_the_prompt_fenced_and_contact_details_only_in_a_dm(
     assert block["preferred_name"] == "Leo"
     assert block["preferred_language"] == "Portuguese"
     assert (EMAIL in user) is contact_shown
-    assert ("+55 21 98070 3795" in user) is contact_shown
+    assert ("+55 21 99999 0123" in user) is contact_shown
     assert EMAIL not in system
     # Out of band for one answer only: nothing lingers for the next asker.
     assert current_facts() is None

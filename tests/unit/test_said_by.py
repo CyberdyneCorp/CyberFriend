@@ -200,7 +200,7 @@ def test_a_first_name_matches_everyone_who_has_it_accents_aside() -> None:
 
 
 def test_a_prefix_and_a_surname_match() -> None:
-    leo = PersonCandidate(PersonRef("discord", 41), "Leonardo Araujo")
+    leo = PersonCandidate(PersonRef("discord", 41), "Leonardo Moreira")
     assert matching("Leo", [leo, ANA], 6) == [leo]
     assert matching("Souza", [leo, ANA], 6) == [ANA]
     assert matching("L", [leo], 6) == [], "one letter matches half the server"

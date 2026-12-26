@@ -248,7 +248,7 @@ _MONTHS = {
 }
 _NUMERIC_DATE = re.compile(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})")
 _ISO_DATE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
-# "21 de junho de 1981", "21 June 1981", "June 21 1981", "June 21st, 1981".
+# "17 de julho de 1990", "17 July 1990", "July 17 1990", "July 17th, 1990".
 _DAY_MONTH_YEAR = re.compile(
     r"(\d{1,2})(?:st|nd|rd|th|º)?\s+(?:de\s+|of\s+)?([a-zç]+)\.?,?\s+(?:de\s+)?(\d{4})"
 )
@@ -270,11 +270,11 @@ def _date_parts(text: str) -> tuple[int, int, int] | None:
 
 
 def _normalise_birth_date(value: str) -> str:
-    """An ISO date (`1981-06-21`) from the ways people write one.
+    """An ISO date (`1990-07-17`) from the ways people write one.
 
-    Day first for `21/06/1981`, as Brazil and most of the world write it; the
+    Day first for `17/07/1990`, as Brazil and most of the world write it; the
     month-first reading is tried only when day-first is impossible
-    (`06/21/1981`). A date in the future, or before 1900, is refused: it is a
+    (`07/17/1990`). A date in the future, or before 1900, is refused: it is a
     typo, not a birthday.
     """
     text = _collapse(value).lower()

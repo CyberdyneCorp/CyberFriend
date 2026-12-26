@@ -39,7 +39,7 @@ pytestmark = [
 
 ALICE = PersonRef("discord", 9001)
 WALLET = "0xDD8aC30cb0a219AF4963eAB5e30ED065b5E63d68"
-OTHER = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+OTHER = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 
 
 async def ask(question: str, tool: str, arguments: Mapping[str, object]) -> InvocationOutcome:

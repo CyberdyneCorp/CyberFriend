@@ -202,20 +202,20 @@ Tell it yourself, in your own message. It never learns these from a channel.
 
 | | |
 |---|---|
-| Full name | `my name is Leonardo Araujo` |
+| Full name | `my name is Leonardo Moreira` |
 | Preferred name | `call me Leo` |
 | Email | `my email is leo@example.com` |
 | Phone | `my phone is +55 11 99999 1234` |
 | Home address | `I live in …` / `moro em …` |
-| Birth date | `I was born on 21/06/1981` / `nasci em 21 de junho de 1981` |
+| Birth date | `I was born on 17/07/1990` / `nasci em 17 de julho de 1990` |
 | Preferred language | `reply to me in Portuguese` |
 | Preferred currency | `my currency is euro` / `prefiro ver em reais` / `moeda preferida: BRL` |
 | Ethereum wallets (up to 5) | `my wallet is 0x…` |
 | Bitcoin wallets (up to 5) | `my btc wallet is bc1…` |
 | CyberWealth key (DM only) | `minha chave do cyberwealth é cwk_live_…` (or `/connect`) |
 
-You can give several at once — *"me chamo Leonardo Araujo dos Santos, pode me
-chamar de Leo, nasci em 21/06/1981, meu telefone é …, moro em …, minha carteira
+You can give several at once — *"me chamo Leonardo Moreira dos Anjos, pode me
+chamar de Leo, nasci em 17/07/1990, meu telefone é …, moro em …, minha carteira
 é 0x…, meu email …"* — and the reply lists what was saved and what was not. An
 age is not kept: it follows from the birth date. "My name is" with one word is
 the name you're called by; with more, it is your full name. Common typos

@@ -3,7 +3,7 @@
     Guarde na sua memoria que eu quero os meus valores em reais brasileiro
     Oque vide sabe sobre mim ?
     Você sabe qual é a moeda do meu país ?
-    verifique as pools de liquidez nesta wallet 0xB26B…45e0
+    verifique as pools de liquidez nesta wallet 0xa11C…75e0
     ... -> "Qual carteira?"
     A carteira que eu acabei de passar
 
@@ -29,7 +29,7 @@ from chatmemory.app.routing_crypto import CryptoRoute, crypto_route
 from chatmemory.domain.currency import currency_code
 from chatmemory.ports.facts import FactKind, PersonalFacts
 
-WALLET = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+WALLET = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 OTHER = "0xD5C95aF87F6e1E83507AC96b2eE4484B9AFEbDd5"
 POOLS = f"verifique as pools de liquidez nesta wallet {WALLET}"
 

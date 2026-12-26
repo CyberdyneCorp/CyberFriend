@@ -13,25 +13,25 @@ from chatmemory.adapters.discord.source import RawMessage, is_ingestable, to_mes
 from tests.e2e.harness.conversation import E2EBot
 
 INTRODUCTION = (
-    "Oi Me chamo Leonardo Araujo dos Santos pode me Chamar de Leo, tenho 45 anos "
-    "nasci em 21/06/1981 meu telefone e +5521980703795 morro no Rio de Janeiro "
-    "Brasil, Vargem Grande minha walet e 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0 "
-    "meu email leonardoaraujo.santos@gmail.com"
+    "Oi Me chamo Leonardo Moreira dos Anjos pode me Chamar de Leo, tenho 36 anos "
+    "nasci em 17/07/1990 meu telefone e +5521999990123 morro no Rio de Janeiro "
+    "Brasil, Campo Belo minha walet e 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0 "
+    "meu email leo.moreira@example.com"
 )
-WALLET = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
-EMAIL = "leonardoaraujo.santos@gmail.com"
-PHONE = "+5521980703795"
-ADDRESS = "Rio de Janeiro Brasil, Vargem Grande"
+WALLET = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
+EMAIL = "leo.moreira@example.com"
+PHONE = "+5521999990123"
+ADDRESS = "Rio de Janeiro Brasil, Campo Belo"
 STORED = [
-    ("full_name", "Leonardo Araujo dos Santos"),
+    ("full_name", "Leonardo Moreira dos Anjos"),
     ("preferred_name", "Leo"),
-    ("birth_date", "1981-06-21"),
+    ("birth_date", "1990-07-17"),
     ("phone", PHONE),
     ("home_address", ADDRESS),
     ("eth_wallet", WALLET),
     ("email", EMAIL),
 ]
-PRIVATE = ("980703795", "Vargem", "1981", "junho", WALLET, EMAIL)
+PRIVATE = ("999990123", "Campo Belo", "1990", "julho", WALLET, EMAIL)
 
 
 async def test_the_production_introduction_in_a_dm_stores_every_fact(bot: E2EBot) -> None:
@@ -43,9 +43,9 @@ async def test_the_production_introduction_in_a_dm_stores_every_fact(bot: E2EBot
     assert not turn.searched, "the introduction was answered from the corpus"
     assert turn.text.splitlines() == [
         "Aqui está o que salvei:",
-        "✓ Nome completo: **Leonardo Araujo dos Santos**",
+        "✓ Nome completo: **Leonardo Moreira dos Anjos**",
         "✓ Nome preferido: **Leo**",
-        "✓ Data de nascimento: **21 de junho de 1981**",
+        "✓ Data de nascimento: **17 de julho de 1990**",
         f"✓ Telefone: **{PHONE}**",
         f"✓ Endereço: **{ADDRESS}**",
         f"✓ Carteira Ethereum: **{WALLET}**",
@@ -67,7 +67,7 @@ async def test_what_do_you_know_about_me_lists_everything_in_a_dm(bot: E2EBot) -
 
     assert turn.text.startswith("Aqui está o que você me pediu para guardar:")
     for shown in (
-        "Leonardo Araujo dos Santos", "**Leo**", "21 de junho de 1981", PHONE, ADDRESS,
+        "Leonardo Moreira dos Anjos", "**Leo**", "17 de julho de 1990", PHONE, ADDRESS,
         WALLET, "0xd8da6bf26964af9d7eed9e03e53415d37aa96045", EMAIL,
     ):
         assert shown in turn.text
@@ -84,7 +84,7 @@ async def test_in_a_channel_it_is_stored_but_nothing_private_is_shown(bot: E2EBo
         assert private not in turn.text
     for hidden in ("Telefone", "Endereço", "Data de nascimento", "Carteira Ethereum", "E-mail"):
         assert f"✓ {hidden}: salvo (mostrado só em mensagem direta)" in turn.text
-    assert "Leonardo Araujo dos Santos" in turn.text
+    assert "Leonardo Moreira dos Anjos" in turn.text
 
     shown = await bot.channel("general", leo).say("o que você sabe sobre mim?")
     for private in PRIVATE:

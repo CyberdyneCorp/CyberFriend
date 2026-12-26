@@ -76,7 +76,7 @@ async def test_consent_in_a_dm_sends_only_name_email_and_language(
     [note] = [s for s in asked.sent if not bot.discord.is_dm(s.channel_id)]
     assert note.ephemeral and "mensagem direta" in note.text
     [consent] = _dm(bot, asked.sent)
-    assert "• Nome: Leonardo Araujo dos Santos" in consent.text
+    assert "• Nome: Leonardo Moreira dos Anjos" in consent.text
     assert f"• Email: {EMAIL}" in consent.text
     assert "• Idioma: português" in consent.text
     assert "**não** é apagada" in consent.text and "convite" in consent.text
@@ -91,7 +91,7 @@ async def test_consent_in_a_dm_sends_only_name_email_and_language(
     confirmed = await dm.press(consent, "Confirmar")
 
     assert provisioner.requests == [
-        ProvisioningRequest(email=EMAIL, name="Leonardo Araujo dos Santos", locale="pt-BR")
+        ProvisioningRequest(email=EMAIL, name="Leonardo Moreira dos Anjos", locale="pt-BR")
     ]
     [reply] = [s for s in confirmed.sent if s.buttons]
     assert reply.text.startswith("Se este endereço ainda não tiver uma conta CyberdyneAuth")

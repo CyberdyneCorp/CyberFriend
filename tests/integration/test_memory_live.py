@@ -12,7 +12,10 @@ Everything between them is what production runs.
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+
 import pytest
+import pytest_asyncio
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
@@ -32,6 +35,20 @@ pytestmark = pytest.mark.asyncio
 
 GENERAL, LEADERSHIP = 600, 601
 LEAD, STAFF = 21, 22
+
+
+#: Every process a test started, so its background summaries can be waited for.
+STARTED: list[Conversations] = []
+
+
+@pytest_asyncio.fixture
+async def clean(clean: AsyncEngine) -> AsyncIterator[AsyncEngine]:
+    """A summary still running when its test ends keeps a transaction open, and
+    the next test's TRUNCATE waits for it forever."""
+    STARTED.clear()
+    yield clean
+    for memory in STARTED:
+        await memory.drain()
 
 
 def ch(cid: int) -> ChannelRef:
@@ -84,6 +101,7 @@ def process(
         ConversationSummariser(store, model or SummaryModel(), rule),  # type: ignore[arg-type]
         rule,
     )
+    STARTED.append(memory)
     answers = Answers()
     asks = AskService(
         acl=DiscordAclResolver(fake, indexed),

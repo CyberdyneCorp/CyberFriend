@@ -7,12 +7,12 @@ a birth date as an ISO date parsed from the common written forms, and SHALL
 refuse an impossible, pre-1900 or future birth date.
 
 #### Scenario: Where somebody lives
-- WHEN someone writes "moro no Rio de Janeiro Brasil, Vargem Grande"
-- THEN "Rio de Janeiro Brasil, Vargem Grande" SHALL be stored as their home address
+- WHEN someone writes "moro no Rio de Janeiro Brasil, Campo Belo"
+- THEN "Rio de Janeiro Brasil, Campo Belo" SHALL be stored as their home address
 
 #### Scenario: A written birth date
-- WHEN someone writes "nasci em 21/06/1981" or "I was born on June 21 1981"
-- THEN 1981-06-21 SHALL be stored as their birth date
+- WHEN someone writes "nasci em 17/07/1990" or "I was born on July 17 1990"
+- THEN 1990-07-17 SHALL be stored as their birth date
 
 #### Scenario: A birthplace is not a birth date
 - WHEN someone writes "nasci em São Paulo" or "I was born in London"
@@ -44,7 +44,7 @@ The system SHALL NOT store an age, and SHALL say so in the reply to an
 introduction, explaining that it follows from the birth date when one was given.
 
 #### Scenario: Age beside a birth date
-- WHEN an introduction says "tenho 45 anos" and gives a birth date
+- WHEN an introduction says "tenho 36 anos" and gives a birth date
 - THEN the reply SHALL say the age is not kept because it follows from the birth date
 
 ### Requirement: An introduction saves every fact it states, with typos
@@ -54,10 +54,10 @@ followed by further words, a wallet is spelled "walet", "morro" is written for
 "moro", or an email, phone or wallet is given without "é"/"is".
 
 #### Scenario: The production introduction
-- WHEN a DM reads "Oi Me chamo Leonardo Araujo dos Santos pode me Chamar de
-  Leo, tenho 45 anos nasci em 21/06/1981 meu telefone e +5521980703795 morro
-  no Rio de Janeiro Brasil, Vargem Grande minha walet e 0xB26B…75e0 meu email
-  leonardoaraujo.santos@gmail.com"
+- WHEN a DM reads "Oi Me chamo Leonardo Moreira dos Anjos pode me Chamar de
+  Leo, tenho 36 anos nasci em 17/07/1990 meu telefone e +5521999990123 morro
+  no Rio de Janeiro Brasil, Campo Belo minha walet e 0xa11C…75e0 meu email
+  leo.moreira@example.com"
 - THEN the full name, preferred name "Leo", phone, home address, birth date,
   Ethereum wallet and email SHALL all be stored
 - AND the reply SHALL list each saved item in Portuguese
