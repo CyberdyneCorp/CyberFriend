@@ -25,6 +25,7 @@ from openai import APIError, AsyncOpenAI, BadRequestError, RateLimitError
 from openai.types.chat import ChatCompletionMessageParam
 from openai.types.shared_params import ResponseFormatJSONObject, ResponseFormatJSONSchema
 
+from chatmemory.adapters.llm.models import reasoning_effort
 from chatmemory.app.asks.model import AskCandidate, Extraction
 from chatmemory.app.asks.prompt import (
     OUTPUT_SCHEMA,
@@ -66,7 +67,7 @@ class ExtractorConfig:
     base_url: str
     # The cheap model: extraction runs over traffic, not over questions, so a
     # frontier model here is a standing bill nobody asked for.
-    model: str = "gpt-4o-mini"
+    model: str = "gpt-6-luna"
     max_retries: int = 3
     # Deterministic by default. Two runs over the same message disagreeing
     # about whether somebody owes something is worse than either answer.
@@ -139,6 +140,7 @@ class OpenAICompatibleAskExtractor:
         response = await self._client.chat.completions.create(
             model=self._config.model,
             temperature=self._config.temperature,
+            reasoning_effort=reasoning_effort(self._config.model),
             # Cast at the boundary rather than widening the SDK's parameter
             # types. The schema is built as plain data in the app layer, which
             # must not import the SDK to describe it.

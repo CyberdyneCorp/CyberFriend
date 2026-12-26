@@ -102,7 +102,7 @@ async def test_a_portuguese_voice_question_is_answered_as_if_typed(voice_bot: E2
     assert "-# O que Leo disse sobre o deploy" in turn.text
     assert IN_WEEK in turn.text
     [request] = transcription.requests
-    assert OGG in request.content and b"gpt-4o-mini-transcribe" in request.content
+    assert OGG in request.content and b"gpt-transcribe" in request.content
     assert request.headers["authorization"] == "Bearer e2e-media"
     # The transcript is remembered as the question; the audio is nowhere.
     [remembered] = await dm.memory_turns()

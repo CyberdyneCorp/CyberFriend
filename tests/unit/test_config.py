@@ -122,7 +122,7 @@ def test_a_blank_optional_setting_falls_back_to_its_default(
 
     settings = Settings(_env_file=None)  # type: ignore[call-arg]
     assert settings.window_max_messages == 10
-    assert settings.chat_model == "gpt-4o"
+    assert settings.chat_model == "gpt-6-luna"
     assert settings.indexed_channel_ids == frozenset()
 
 

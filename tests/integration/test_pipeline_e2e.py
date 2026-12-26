@@ -72,7 +72,7 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 DIMS = 1536
 # The cheap handle: this file asks real questions, and the stages it reaches
 # need schema-constrained output rather than a frontier model.
-CHAT_MODEL = "gpt-4o-mini"
+CHAT_MODEL = "gpt-6-luna"
 
 # One conversation per channel, worded so that the questions asked below share
 # no significant word with either. Retrieval therefore has to match on meaning
