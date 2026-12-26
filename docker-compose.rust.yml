@@ -1,0 +1,33 @@
+# Runs the services of docker-compose.yml from the Rust server. Everything not named here, the
+# environment above all, stays as it is there:
+#   docker compose -f docker-compose.yml -f docker-compose.rust.yml up -d --build
+#
+# Stop the Python services first: two processes with one bot token ingest everything twice.
+x-server: &server
+  context: .
+  dockerfile: cyberfriend-server/Dockerfile
+
+services:
+  migrate:
+    build: *server
+    command: ["migrate"]
+  ingest:
+    build: *server
+    command: ["ingest"]
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8080/ready"]
+  bot:
+    build: *server
+    command: ["bot"]
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8082/ready"]
+  mcp:
+    build: *server
+    command: ["mcp"]
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8081/ready"]
+  admin:
+    build: *server
+    command: ["admin"]
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8083/health"]

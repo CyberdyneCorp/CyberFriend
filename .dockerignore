@@ -20,6 +20,9 @@ __pycache__
 htmlcov
 .coverage
 
+# Rust build output: gigabytes, and of this machine.
+cyberfriend-server/target
+
 # Local state and history. .git in particular is tens of megabytes of build
 # context that the image never reads.
 .git
