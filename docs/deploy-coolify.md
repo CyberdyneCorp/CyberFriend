@@ -206,3 +206,47 @@ Two lessons worth keeping:
   from the one variable you know is missing produces confident wrong answers.
 - **A build that succeeds is not a build that works.** The empty-package
   image built cleanly for several deploys.
+
+## 8. Running the Rust server
+
+The Rust server runs the same five services on the same database.
+`docker-compose.rust.yml` changes only their image, command and health check.
+Read [compatibility.md](compatibility.md) first.
+
+| Service | Python | Rust |
+|---|---|---|
+| `migrate` | `python -m chatmemory.entrypoints.migrate` | `cyberfriend migrate` |
+| `ingest` | `python -m chatmemory.entrypoints.ingest` | `cyberfriend ingest` |
+| `bot` | `python -m chatmemory.entrypoints.bot` | `cyberfriend bot` |
+| `mcp` | `python -m chatmemory.entrypoints.mcp_server` | `cyberfriend mcp` |
+| `admin` | `python -m chatmemory.entrypoints.admin` | `cyberfriend admin` |
+| Console credentials | `python -m chatmemory.admin.issue_token …` | `cyberfriend admin issue-token …` |
+| MCP credentials | `python -m chatmemory.mcp.issue_token …` | `cyberfriend mcp issue-token …` |
+| Decision backfill | `python -m chatmemory.entrypoints.decisions_backfill …` | `cyberfriend decisions-backfill …` |
+
+### Before switching
+
+- An existing database must be at Alembic revision `0037`. `cyberfriend migrate`
+  refuses any other revision and changes nothing. An empty database is fine too.
+- `DATABASE_URL` may keep its `postgresql+asyncpg://` prefix. It must not go
+  through a transaction pooler: ingest holds a session lock.
+- Take a backup, restore it elsewhere and compare the row counts.
+- Rehearse the switch on that copy, with a bot token of its own.
+
+### Switching
+
+1. Stop the Python `ingest` and `bot`. A Python ingest does not take the lock
+   that keeps two Rust ones apart, so both would run.
+2. Deploy with both compose files:
+   `docker compose -f docker-compose.yml -f docker-compose.rust.yml up -d --build`.
+   The application above names a single compose file, so Coolify needs this as
+   custom build and start commands, or one merged file. This has not been tried
+   on Coolify yet; settle it in the rehearsal.
+3. Verify as in section 5.
+
+### Going back
+
+Stop the Rust services and deploy `docker-compose.yml` alone. The schema only
+gains things the Python release ignores, so the database needs no change.
+The Python release's reconciliation can delete messages that still exist; see
+[compatibility.md](compatibility.md#obligations-and-ingest).

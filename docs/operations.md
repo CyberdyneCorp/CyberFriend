@@ -163,6 +163,12 @@ reachable. A CI job without one is green and proves nothing.
 No OpenAI key is supplied. The tests that would spend money skip themselves, and
 a pull request from a fork must not be able to bill you.
 
+Two more jobs check the Rust server: `server` runs format, clippy, the tests,
+`cargo audit` and `parity/tests.py`, which fails when a Python test has neither
+a Rust counterpart nor a written reason for having none. `server-image` builds
+its image. Its database tests *fail* without a database instead of skipping.
+Tests in `--test live` reach the network and can cost money; CI only lints them.
+
 ## End-to-end tests
 
 `tests/e2e` drives the bot process `main` runs -- built by the same

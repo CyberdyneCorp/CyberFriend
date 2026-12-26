@@ -450,6 +450,23 @@ retrieval golden set is opted into separately because it spends embedding
 calls; see [tests/evaluation/BASELINE.md](tests/evaluation/BASELINE.md) for the
 recorded baseline and how to read it.
 
+## The Rust server
+
+`cyberfriend-server/` holds a Rust port of the backend. It uses the same
+database, environment variables, stored credentials, commands and APIs as the
+Python release, and one binary, `cyberfriend`, runs every service. The Python
+release is still the one deployed.
+
+```bash
+just server-check                    # what CI runs for it
+just server ingest                   # or bot, mcp, admin, migrate
+just server admin issue-token list
+```
+
+[docs/compatibility.md](docs/compatibility.md) lists every intended difference,
+and [docs/deploy-coolify.md](docs/deploy-coolify.md#8-running-the-rust-server)
+describes how to switch and how to go back.
+
 ## Deployment
 
 Runs on Coolify as a `dockercompose` resource against a managed **PostgreSQL
