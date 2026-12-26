@@ -60,7 +60,7 @@ def test_the_configured_models_are_the_environment_else_the_defaults() -> None:
     environ = {"CHAT_MODEL": "gpt-5.4-mini", "EXTRACTION_MODEL": "gpt-5.4-mini",
                "EMBEDDING_MODEL": " "}
     assert configured_models(environ, defaults) == [
-        "gpt-5.4-mini", "default-EMBEDDING_MODEL", "default-MEDIA_AUDIO_MODEL",
+        "gpt-5.4-mini", "default-EMBEDDING_MODEL",
     ]
 
 

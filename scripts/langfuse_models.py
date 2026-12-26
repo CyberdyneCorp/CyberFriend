@@ -4,14 +4,14 @@ Usage (from the repository root, with the Langfuse keys in the environment and
 the model settings as the deployment has them):
 
     LANGFUSE_HOST=... LANGFUSE_PUBLIC_KEY=... LANGFUSE_SECRET_KEY=... \\
-    CHAT_MODEL=... EXTRACTION_MODEL=... EMBEDDING_MODEL=... MEDIA_AUDIO_MODEL=... \\
+    CHAT_MODEL=... EXTRACTION_MODEL=... EMBEDDING_MODEL=... \\
         uv run python scripts/langfuse_models.py [--dry-run] [--table PATH] \\
             [--price NAME=INPUT,OUTPUT ...]
 
 Reads `scripts/langfuse_model_prices.json` by default. Each configured model
-(`CHAT_MODEL`, `EXTRACTION_MODEL`, `EMBEDDING_MODEL`, `MEDIA_AUDIO_MODEL`,
-defaults when unset) must be priced by the table, by a `--price` (USD per
-million input and output tokens), by Langfuse itself, or by a definition an
+(`CHAT_MODEL`, `EXTRACTION_MODEL`, `EMBEDDING_MODEL`, defaults when unset) must
+be priced by the table, by a `--price` (USD per million input and output
+tokens), by Langfuse itself, or by a definition an
 earlier `--price` left in Langfuse; otherwise the script names the missing
 models and writes nothing. Prices are never guessed.
 Idempotent: a second run reports every model `unchanged`. See

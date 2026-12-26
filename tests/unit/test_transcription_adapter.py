@@ -28,7 +28,7 @@ def transcriber(handler: httpx.MockTransport) -> OpenAICompatibleTranscriber:
     return OpenAICompatibleTranscriber(
         base_url="https://api.openai.com/v1/",
         api_key="media-key",
-        model="gpt-4o-mini-transcribe",
+        model="gpt-transcribe",
         timeout_seconds=5.0,
         transport=handler,
     )
@@ -51,7 +51,7 @@ async def test_the_request_is_a_multipart_post_to_audio_transcriptions() -> None
     assert str(request.url) == "https://api.openai.com/v1/audio/transcriptions"
     assert request.headers["authorization"] == "Bearer media-key"
     body = request.content
-    assert b'name="model"\r\n\r\ngpt-4o-mini-transcribe' in body
+    assert b'name="model"\r\n\r\ngpt-transcribe' in body
     assert b'name="response_format"\r\n\r\njson' in body
     # The name comes from the verified type, never from the upload.
     assert b'filename="audio.ogg"' in body and b"passwd" not in body
@@ -105,7 +105,7 @@ def test_voice_questions_are_off_by_default_with_the_documented_limits() -> None
     assert settings.voice_max_seconds == 120
     assert settings.voice_person_monthly_minutes == 60
     assert settings.media_audio_monthly_minutes == 1500
-    assert settings.media_audio_model == "gpt-4o-mini-transcribe"
+    assert settings.media_audio_model == "gpt-transcribe"
     assert settings.media_base_url == "https://api.openai.com/v1"
 
 

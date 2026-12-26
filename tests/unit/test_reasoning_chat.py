@@ -13,6 +13,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from openai import omit
 
 from chatmemory.adapters.llm.chat import (
     CHAT_ONLY,
@@ -28,6 +29,8 @@ from chatmemory.app.reasoning.capabilities import (
     required_capabilities,
     validate_model_capabilities,
 )
+from chatmemory.app.reasoning.ports import ToolDefinition
+from chatmemory.config import Settings
 
 
 class FakeCompletions:
@@ -114,6 +117,35 @@ def test_a_declared_capable_model_constructs() -> None:
     chat, _ = build(["{}"])
     assert chat.model == "local-qwen3"
     assert chat.provides == FULL
+
+
+# --- models that reason by default -------------------------------------
+
+
+@pytest.mark.parametrize(("model", "sent"), [("gpt-6-luna", "none"), ("local-qwen3", None)])
+async def test_reasoning_is_switched_off_only_for_a_model_that_needs_it(
+    model: str, sent: str | None
+) -> None:
+    """`gpt-6-luna` refuses `temperature` and tools while it reasons, which it
+    does by default. Another endpoint may refuse the parameter itself."""
+    stages = (Stage.EVALUATE, Stage.FEDERATED_TOOLS)
+    chat, completions = build(['{"ok": true}'] * 5, model=model, stages=stages)
+    tool = ToolDefinition(name="issues:search", description="", input_schema={})
+
+    await chat.complete_text("sys", "user")
+    await chat.complete_json("sys", "user", {"type": "object"}, "verdict")
+    await chat.complete_with_tools("sys", "user", [tool])
+    with pytest.raises(MissingCapabilityError, match="tool call"):
+        await chat.probe()  # the fake answers in words, after both requests were sent
+
+    efforts = [call["reasoning_effort"] for call in completions.calls]
+    assert efforts == [sent or omit] * 5
+    assert {call["temperature"] for call in completions.calls} == {0.0}
+
+
+def test_the_default_models_are_known_to_do_everything_the_bot_needs() -> None:
+    for field in ("chat_model", "extraction_model"):
+        assert capabilities_for(Settings.model_fields[field].get_default()) == FULL
 
 
 # --- reading responses -------------------------------------------------

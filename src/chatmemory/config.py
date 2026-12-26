@@ -70,11 +70,11 @@ class Settings(BaseSettings):
     # The answering model: it judges evidence, plans and writes, so it is the
     # one that has to honour a response schema. What it provides is checked
     # against the stages the bot enables before the process serves anyone.
-    chat_model: str = "gpt-4o"
+    chat_model: str = "gpt-6-luna"
     # The cheap handle on the same provider. Extraction and per-candidate
     # scoring run over traffic rather than over questions, so a frontier
     # model there is a standing bill nobody asked for.
-    extraction_model: str = "gpt-4o-mini"
+    extraction_model: str = "gpt-6-luna"
     # What the endpoint behind LLM_BASE_URL actually does, space- or
     # comma-separated. Empty means "whatever is known about this model name",
     # which for an unrecognised name is chat and nothing else: a self-hosted
@@ -408,7 +408,7 @@ class Settings(BaseSettings):
     media_api_key: SecretStr | None = None
     """Required once VOICE_QUESTIONS_ENABLED is on; refused at boot without it."""
 
-    media_audio_model: str = "gpt-4o-mini-transcribe"
+    media_audio_model: str = "gpt-transcribe"
 
     media_timeout_seconds: float = 30.0
     """What one download, and separately one transcription, may take."""

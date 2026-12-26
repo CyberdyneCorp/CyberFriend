@@ -5,8 +5,8 @@ price table. It ships prices for gpt-4o and text-embedding-3-small, not for the
 self-hosted AminiLLM models or `gpt-4o-mini-transcribe`, so those are
 upserted here through `/api/public/models`.
 
-The configured models -- `CHAT_MODEL`, `EXTRACTION_MODEL`, `EMBEDDING_MODEL`
-and `MEDIA_AUDIO_MODEL` -- are checked too (`plan_prices`): each must be
+The configured models -- `CHAT_MODEL`, `EXTRACTION_MODEL` and
+`EMBEDDING_MODEL` -- are checked too (`plan_prices`): each must be
 priced by the table, by a price given on the command line, by a definition
 Langfuse manages itself, or by one of ours already in Langfuse (an earlier
 `--price`, which a run without the flag leaves as it is). One that is none of
@@ -45,13 +45,14 @@ class ModelPrice:
     output_price: float
 
 
-#: The settings that name a model whose calls are traced or billed: the
-#: environment variable, and the `Settings` field that holds its default.
+#: The settings that name a model whose calls are traced: the environment
+#: variable, and the `Settings` field that holds its default. Not
+#: `MEDIA_AUDIO_MODEL`: no transcription reaches Langfuse, and its model is
+#: priced per minute, which this table of token prices cannot say.
 MODEL_SETTINGS: Mapping[str, str] = {
     "CHAT_MODEL": "chat_model",
     "EXTRACTION_MODEL": "extraction_model",
     "EMBEDDING_MODEL": "embedding_model",
-    "MEDIA_AUDIO_MODEL": "media_audio_model",
 }
 
 
