@@ -91,12 +91,12 @@ def possessive(kind: FactKind, language: Language, *, plural: bool = False) -> s
 REMEMBERABLE_TEXT = {
     EN: (
         "I can remember these about you, if you tell me yourself:\n"
-        "- your full name (`my name is Leonardo Araujo`)\n"
+        "- your full name (`my name is Leonardo Moreira`)\n"
         "- the name you'd like me to call you (`call me Leo`)\n"
         "- your email address (`my email is ...`)\n"
         "- your phone number (`my phone is ...`)\n"
         "- your home address (`I live in ...`)\n"
-        "- your birth date (`I was born on 21/06/1981`)\n"
+        "- your birth date (`I was born on 17/07/1990`)\n"
         "- the language you'd like answers in (`reply to me in Portuguese`)\n"
         "- a currency to see money in besides US dollars (`my currency is euro`)\n"
         "- your Ethereum wallets, up to 5 (`my wallet is 0x...`), and your Bitcoin "
@@ -110,12 +110,12 @@ REMEMBERABLE_TEXT = {
     ),
     PT: (
         "Posso guardar estas informações sobre você, se você mesmo me disser:\n"
-        "- seu nome completo (`meu nome é Leonardo Araujo`)\n"
+        "- seu nome completo (`meu nome é Leonardo Moreira`)\n"
         "- como quer ser chamado (`pode me chamar de Leo`)\n"
         "- seu e-mail (`meu email é ...`)\n"
         "- seu telefone (`meu telefone é ...`)\n"
         "- seu endereço (`moro em ...`)\n"
-        "- sua data de nascimento (`nasci em 21/06/1981`)\n"
+        "- sua data de nascimento (`nasci em 17/07/1990`)\n"
         "- o idioma das respostas (`responda em português`)\n"
         "- uma moeda para ver valores além do dólar (`prefiro ver em reais`)\n"
         "- suas carteiras Ethereum, até 5 (`minha carteira é 0x...`), e suas "
@@ -344,7 +344,7 @@ MALFORMED: dict[Language, dict[FactKind, str]] = {
             "`3` or `bc1`"
         ),
         FactKind.BIRTH_DATE: (
-            "it isn't a past date I can read - try `21/06/1981` or `1981-06-21`"
+            "it isn't a past date I can read - try `17/07/1990` or `1990-07-17`"
         ),
         FactKind.PREFERRED_CURRENCY: (
             f"it isn't a currency I can convert to - I support {supported_list()}"
@@ -361,7 +361,7 @@ MALFORMED: dict[Language, dict[FactKind, str]] = {
             "`3` ou `bc1`"
         ),
         FactKind.BIRTH_DATE: (
-            "não é uma data passada que eu consiga ler - tente `21/06/1981` ou `1981-06-21`"
+            "não é uma data passada que eu consiga ler - tente `17/07/1990` ou `1990-07-17`"
         ),
         FactKind.PREFERRED_CURRENCY: (
             f"não é uma moeda para a qual eu consiga converter - aceito {supported_list()}"
@@ -466,7 +466,7 @@ _MONTH_NAMES = {
 
 def shown_value(kind: FactKind, value: str, language: Language = EN) -> str:
     """A stored value as it reads to its owner: a birth date spelled out, since
-    "1981-06-21" and "06/21" both read wrongly to somebody, and a currency
+    "1990-07-17" and "07/17" both read wrongly to somebody, and a currency
     named as well as coded."""
     if kind is FactKind.PREFERRED_CURRENCY:
         return currency_name(value, language)

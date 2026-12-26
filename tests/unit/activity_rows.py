@@ -7,7 +7,7 @@ object, and `internal_transaction_index` null on top-level rows.
 
 The week of 0xDD8a… on Base holds the finding that chose the endpoint: an EIP-7702
 account whose Aave supply and LP withdrawal were submitted by a relayer, so
-neither is in `/addresses/{a}/transactions`. The 10 Aug day of 0xB26B… holds
+neither is in `/addresses/{a}/transactions`. The 10 Aug day of 0xa11C… holds
 the poisoning: homoglyph "USDC" tokens sent from the wallet to lookalikes of a
 real counterparty, and a dust deposit from one of them.
 """
@@ -17,7 +17,7 @@ from __future__ import annotations
 from typing import Any
 
 WALLET = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68"
-OTHER_WALLET = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+OTHER_WALLET = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
 
 ZERO = "0x0000000000000000000000000000000000000000"
 USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
@@ -206,7 +206,7 @@ REAL_TRANSFER_TX = "0xa05fc00d" + "0" * 56
 
 
 def poisoned_day() -> list[dict[str, Any]]:
-    """0xB26B… on Base, 10 Aug 2026: one real payment and the poisoning after it."""
+    """0xa11C… on Base, 10 Aug 2026: one real payment and the poisoning after it."""
     at = "2026-08-10T16:{:02d}:00.000000Z"
     return [
         # A fake "USDC" (Armenian letters) "sent" from the wallet to a lookalike

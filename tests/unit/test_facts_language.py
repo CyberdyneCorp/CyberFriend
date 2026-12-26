@@ -4,7 +4,7 @@ From production, after introductions shipped. Every one of these was either
 answered in English to a Portuguese message, or sent to the corpus:
 
     /forget                                   -> "Não há evidência suficiente..."
-    Oi me chamo Leonardo Araujo, pode me ...   -> "Here's what I saved:" (no full name)
+    Oi me chamo Leonardo Moreira, pode me ...   -> "Here's what I saved:" (no full name)
     Oque voce sabe sobre mim?                  -> "Here's what you've asked me to remember:"
     Qual o meu telefone ?                      -> "I couldn't find anything about that..."
     what's my Phone Number ?                   -> "I couldn't find anything about that..."
@@ -28,7 +28,7 @@ from tests.unit.test_facts_behaviour import (
     reply,
 )
 
-PHONE = "+55 21 980703795"
+PHONE = "+55 21 999990123"
 
 
 async def _with_phone() -> tuple[object, object, RecordingAnswers]:
@@ -86,12 +86,12 @@ async def test_me_chamo_is_a_full_name() -> None:
     service, store, _ = build()
     text = await reply(
         service,
-        in_dm("Oi me chamo Leonardo Araujo, pode me chamar de Leo, eu moro no Brasil em "
-              "vargem grande"),
+        in_dm("Oi me chamo Leonardo Moreira, pode me chamar de Leo, eu moro no Brasil em "
+              "campo belo"),
     )
-    assert store.rows[(LEO, FactKind.FULL_NAME)] == "Leonardo Araujo"
+    assert store.rows[(LEO, FactKind.FULL_NAME)] == "Leonardo Moreira"
     assert store.rows[(LEO, FactKind.PREFERRED_NAME)] == "Leo"
-    assert "Nome completo: **Leonardo Araujo**" in text
+    assert "Nome completo: **Leonardo Moreira**" in text
 
 
 @pytest.mark.parametrize("typed", ["/forget", "/schedule list", " /channels "])

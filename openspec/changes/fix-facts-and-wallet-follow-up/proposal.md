@@ -7,7 +7,7 @@ One Portuguese DM in production hit four misses in a row:
   and "reais brasileiro" were each unrecognised, so it went to the corpus.
 - "Oque vide sabe sobre mim ?" ("vide" for "você") went to the corpus.
 - "Você sabe qual é a moeda do meu país ?" went to the corpus.
-- After "verifique as pools de liquidez nesta wallet 0xB26B…45e0" was answered,
+- After "verifique as pools de liquidez nesta wallet 0xa11C…75e0" was answered,
   a follow-up about the value in the asker's currency was answered "Qual
   carteira?", and "A carteira que eu acabei de passar" was searched for in the
   corpus.

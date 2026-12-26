@@ -1492,7 +1492,7 @@ _EMAIL_SHAPE = r"[^\s@]+@"
 _PHONE_SHAPE = r"\+?\(?\d"
 _ETH_SHAPE = r"0x[0-9a-f]"
 _BTC_SHAPE = r"(?:bc1|[13])[a-z0-9]{20}"
-# A date that starts with a digit ("21/06/1981") or a month name ("June 21").
+# A date that starts with a digit ("17/07/1990") or a month name ("July 17").
 _DATE_SHAPE = r"(?:\d|[a-zç]+\.?\s+\d)"
 
 _SET_PATTERNS: tuple[tuple[FactKind, re.Pattern[str]], ...] = tuple(
@@ -1896,15 +1896,15 @@ def _plausible(kind: FactKind, value: str) -> bool:
 _HEX_ADDRESS = re.compile(r"0x[0-9a-f]{6}", re.IGNORECASE)
 
 # Where a name stops. A comma, a semicolon or a sentence-ending period (not the
-# one in "A. Santos"), and a connector: "Leo, tenho 45 anos" and "Leo e sou
+# one in "A. Santos"), and a connector: "Leo, tenho 36 anos" and "Leo e sou
 # dev" are the name Leo and something else. A full name keeps " e " before a
-# capitalised word, because "Araujo e Silva" is one surname.
+# capitalised word, because "Moreira e Silva" is one surname.
 _NAME_END = re.compile(r"[,;!?]|(?<=\w\w)\.(?=\s|$)")
 _NAME_CONNECTOR = re.compile(r"\s(?:e|and)\s", re.IGNORECASE)
 _FULL_NAME_CONNECTOR = re.compile(r"\s(?:e|and)\s(?=[a-zà-ÿ])")
 
 # The part of a value that has the kind's shape, when the rest of the clause
-# is something else: "+5521980703795 morro no Rio" was refused whole as a
+# is something else: "+5521999990123 morro no Rio" was refused whole as a
 # phone number that is too long.
 _SHAPED_PREFIX = {
     FactKind.PHONE: re.compile(r"\+?\(?\d[\d\s\-().]*\d"),
@@ -2030,7 +2030,7 @@ _CLAUSE_START = re.compile(
     re.IGNORECASE,
 )
 """Where a fact starts in a longer message. A clause runs to the next one, so
-every fact a message states needs a starter here -- "tenho 45 anos nasci em
+every fact a message states needs a starter here -- "tenho 36 anos nasci em
 ..." once ran the preferred name on to the end of the birth date."""
 _CLAUSE_TAIL = re.compile(r"[\s,;.!]*(?:\b(?:e|and)\b)?[\s,;.!]*$", re.IGNORECASE)
 

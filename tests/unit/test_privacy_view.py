@@ -48,14 +48,14 @@ from chatmemory.ports.privacy import (
 
 EN, PT = Language.ENGLISH, Language.PORTUGUESE
 PERSON = PersonRef("discord", 42)
-WALLET = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+WALLET = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
 
 VALUES = {
     FactKind.EMAIL: "leo@example.com",
-    FactKind.PHONE: "+5521980703795",
+    FactKind.PHONE: "+5521999990123",
     FactKind.HOME_ADDRESS: "Rua das Flores 12",
-    FactKind.BIRTH_DATE: "1981-06-21",
-    FactKind.FULL_NAME: "Leonardo Araujo",
+    FactKind.BIRTH_DATE: "1990-07-17",
+    FactKind.FULL_NAME: "Leonardo Moreira",
     FactKind.ETH_WALLET: WALLET,
     FactKind.PREFERRED_NAME: "Leo",
 }
@@ -139,8 +139,8 @@ def test_the_summary_type_has_nowhere_to_put_a_value() -> None:
 def test_the_dm_view_shows_the_values() -> None:
     shown = _text(direct_sections(INVENTORY, RETENTION, EN))
 
-    assert "`leo@example.com`" in shown and "+5521980703795" in shown
-    assert "21 June 1981" in shown
+    assert "`leo@example.com`" in shown and "+5521999990123" in shown
+    assert "17 July 1990" in shown
     assert "when is the secret launch?" in shown
     assert "**7** - every 24h - any news on the treasury report? (found nothing)" in shown
     assert "**3** - LP range - base `…1234`" in shown

@@ -50,7 +50,7 @@ from tests.unit.test_facts_behaviour import (
 NOW = datetime(2026, 9, 1, 12, 0, tzinfo=UTC)
 LEO = PersonRef("discord", 1)
 SAVED = "0xdd8a0000000000000000000000000000000063d6"
-TYPED = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+TYPED = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
 EN, PT = AlertLanguage.ENGLISH, AlertLanguage.PORTUGUESE
 TARGET = LpTarget(LpProtocol.UNISWAP_V3, 4558452, "0xpool", "WETH", "USDC", 18, 6, 500)
 

@@ -16,7 +16,7 @@ from __future__ import annotations
 from tests.e2e.conftest import COLLEAGUE_CRYPTO
 from tests.e2e.harness.conversation import E2EBot
 
-ADDRESS = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+ADDRESS = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 COLLEAGUES_ADDRESS = "0xD5C95aF87F6e1E83507AC96b2eE4484B9AFEbDd5"
 
 
