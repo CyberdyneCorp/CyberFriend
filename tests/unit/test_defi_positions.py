@@ -65,7 +65,7 @@ from chatmemory.app.egress import (
 )
 from chatmemory.domain.identity import PersonRef
 
-OWNER = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+OWNER = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
 STRANGER = "0x00000000219ab540356cbb839cbe05303d7705fa"
 USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
 WETH = "0x4200000000000000000000000000000000000006"

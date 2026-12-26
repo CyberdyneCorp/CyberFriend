@@ -173,11 +173,11 @@ def test_a_known_author_is_used_as_the_label() -> None:
 
     answer = Answer(
         "Thursday.",
-        citations=(Citation(GENERAL, 1, "leonardoaraujos", "broken",
+        citations=(Citation(GENERAL, 1, "leonardomoreira", "broken",
                             "https://discord.com/channels/1/2/3"),),
     )
     rendered = _render(ScopedAnswer(answer=answer, withheld_from_audience=frozenset()))
-    assert "[leonardoaraujos]" in rendered
+    assert "[leonardomoreira]" in rendered
 
 
 def test_window_text_uses_a_name_not_an_account_id() -> None:
@@ -197,10 +197,10 @@ def test_window_text_uses_a_name_not_an_account_id() -> None:
         author=PersonRef("discord", 713763086305329162),
         content="the espresso machine is broken",
         created_at=datetime(2026, 9, 15, tzinfo=UTC),
-        author_display="leonardoaraujos",
+        author_display="leonardomoreira",
     )
     window = WindowBuilder().build(GENERAL, [msg])[0]
-    assert "leonardoaraujos:" in window.text
+    assert "leonardomoreira:" in window.text
     assert "713763086305329162" not in window.text
 
 

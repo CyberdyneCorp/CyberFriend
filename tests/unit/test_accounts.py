@@ -154,13 +154,13 @@ class Facts:
 
 
 EVERYTHING = {
-    "full_name": "Leonardo Araujo dos Santos",
+    "full_name": "Leonardo Moreira dos Anjos",
     "preferred_name": "Leo",
     "email": EMAIL,
-    "phone": "+5521980703795",
-    "home_address": "Rio de Janeiro Brasil, Vargem Grande",
-    "birth_date": "1981-06-21",
-    "eth_wallet": "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0",
+    "phone": "+5521999990123",
+    "home_address": "Rio de Janeiro Brasil, Campo Belo",
+    "birth_date": "1990-07-17",
+    "eth_wallet": "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0",
 }
 
 
@@ -198,7 +198,7 @@ async def test_only_email_name_and_locale_are_sent_whatever_else_is_on_file() ->
     await accounts.confirm(LEO, draft)
 
     assert provisioner.sent == [
-        ProvisioningRequest(email=EMAIL, name="Leonardo Araujo dos Santos", locale="pt-BR")
+        ProvisioningRequest(email=EMAIL, name="Leonardo Moreira dos Anjos", locale="pt-BR")
     ]
     sent = repr(provisioner.sent)
     for kind in ("phone", "home_address", "birth_date", "eth_wallet"):
@@ -447,7 +447,7 @@ async def test_no_link_code_without_consent() -> None:
 CONSENT_EN = (
     "**Create my CyberdyneAuth account**\n"
     "I'll send CyberdyneAuth exactly this, and nothing else about you:\n"
-    "• Name: Leonardo Araujo dos Santos\n"
+    "• Name: Leonardo Moreira dos Anjos\n"
     "• Email: leo@example.com\n"
     "• Language: English\n\n"
     "CyberdyneAuth will email an invitation to that address. The account works only "
@@ -462,7 +462,7 @@ CONSENT_EN = (
 CONSENT_PT = (
     "**Criar minha conta CyberdyneAuth**\n"
     "Vou enviar à CyberdyneAuth exatamente isto, e nada mais sobre você:\n"
-    "• Nome: Leonardo Araujo dos Santos\n"
+    "• Nome: Leonardo Moreira dos Anjos\n"
     "• Email: leo@example.com\n"
     "• Idioma: português\n\n"
     "A CyberdyneAuth vai mandar um convite para esse endereço. A conta só funciona "
@@ -479,7 +479,7 @@ CONSENT_PT = (
     ("language", "expected"), [(Language.ENGLISH, CONSENT_EN), (Language.PORTUGUESE, CONSENT_PT)]
 )
 def test_the_consent_text(language: Language, expected: str) -> None:
-    draft = ConsentDraft(name="Leonardo Araujo dos Santos", email=EMAIL, language=language)
+    draft = ConsentDraft(name="Leonardo Moreira dos Anjos", email=EMAIL, language=language)
     assert consent_text(draft) == expected
 
 

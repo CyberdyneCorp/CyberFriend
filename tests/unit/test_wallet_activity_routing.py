@@ -59,7 +59,7 @@ from tests.unit.test_wallet_routing import (
     service,
 )
 
-ADDRESS = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+ADDRESS = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 SECOND = "0x1111111111111111111111111111111111114a2b"
 
 ACTIVITY = ExternalTool(
@@ -438,8 +438,8 @@ async def test_the_tool_router_offers_activity_among_every_registered_tool(text:
     "text",
     [
         # Verbatim from production: answered with the balance, not the activity.
-        "oque essa carteira fez nos ultimos dias? 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
-        "oq essa carteira fez essa semana? 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
+        "oque essa carteira fez nos ultimos dias? 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
+        "oq essa carteira fez essa semana? 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
     ],
 )
 def test_joined_o_que_is_an_activity_question(text: str) -> None:

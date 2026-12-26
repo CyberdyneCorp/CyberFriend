@@ -516,7 +516,7 @@ def test_a_stale_explorer_is_reported_not_read_as_no_activity() -> None:
     assert _with_freshness(ChainActivity(ARBITRUM), fresh, window).stale_until is None
 
     text = render_activity(
-        "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0", window, [marked], {}, Language.PORTUGUESE,
+        "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0", window, [marked], {}, Language.PORTUGUESE,
         private=True,
     )
     assert "o explorador só indexou até 22/09/2026 21:41 UTC" in text

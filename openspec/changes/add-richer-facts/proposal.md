@@ -2,14 +2,14 @@
 
 In production this DM saved the full name and nothing else:
 
-> Oi Me chamo Leonardo Araujo dos Santos pode me Chamar de Leo, tenho 45 anos
-> nasci em 21/06/1981 meu telefone e +5521980703795 morro no Rio de Janeiro
-> Brasil, Vargem Grande minha walet e 0xB26B…75e0 meu email
-> leonardoaraujo.santos@gmail.com
+> Oi Me chamo Leonardo Moreira dos Anjos pode me Chamar de Leo, tenho 36 anos
+> nasci em 17/07/1990 meu telefone e +5521999990123 morro no Rio de Janeiro
+> Brasil, Campo Belo minha walet e 0xa11C…75e0 meu email
+> leo.moreira@example.com
 
 A clause ran to the next recognised starter, and "tenho", "nasci" and "morro"
-were not starters: the preferred name became "Leo, tenho 45 anos nasci em
-21/06/1981" (implausible, so dropped) and the phone became the number plus the
+were not starters: the preferred name became "Leo, tenho 36 anos nasci em
+17/07/1990" (implausible, so dropped) and the phone became the number plus the
 address (refused as too long). "walet" was not a wallet word, and "meu email X"
 without "é" was not a statement. Where somebody lives and when they were born
 were not kept at all, and a second wallet replaced the first -- deleting the
@@ -20,7 +20,7 @@ alerts that watched it.
 - **Robust introductions.** More clause starters (`tenho N anos`, `nasci`,
   `nascido`, `moro`, `morro` before a preposition, `i was born`, `born on`,
   `i am N`). A name stops at the first comma, sentence period or connector
-  (`e` / `and`; a full name keeps `e` before a capitalised word, as in "Araujo
+  (`e` / `and`; a full name keeps `e` before a capitalised word, as in "Moreira
   e Silva"). A phone or a birth date is the prefix of the value with its
   shape, not the whole clause.
 - **Typos and missing verbs.** `walet`, `wallet`, `carteira`; `morro`/`moro`;
@@ -30,7 +30,7 @@ alerts that watched it.
   markdown or mention syntax. "moro em …", "I live in …", "my address is …".
   Where somebody lives is no longer reported as "not kept".
 - **Birth date** (`birth_date`): `dd/mm/yyyy`, `dd-mm-yyyy`, `yyyy-mm-dd`,
-  "21 de junho de 1981", "June 21 1981"; stored ISO; impossible, pre-1900 and
+  "17 de julho de 1990", "July 17 1990"; stored ISO; impossible, pre-1900 and
   future dates refused. An age is not kept: it follows from the birth date,
   and the reply says so.
 - **Several wallets.** Up to 5 Ethereum and 5 Bitcoin addresses per person.

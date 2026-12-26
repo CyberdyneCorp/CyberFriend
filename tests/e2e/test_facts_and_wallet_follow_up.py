@@ -3,7 +3,7 @@
     Guarde na sua memoria que eu quero os meus valores em reais brasileiro
     Oque vide sabe sobre mim ?
     Você sabe qual é a moeda do meu país ?
-    verifique as pools de liquidez nesta wallet 0xB26B…45e0
+    verifique as pools de liquidez nesta wallet 0xa11C…75e0
     Porque você não respondeu o valor ... na minha moeda de base?  -> "Qual carteira?"
     A carteira que eu acabei de passar                              -> corpus search
 
@@ -21,7 +21,7 @@ from tests.e2e.conftest import COLLEAGUE_CRYPTO
 from tests.e2e.harness.conversation import E2EBot
 from tests.e2e.harness.process import NOW
 
-ADDRESS = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+ADDRESS = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 COLLEAGUES_ADDRESS = "0xD5C95aF87F6e1E83507AC96b2eE4484B9AFEbDd5"
 ANAS_ADDRESS = "0x" + "a1" * 20
 

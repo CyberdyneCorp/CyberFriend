@@ -22,7 +22,7 @@ from tests.e2e.harness.process import GENERAL, LEAD, LEADERSHIP, NOW, e2e_settin
 from tests.e2e.harness.web import NetworkSeal
 
 EMAIL = "leo.privacy@example.com"
-PHONE = "+5521980703795"
+PHONE = "+5521999990123"
 
 
 async def _leo_with_facts(bot: E2EBot) -> Conversation:
@@ -51,7 +51,7 @@ async def test_in_a_channel_counts_and_kinds_only_then_details_by_dm(bot: E2EBot
     assert f"<#{GENERAL}>: 1 message" in shown.text.splitlines()
     assert "No database backups are kept" in shown.text
     assert "I don't record your questions and answers" in shown.text
-    for value in (EMAIL, PHONE, "980703795"):
+    for value in (EMAIL, PHONE, "999990123"):
         assert value not in shown.text, f"{value} shown in a server channel"
 
     ana = Conversation(bot, bot.person("Ana"), here.channel)

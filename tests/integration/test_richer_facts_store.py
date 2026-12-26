@@ -57,13 +57,13 @@ async def test_saving_a_second_wallet_adds_it(clean: AsyncEngine) -> None:
 
 async def test_every_other_kind_is_still_replaced(clean: AsyncEngine) -> None:
     store = PostgresFactStore(clean)
-    await store.set_fact(LEO, PersonalFact(FactKind.HOME_ADDRESS, "Vargem Grande"))
+    await store.set_fact(LEO, PersonalFact(FactKind.HOME_ADDRESS, "Campo Belo"))
     await store.set_fact(LEO, PersonalFact(FactKind.HOME_ADDRESS, "Rio de Janeiro"))
-    await store.set_fact(LEO, PersonalFact(FactKind.BIRTH_DATE, "21/06/1981"))
+    await store.set_fact(LEO, PersonalFact(FactKind.BIRTH_DATE, "17/07/1990"))
 
     facts = await store.facts_of(viewer(LEO))
     assert facts.values(FactKind.HOME_ADDRESS) == ("Rio de Janeiro",)
-    assert facts.get(FactKind.BIRTH_DATE) == "1981-06-21"
+    assert facts.get(FactKind.BIRTH_DATE) == "1990-07-17"
 
 
 async def test_the_table_refuses_a_second_row_of_a_single_kind(clean: AsyncEngine) -> None:
@@ -119,13 +119,13 @@ async def test_forgetting_the_wallet_kind_forgets_every_wallet(clean: AsyncEngin
     service = PersonalFactsService(PostgresFactStore(clean))
     for wallet in WALLETS[:3]:
         await service.remember(viewer(LEO), FactKind.ETH_WALLET, wallet)
-    await service.remember(viewer(LEO), FactKind.PHONE, "+5521980703795")
+    await service.remember(viewer(LEO), FactKind.PHONE, "+5521999990123")
 
     assert await service.forget(viewer(LEO), FactKind.ETH_WALLET)
 
     facts = await PostgresFactStore(clean).facts_of(viewer(LEO))
     assert facts.values(FactKind.ETH_WALLET) == ()
-    assert facts.get(FactKind.PHONE) == "+5521980703795"
+    assert facts.get(FactKind.PHONE) == "+5521999990123"
 
 
 async def test_downgrading_keeps_the_newest_wallet_and_drops_the_new_kinds(
@@ -135,8 +135,8 @@ async def test_downgrading_keeps_the_newest_wallet_and_drops_the_new_kinds(
     for wallet in WALLETS[:3]:
         await store.set_fact(LEO, PersonalFact(FactKind.ETH_WALLET, wallet))
     await store.set_fact(ANA, PersonalFact(FactKind.ETH_WALLET, WALLETS[4]))
-    await store.set_fact(LEO, PersonalFact(FactKind.HOME_ADDRESS, "Vargem Grande"))
-    await store.set_fact(LEO, PersonalFact(FactKind.BIRTH_DATE, "1981-06-21"))
+    await store.set_fact(LEO, PersonalFact(FactKind.HOME_ADDRESS, "Campo Belo"))
+    await store.set_fact(LEO, PersonalFact(FactKind.BIRTH_DATE, "1990-07-17"))
     await store.set_fact(LEO, PersonalFact(FactKind.PREFERRED_NAME, "Leo"))
     await clean.dispose()
 

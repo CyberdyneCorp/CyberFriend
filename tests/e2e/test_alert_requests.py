@@ -252,7 +252,7 @@ async def test_with_two_saved_wallets_the_request_asks_which_then_uses_the_one_n
     leo = bot.person("Leo")
     await save_wallet(bot, leo)
     person = PersonRef(PLATFORM, leo.id)
-    other = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0"
+    other = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0"
     await bot.process.facts.remember(Viewer(person, frozenset()), FactKind.ETH_WALLET, other)
     dm = bot.dm(leo)
     calls = len(bot.chat.calls)

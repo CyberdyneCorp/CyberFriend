@@ -230,7 +230,7 @@ async def test_assemble_wires_the_cyberdyneauth_adapter_over_the_edges_transport
 
     accounts = process.graph.client._accounts
     assert accounts is not None and process.link_announcer is not None
-    draft = ConsentDraft(name="Leo Araujo", email="leo@example.com", language=Language.ENGLISH)
+    draft = ConsentDraft(name="Leo Moreira", email="leo@example.com", language=Language.ENGLISH)
     result = await accounts.confirm(PersonRef("discord", 42), draft)
 
     assert result.outcome is ProvisioningOutcome.REQUESTED

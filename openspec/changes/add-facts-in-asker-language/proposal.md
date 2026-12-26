@@ -3,7 +3,7 @@
 After introductions shipped, the production conversation still failed in six
 ways: fact replies were in English to Portuguese messages; "Qual o meu
 telefone?" and "what's my phone number?" went to the corpus; "Que informações
-você pode guardar sobre mim?" went to the corpus; "me chamo Leonardo Araujo"
+você pode guardar sobre mim?" went to the corpus; "me chamo Leonardo Moreira"
 saved no full name; "/forget" typed as text went to the corpus; and the
 assistant could not use the asker's contact details even in a DM, because
 they never reached the prompt anywhere.
