@@ -88,7 +88,7 @@ async fn consent_in_a_dm_sends_only_name_email_and_language() {
     };
     assert!(note.ephemeral && note.text().contains("mensagem direta"));
     for shown in [
-        "• Nome: Leonardo Araujo dos Santos",
+        "• Nome: Leonardo Moreira dos Anjos",
         &format!("• Email: {EMAIL}"),
         "• Idioma: português",
         "**não** é apagada",
@@ -113,7 +113,7 @@ async fn consent_in_a_dm_sends_only_name_email_and_language() {
 
     let confirmed = dm.press(consent, "Confirmar").await;
 
-    let leos = account("Leonardo Araujo dos Santos", EMAIL, "pt-BR");
+    let leos = account("Leonardo Moreira dos Anjos", EMAIL, "pt-BR");
     assert_eq!(requested(&provisioner), [leos]);
     let reply = confirmed.with_buttons();
     let sent = "Se este endereço ainda não tiver uma conta CyberdyneAuth";

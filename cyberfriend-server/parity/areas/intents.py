@@ -36,7 +36,7 @@ CLOCKS = {
 NOW = CLOCKS[""][0]
 TODAY = date(2026, 9, 24)
 
-ADDRESS = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0"
+ADDRESS = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0"
 BEFORE = {
     "_after_address": (f"liquidity pools of {ADDRESS}", "obrigado"),
     "_after_activity": ("what is BTC at?", "o que minha carteira fez essa semana?"),
@@ -46,7 +46,7 @@ ISO_CODES = frozenset(currency.CURRENCIES)
 PEOPLE = [
     PersonCandidate(PersonRef("discord", ref), name)
     for ref, name in enumerate(
-        ("João Silva", "Joao Silveira", "Leo", "leo", "Leonardo Araujo", "Ana", "Ana Maria", "Bea")
+        ("João Silva", "Joao Silveira", "Leo", "leo", "Leonardo Moreira", "Ana", "Ana Maria", "Bea")
     )
 ]
 

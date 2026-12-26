@@ -158,10 +158,10 @@ settings! {
     // --- Reasoning ---
     /// The answering model: it judges evidence, plans and writes, so it has to honour a response
     /// schema. Checked against the stages the bot enables before the process serves anyone.
-    chat_model: String = or("gpt-4o");
+    chat_model: String = or("gpt-6-luna");
     /// The cheap model on the same provider. Extraction and per-candidate scoring run over traffic
     /// rather than over questions.
-    extraction_model: String = or("gpt-4o-mini");
+    extraction_model: String = or("gpt-6-luna");
     /// What the endpoint behind `LLM_BASE_URL` does, beyond what is known about the model name. A
     /// self-hosted stack has to declare this: an unrecognised name counts as chat and nothing else.
     chat_model_capabilities: BTreeSet<String> = or([]);
@@ -313,7 +313,7 @@ settings! {
     media_base_url: String = or("https://api.openai.com/v1").check(http_endpoint);
     /// Required once `voice_questions_enabled` is on.
     media_api_key: Option<SecretStr> = or(None);
-    media_audio_model: String = or("gpt-4o-mini-transcribe");
+    media_audio_model: String = or("gpt-transcribe");
     /// What one download, and separately one transcription, may take.
     media_timeout_seconds: f64 = or(30.0).check(positive);
 

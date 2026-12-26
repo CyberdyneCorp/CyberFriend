@@ -219,7 +219,7 @@ fn over(
 /// Deleting is for good, so a bot's message on a page must not end the walk before the messages that
 /// are older than it.
 #[tokio::test]
-async fn messages_older_than_a_bot_s_are_not_taken_for_deleted() {
+async fn a_bot_message_does_not_make_older_messages_look_deleted() {
     let live = (1..=9).map(raw).chain([by_bot(raw(10))]);
     let mut setup = over(live, 1..=9);
     setup.reconciler = setup.reconciler.with_pages(3, 50);
@@ -229,7 +229,7 @@ async fn messages_older_than_a_bot_s_are_not_taken_for_deleted() {
 }
 
 #[tokio::test]
-async fn a_page_of_nothing_but_bot_messages_deletes_nothing() {
+async fn a_page_with_only_bot_messages_is_not_the_end_of_history() {
     let live = (1..=3).map(raw).chain((4..=9).map(|id| by_bot(raw(id))));
     let mut setup = over(live, 1..=3);
     setup.reconciler = setup.reconciler.with_pages(3, 50);
@@ -240,7 +240,7 @@ async fn a_page_of_nothing_but_bot_messages_deletes_nothing() {
 
 /// More was said in the window than one pass reads. What it did not reach, it knows nothing about.
 #[tokio::test]
-async fn messages_beyond_the_last_page_read_are_not_taken_for_deleted() {
+async fn messages_beyond_the_last_page_read_are_left_alone() {
     let live = (1..=9).filter(|id| *id != 8).map(raw);
     let mut setup = over(live, 1..=9);
     setup.reconciler = setup.reconciler.with_pages(2, 2);
@@ -254,7 +254,7 @@ async fn messages_beyond_the_last_page_read_are_not_taken_for_deleted() {
 
 /// A message is captured while the pass runs: it is stored, and the history read does not have it.
 #[tokio::test]
-async fn a_message_posted_during_the_pass_is_not_taken_for_deleted() {
+async fn a_message_posted_during_the_pass_is_kept() {
     /// Holds a message from the moment the channel has been read.
     struct Capturing(Arc<FakeReader>);
 
@@ -314,7 +314,7 @@ const ARCHIVED: i64 = 901;
 
 /// The messages of a public thread are stored under its channel. Each is compared with the thread.
 #[tokio::test]
-async fn messages_in_a_thread_are_compared_with_the_thread_and_not_with_its_channel() {
+async fn messages_in_a_thread_are_compared_with_the_thread() {
     let in_channel = holding([raw(1)]);
     let threaded = holding([5, 7].map(|id| in_thread(raw(id), THREAD)));
     let places = Places([(CHANNEL, in_channel.clone()), (THREAD, threaded)].into());
@@ -343,10 +343,25 @@ async fn messages_in_a_thread_are_compared_with_the_thread_and_not_with_its_chan
     }
 }
 
+#[tokio::test]
+async fn an_archived_thread_that_cannot_be_read_is_left_alone() {
+    let ledger = FakeLedger {
+        threads: [(ARCHIVED, [(8, now())].into())].into(),
+        ..FakeLedger::default()
+    };
+    let sink = Arc::new(FakeSink::default());
+    let places = Places([(CHANNEL, holding([]))].into());
+    let source = Arc::new(DiscordChatSource::new(Arc::new(places)));
+    let reconciler = Reconciler::new(source, Arc::new(ledger), sink.clone());
+    let report = reconciler.reconcile(&ch(CHANNEL), since()).await;
+    assert_eq!(report.unwrap().deleted, 0);
+    assert!(sink.deleted.get().is_empty());
+}
+
 /// Whatever reason history had to leave a message out: only Discord's word that it does not exist
 /// deletes it here.
 #[tokio::test]
-async fn a_message_that_history_does_not_list_is_asked_for_before_it_is_deleted() {
+async fn a_message_history_omits_is_kept_when_the_platform_still_has_it() {
     let reader = Arc::new(FakeReader {
         messages: vec![raw(1), raw(4)],
         unlisted: vec![raw(2)],
@@ -366,9 +381,10 @@ async fn a_message_that_history_does_not_list_is_asked_for_before_it_is_deleted(
 }
 
 /// Without the permission to read history Discord answers with an empty page, and refuses the
-/// message itself. Taken for a deletion, that would empty the whole memory.
+/// message itself. Taken for a deletion, that would empty the whole memory. Which answers mean that a
+/// message does not exist is tested in `connection.rs`.
 #[tokio::test]
-async fn an_empty_history_that_cannot_be_confirmed_deletes_nothing() {
+async fn only_unknown_message_is_an_answer() {
     struct Forbidden;
 
     #[async_trait]
@@ -402,7 +418,7 @@ async fn an_empty_history_that_cannot_be_confirmed_deletes_nothing() {
 
 /// A message its author has since made one we do not keep: it exists, and must go all the same.
 #[tokio::test]
-async fn a_message_edited_into_one_we_withhold_is_deleted() {
+async fn a_message_edited_to_hold_a_personal_fact_is_withdrawn() {
     let withheld = said(2, "my email is ana@example.com");
     assert_eq!(to_message(&withheld), None);
     let setup = over([raw(1), withheld], 1..=2);

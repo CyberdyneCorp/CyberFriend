@@ -24,12 +24,12 @@ use crate::support::{
     person,
 };
 
-const INTRODUCTION: &str = "Oi meu nome e Leonardo Araujo dos Santos, pode me chamar de Leo, meu \
-                            email e leonardoaraujo.santos@gmail.com e moro no Brasi, Rio de \
-                            Janeiro, meu telefone e +55 21 980703795";
-const FULL_NAME: &str = "Leonardo Araujo dos Santos";
-const EMAIL: &str = "leonardoaraujo.santos@gmail.com";
-const PHONE: &str = "+55 21 980703795";
+const INTRODUCTION: &str = "Oi meu nome e Leonardo Moreira dos Anjos, pode me chamar de Leo, meu \
+                            email e leo.moreira@example.com e moro no Brasi, Rio de \
+                            Janeiro, meu telefone e +55 21 999990123";
+const FULL_NAME: &str = "Leonardo Moreira dos Anjos";
+const EMAIL: &str = "leo.moreira@example.com";
+const PHONE: &str = "+55 21 999990123";
 const ADDRESS: &str = "Brasi, Rio de Janeiro";
 
 fn action(text: &str) -> Option<FactAction> {
@@ -85,7 +85,7 @@ async fn in_a_channel_contact_details_are_confirmed_without_their_values() {
     let desk = Desk::new();
     let text = desk.channel(INTRODUCTION).await;
     assert_eq!(desk.saved(FactKind::Email), [EMAIL]);
-    assert!(!text.contains(EMAIL) && !text.contains("980703795"));
+    assert!(!text.contains(EMAIL) && !text.contains("999990123"));
     assert!(text.contains("E-mail: salvo (mostrado só em mensagem direta)"));
     // A name is not contact data.
     assert!(text.contains(FULL_NAME));
@@ -95,7 +95,7 @@ async fn in_a_channel_contact_details_are_confirmed_without_their_values() {
 fn contact_details_stated_in_a_channel_are_withheld_from_the_corpus() {
     for text in [
         INTRODUCTION,
-        "meu telefone e +55 21 980703795",
+        "meu telefone e +55 21 999990123",
         "my phone number is +55 11 99999 1234",
         // Not an introduction, and still gives an email.
         "call me when the deploy is done and my email is leo@example.com",
@@ -108,7 +108,7 @@ fn contact_details_stated_in_a_channel_are_withheld_from_the_corpus() {
 fn messages_without_contact_details_are_indexed_as_usual() {
     for text in [
         "call me Leo",
-        "my name is Leonardo Araujo",
+        "my name is Leonardo Moreira",
         "what's my wallet balance?",
     ] {
         assert!(!states_own_contact(text), "{text}");
@@ -120,18 +120,18 @@ fn a_multi_word_name_is_a_full_name() {
     use FactKind::{FullName, PreferredName};
     for (text, kind, value) in [
         ("my name is Leo", PreferredName, "Leo"),
-        ("my name is Leonardo Araujo", FullName, "Leonardo Araujo"),
-        ("meu nome é Leonardo Araujo dos Santos", FullName, FULL_NAME),
+        ("my name is Leonardo Moreira", FullName, "Leonardo Moreira"),
+        ("meu nome é Leonardo Moreira dos Anjos", FullName, FULL_NAME),
         ("my full name is Leonardo", FullName, "Leonardo"),
         (
-            "meu nome completo é Leonardo Araujo",
+            "meu nome completo é Leonardo Moreira",
             FullName,
-            "Leonardo Araujo",
+            "Leonardo Moreira",
         ),
         (
-            "my preferred name is Leo Araujo",
+            "my preferred name is Leo Moreira",
             PreferredName,
-            "Leo Araujo",
+            "Leo Moreira",
         ),
     ] {
         assert_eq!(action(text), Some(FactAction::Set), "{text}");
@@ -143,7 +143,7 @@ fn a_multi_word_name_is_a_full_name() {
 fn two_facts_in_english_are_both_recognised() {
     for text in [
         "call me Leo, my email is leo@example.com",
-        "my name is Leo and my wallet is 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
+        "my name is Leo and my wallet is 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
         "you can call me Leo and my phone is 555 1234",
     ] {
         assert_eq!(action(text), Some(FactAction::SetMany), "{text}");
@@ -185,7 +185,7 @@ async fn what_it_knows_is_shown_not_searched() {
 /// Every direct-only fact was once confirmed as "your email address".
 #[test]
 fn a_saved_phone_is_confirmed_as_a_phone_not_an_email() {
-    let wallet = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+    let wallet = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
     for (kind, value, label) in [
         (FactKind::Phone, PHONE, "phone number"),
         (FactKind::EthWallet, wallet, "Ethereum wallet"),
@@ -220,12 +220,12 @@ fn a_refused_part_of_an_introduction_is_named_without_its_value() {
 async fn the_full_name_reaches_the_prompt_beside_the_preferred_name() {
     let facts = AskerFacts {
         preferred_name: Some("Leo".into()),
-        full_name: Some("Leonardo Araujo".into()),
+        full_name: Some("Leonardo Moreira".into()),
         ..AskerFacts::new(person(LEO))
     };
     let question = question_in(DeliveryMode::DirectMessage, &person(LEO), "hi", &[], &[]);
     let block = answering_with_facts(Some(facts), async { render_asker_context(&question) }).await;
     let block = asker_block(&block);
     assert_eq!(block["preferred_name"], "Leo");
-    assert_eq!(block["full_name"], "Leonardo Araujo");
+    assert_eq!(block["full_name"], "Leonardo Moreira");
 }

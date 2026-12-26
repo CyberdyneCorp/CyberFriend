@@ -36,6 +36,7 @@ mod mutating_tools;
 mod obligations_wiring;
 mod position_alerts_wiring;
 mod processes;
+mod reasoning_chat;
 mod reconcile_wiring;
 mod said_by_wiring;
 mod scheduled_tasks;

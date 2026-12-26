@@ -467,7 +467,7 @@ deployment that sets `CHAT_MODEL`, `EXTRACTION_MODEL` or `MEDIA_AUDIO_MODEL` to
 one of them must change it before then. Deploy a release that knows
 `gpt-6-luna` first: it reasons unless told not to, and then refuses the
 `temperature` every request carries, and tools. Such models are listed in
-`adapters/llm/models.py`. `EMBEDDING_MODEL` stays `text-embedding-3-small`.
+`adapters/llm/models.py`, and in `llm/completion.rs` of the Rust server. `EMBEDDING_MODEL` stays `text-embedding-3-small`.
 
 ### Model prices
 

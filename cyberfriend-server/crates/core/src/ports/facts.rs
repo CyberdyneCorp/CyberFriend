@@ -192,14 +192,14 @@ static ISO_DATE: LazyLock<Regex> =
     LazyLock::new(|| pattern(r"\A(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})\z"));
 static NUMERIC_DATE: LazyLock<Regex> =
     LazyLock::new(|| pattern(r"\A(?<day>\d{1,2})[/.-](?<month>\d{1,2})[/.-](?<year>\d{4})\z"));
-/// "21 de junho de 1981", "21 June 1981".
+/// "17 de julho de 1990", "17 July 1990".
 static DAY_MONTH_YEAR: LazyLock<Regex> = LazyLock::new(|| {
     pattern(concat!(
         r"\A(?<day>\d{1,2})(?:st|nd|rd|th|º)? (?:de |of )?",
         r"(?<month>[a-zç]+)\.?,? (?:de )?(?<year>\d{4})\z",
     ))
 });
-/// "June 21 1981", "June 21st, 1981".
+/// "July 17 1990", "July 17th, 1990".
 static MONTH_DAY_YEAR: LazyLock<Regex> = LazyLock::new(|| {
     pattern(r"\A(?<month>[a-zç]+)\.? (?<day>\d{1,2})(?:st|nd|rd|th)?,? (?<year>\d{4})\z")
 });
@@ -326,10 +326,10 @@ fn date_parts(text: &str) -> Option<(i32, u32, u32)> {
         })
 }
 
-/// An ISO date (`1981-06-21`) from the ways people write one.
+/// An ISO date (`1990-07-17`) from the ways people write one.
 ///
-/// Day first for `21/06/1981`; the month-first reading is tried only when day-first is impossible
-/// (`06/21/1981`). A date in the future, or before 1900, is a typo and not a birthday.
+/// Day first for `17/07/1990`; the month-first reading is tried only when day-first is impossible
+/// (`07/17/1990`). A date in the future, or before 1900, is a typo and not a birthday.
 fn normalise_birth_date(value: &str) -> Result<String, FactRejection> {
     let text = collapse(value).to_lowercase();
     bounded(&text, usize::MAX)?;

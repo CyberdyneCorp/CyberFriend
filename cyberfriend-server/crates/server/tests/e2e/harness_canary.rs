@@ -17,7 +17,7 @@ use crate::{
     },
 };
 
-const WALLET: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+const WALLET: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 
 #[tokio::test]
 async fn a_host_no_fixture_answers_for_is_refused() {

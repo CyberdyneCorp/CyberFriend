@@ -415,7 +415,7 @@ async fn a_rebuilt_window_keeps_the_author_name() {
     let corpus = Corpus::new().await;
     let named = Message {
         author: PersonRef::new("discord", 713_763_086_305_329_162),
-        author_display: "leonardoaraujos".into(),
+        author_display: "leonardomoreira".into(),
         ..message(9001, 0, "the espresso machine is broken")
     };
     corpus.store.upsert_messages(&[named]).await.unwrap();
@@ -425,7 +425,7 @@ async fn a_rebuilt_window_keeps_the_author_name() {
         .await;
     assert_eq!(rebuilt.unwrap(), 1);
     let live = corpus.window_texts().await;
-    assert!(live[0].contains("leonardoaraujos:"), "{live:?}");
+    assert!(live[0].contains("leonardomoreira:"), "{live:?}");
     assert!(!live[0].contains("713763086305329162"), "{live:?}");
 }
 

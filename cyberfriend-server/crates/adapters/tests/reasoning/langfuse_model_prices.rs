@@ -49,17 +49,12 @@ fn the_configured_models_are_the_environment_else_the_defaults() {
         "CHAT_MODEL" => "default-CHAT_MODEL",
         "EXTRACTION_MODEL" => "default-EXTRACTION_MODEL",
         "EMBEDDING_MODEL" => "default-EMBEDDING_MODEL",
-        "MEDIA_AUDIO_MODEL" => "default-MEDIA_AUDIO_MODEL",
         other => panic!("no such setting: {other}"),
     };
-    let expected = [
-        "gpt-5.4-mini",
-        "default-EMBEDDING_MODEL",
-        "default-MEDIA_AUDIO_MODEL",
-    ];
+    let expected = ["gpt-5.4-mini", "default-EMBEDDING_MODEL"];
     let configured = configured_models(&HashMap::from(environment), default);
     assert_eq!(configured, expected);
-    assert_eq!(MODEL_SETTINGS.len(), 4);
+    assert_eq!(MODEL_SETTINGS.len(), 3);
 }
 
 #[test]

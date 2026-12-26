@@ -13,6 +13,21 @@ pub(super) fn messages(system: &str, user: &str) -> Value {
     ])
 }
 
+/// Models that reason unless told not to. While they do, they refuse a `temperature`, and Chat
+/// Completions refuses them function tools. Every request here sends the first and some the second.
+const REASONS_BY_DEFAULT: [&str; 1] = ["gpt-6-luna"];
+
+/// Switches reasoning off for a model that needs it. The field is otherwise left out: a self-hosted
+/// endpoint may refuse one it does not know.
+pub(super) fn switch_reasoning_off(body: &mut Value) {
+    if REASONS_BY_DEFAULT
+        .iter()
+        .any(|model| body["model"] == *model)
+    {
+        body["reasoning_effort"] = json!("none");
+    }
+}
+
 /// A tool call in the function shape.
 pub(super) struct FunctionCall<'a> {
     pub id: &'a str,

@@ -28,7 +28,7 @@ use crate::{
 };
 
 pub const WALLET: &str = "0xdd8a0000000000000000000000000000000063d6";
-const TYPED: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+const TYPED: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 
 pub fn now() -> DateTime<Utc> {
     september(18, 12)

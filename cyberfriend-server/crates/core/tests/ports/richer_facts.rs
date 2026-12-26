@@ -8,21 +8,21 @@ use cyberfriend_core::ports::facts::{
 #[test]
 fn birth_dates_are_stored_iso() {
     for value in [
-        "21/06/1981",
-        "21-06-1981",
-        "21.06.1981",
-        "1981-06-21",
-        "21 de junho de 1981",
-        "June 21 1981",
-        "June 21st, 1981",
-        "21 June 1981",
-        "06/21/1981",
+        "17/07/1990",
+        "17-07-1990",
+        "17.07.1990",
+        "1990-07-17",
+        "17 de julho de 1990",
+        "July 17 1990",
+        "July 17th, 1990",
+        "17 July 1990",
+        "07/17/1990",
         // Digits of other scripts, as the Python release reads them.
-        "٢١/٠٦/١٩٨١",
-        "𝟚𝟙/𝟘𝟞/𝟙𝟡𝟠𝟙",
+        "١٧/٠٧/١٩٩٠",
+        "𝟙𝟟/𝟘𝟟/𝟙𝟡𝟡𝟘",
     ] {
         let stored = normalise_fact(FactKind::BirthDate, value);
-        assert_eq!(stored.as_deref(), Ok("1981-06-21"), "{value:?}");
+        assert_eq!(stored.as_deref(), Ok("1990-07-17"), "{value:?}");
     }
 }
 
@@ -30,12 +30,12 @@ fn birth_dates_are_stored_iso() {
 fn impossible_future_and_partial_birth_dates_are_refused() {
     let tomorrow = Local::now().date_naive() + Days::new(1);
     for value in [
-        "31/02/1981",
-        "21/13/1981",
+        "31/02/1990",
+        "17/13/1990",
         "1850-01-01",
         "1899-12-31",
         &tomorrow.to_string(),
-        "21 de junho",
+        "17 de julho",
         "soon",
         "",
     ] {

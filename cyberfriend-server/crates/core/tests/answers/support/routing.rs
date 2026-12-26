@@ -42,7 +42,7 @@ pub const BOTH: &str = "defi_positions:defi_positions";
 /// Every chain tool that takes one address, and the web.
 pub const ALL: [&str; 5] = [WALLET, LIQUIDITY, LENDING, BOTH, WEB];
 
-pub const ADDRESS: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+pub const ADDRESS: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 pub const SAVED: &str = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68";
 
 /// A tool by its server-qualified name. What it describes is not read here.

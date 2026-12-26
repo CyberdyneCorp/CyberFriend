@@ -87,13 +87,6 @@ CyberdyneAuth and Pyloros both work; `ADMIN_OIDC_ISSUER`, `ACCOUNT_PROVISIONING_
 ## Obligations and ingest
 
 - **Only one ingest runs at a time.** A second one waits until the first stops. The lock is a PostgreSQL session lock, so `DATABASE_URL` must be a direct connection or a session pooler, not a transaction pooler. A Python ingest does not take the lock: stop it before starting this one.
-- **Reconciliation no longer deletes messages that still exist.** Every 15 minutes, both releases compare the last 24 hours with Discord's history. The Python release takes these for deleted, which is permanent:
-  - every message in a public thread, because the history of a channel does not contain its threads;
-  - everything older than the newest 100 messages when one of those is from a bot;
-  - what lies beyond 2,000 messages in one day;
-  - a message posted while the pass runs.
-
-  Here threads are compared with their own history, and before a message is deleted Discord is asked for it by id. Only the answer "unknown message" deletes it. A thread whose history cannot be read is skipped, so a deletion made there while the process was down can be missed.
 - **Deletions and edits of any age are found.** All stored history is compared at every start and then daily, at one request per 100 messages. Python never looked further back than 24 hours, so a deletion during a longer outage was missed for good.
 - A deletion or edit that cannot be saved is tried again for about 20 seconds. In a bulk deletion, one failure no longer stops the rest.
 - An edit is applied also when the message was sent before the last restart, and an original that is written late does not undo it.

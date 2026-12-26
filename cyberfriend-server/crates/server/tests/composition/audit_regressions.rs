@@ -94,8 +94,8 @@ fn a_citation_never_renders_an_empty_link_label() {
 
 #[test]
 fn a_known_author_is_used_as_the_label() {
-    let shown = rendered("leonardoaraujos");
-    assert!(shown.contains("[leonardoaraujos]"), "{shown}");
+    let shown = rendered("leonardomoreira");
+    assert!(shown.contains("[leonardomoreira]"), "{shown}");
 }
 
 /// Ending in the middle of a word reads as a fault, and makes the reader doubt the source.

@@ -35,13 +35,9 @@ pub struct ModelPrice {
     pub output_price: f64,
 }
 
-/// The settings that name a model whose calls are traced or billed.
-pub const MODEL_SETTINGS: [&str; 4] = [
-    "CHAT_MODEL",
-    "EXTRACTION_MODEL",
-    "EMBEDDING_MODEL",
-    "MEDIA_AUDIO_MODEL",
-];
+/// The settings that name a model whose calls are traced. Not `MEDIA_AUDIO_MODEL`: no transcription
+/// reaches Langfuse, and its model is priced per minute, which a table of token prices cannot say.
+pub const MODEL_SETTINGS: [&str; 3] = ["CHAT_MODEL", "EXTRACTION_MODEL", "EMBEDDING_MODEL"];
 
 /// The model each setting names in `environ`, else its default; each name once.
 pub fn configured_models<'a>(

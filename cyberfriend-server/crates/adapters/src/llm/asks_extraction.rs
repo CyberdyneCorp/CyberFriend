@@ -28,7 +28,7 @@ use super::{
 
 /// The cheap model: extraction runs over traffic, not over questions, so a frontier model here is a
 /// standing bill nobody asked for.
-pub const DEFAULT_MODEL: &str = "gpt-4o-mini";
+pub const DEFAULT_MODEL: &str = "gpt-6-luna";
 const MAX_RETRIES: u32 = 3;
 /// Deterministic. Two runs over the same message disagreeing about whether somebody owes something
 /// is worse than either answer.
@@ -150,12 +150,13 @@ impl OpenAICompatibleAskExtractor {
             let messages = completion::messages(&system, rendered);
             (messages, json!({"type": "json_object"}))
         };
-        let body = json!({
+        let mut body = json!({
             "model": self.model,
             "messages": messages,
-            "response_format": format,
-            "temperature": TEMPERATURE,
         });
+        completion::switch_reasoning_off(&mut body);
+        body["response_format"] = format;
+        body["temperature"] = json!(TEMPERATURE);
         let answer = Completion(self.endpoint.post(completion::PATH, &body).await?);
         if let Some((prompt, completion)) = answer.usage() {
             self.usage.record(prompt, completion);

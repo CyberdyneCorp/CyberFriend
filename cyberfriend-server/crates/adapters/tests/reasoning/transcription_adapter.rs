@@ -16,7 +16,7 @@ fn ogg() -> Vec<u8> {
 
 async fn transcribe(server: &Arc<FakeServer>) -> Result<String, TranscriptionFailed> {
     let endpoint = Endpoint::new(server.clone(), "https://api.openai.com/v1/", "media-key");
-    let transcriber = OpenAICompatibleTranscriber::new(endpoint, "gpt-4o-mini-transcribe");
+    let transcriber = OpenAICompatibleTranscriber::new(endpoint, "gpt-transcribe");
     let name = "../../etc/passwd";
     transcriber.transcribe(ogg(), "audio/ogg", name).await
 }
@@ -38,7 +38,7 @@ async fn the_request_is_a_multipart_post_to_audio_transcriptions() {
     assert_eq!(request.url.as_str(), url);
     assert_eq!(request.headers["authorization"], "Bearer media-key");
     for part in [
-        b"name=\"model\"\r\n\r\ngpt-4o-mini-transcribe".as_slice(),
+        b"name=\"model\"\r\n\r\ngpt-transcribe".as_slice(),
         b"name=\"response_format\"\r\n\r\njson",
         // The name comes from the verified type, never from the upload.
         b"filename=\"audio.ogg\"\r\nContent-Type: audio/ogg\r\n\r\nOggS",

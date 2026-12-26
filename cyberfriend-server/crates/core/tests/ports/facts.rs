@@ -134,8 +134,8 @@ fn real_names_are_accepted() {
 
 #[test]
 fn a_name_is_collapsed_to_one_line() {
-    let name = stored(FactKind::PreferredName, "  Leo \n  Araujo ");
-    assert_eq!(name, "Leo Araujo");
+    let name = stored(FactKind::PreferredName, "  Leo \n  Moreira ");
+    assert_eq!(name, "Leo Moreira");
 }
 
 #[test]

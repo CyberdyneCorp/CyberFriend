@@ -13,7 +13,7 @@ use cyberfriend_core::{
 
 use super::asked;
 
-const WALLET: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+const WALLET: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 const OTHER: &str = "0xD5C95aF87F6e1E83507AC96b2eE4484B9AFEbDd5";
 
 fn pools() -> String {

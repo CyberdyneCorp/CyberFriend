@@ -82,19 +82,19 @@ pub async fn renderings() -> Texts {
 // --- facts ----------------------------------------------------------------
 
 const SAVED: [&str; 2] = [
-    "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0",
+    "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0",
     "0xdd8a0000000000000000000000000000000063d6",
 ];
 
 const SAMPLES: [(FactKind, &str); 11] = [
-    (FactKind::FullName, "Leonardo Araujo"),
+    (FactKind::FullName, "Leonardo Moreira"),
     (FactKind::PreferredName, "Leo"),
     (FactKind::PreferredLanguage, "portuguese"),
     (FactKind::PreferredCurrency, "BRL"),
     (FactKind::Email, "leo_a@example.com"),
     (FactKind::Phone, "+55 11 91234-5678"),
     (FactKind::HomeAddress, "Rua das Flores, 123"),
-    (FactKind::BirthDate, "1981-06-21"),
+    (FactKind::BirthDate, "1990-07-17"),
     (FactKind::EthWallet, SAVED[0]),
     (FactKind::EthWallet, SAVED[1]),
     (

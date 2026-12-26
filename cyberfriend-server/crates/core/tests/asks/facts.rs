@@ -154,7 +154,7 @@ async fn forgetting_one_fact_keeps_the_others() {
 }
 
 fn wallet(last: usize) -> String {
-    format!("0xB26B933a075fbb3d4e8b0925cad4f2bc3454750{last}")
+    format!("0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e{last}")
 }
 
 /// Saving one already held is never refused, and one wallet is forgotten in whatever case it is

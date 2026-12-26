@@ -6,6 +6,7 @@ mod backfill_extraction;
 #[path = "../../../../postgres/tests/integration/support.rs"]
 pub mod database;
 mod decisions_backfill;
+mod deletion_ordering;
 mod erasure;
 mod facts_live;
 mod facts_store;

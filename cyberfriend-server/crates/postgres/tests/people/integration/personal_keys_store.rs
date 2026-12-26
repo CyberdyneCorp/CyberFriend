@@ -38,12 +38,29 @@ fn bob() -> PersonRef {
     discord(8202)
 }
 
+const HERE: Option<&str> = Some("https://cyberwealth.example:443");
+const ELSEWHERE: Option<&str> = Some("https://attacker.example:443");
+
+fn build(db: &TestDatabase, secrets_key: &str, address: Option<&str>) -> PostgresPersonalKeyStore {
+    let cipher = secrets_cipher(secrets_key).unwrap();
+    PostgresPersonalKeyStore::new(db.pool(), cipher, address.map(str::to_owned))
+}
+
 fn store_under(db: &TestDatabase, secrets_key: &str) -> PostgresPersonalKeyStore {
-    PostgresPersonalKeyStore::new(db.pool(), secrets_cipher(secrets_key).unwrap())
+    build(db, secrets_key, HERE)
+}
+
+/// Keys for a server at `address`.
+fn store_at(db: &TestDatabase, address: Option<&str>) -> PostgresPersonalKeyStore {
+    build(db, SECRETS_KEY, address)
 }
 
 fn store(db: &TestDatabase) -> PostgresPersonalKeyStore {
-    store_under(db, SECRETS_KEY)
+    store_at(db, HERE)
+}
+
+async fn sealed(db: &TestDatabase) -> Vec<u8> {
+    db.value("SELECT ciphertext FROM person_secret").await
 }
 
 async fn save(keys: &PostgresPersonalKeyStore, person: &PersonRef, key: &str) {
@@ -131,6 +148,51 @@ async fn a_rotated_secrets_key_reads_no_key() {
     save(&store(&db), &alice(), KEY).await;
     let rotated = store_under(&db, ROTATED);
     assert_eq!(key_of(&rotated, &alice()).await, None);
+}
+
+/// An admin who points `cyberwealth` elsewhere does not get people's keys there. Moving it back makes
+/// them usable again: nothing was rewritten meanwhile.
+#[tokio::test]
+async fn a_key_is_not_opened_for_a_server_at_another_address() {
+    let db = TestDatabase::new().await;
+    save(&store(&db), &alice(), KEY).await;
+    let before = sealed(&db).await;
+    for address in [ELSEWHERE, None] {
+        assert_eq!(key_of(&store_at(&db, address), &alice()).await, None);
+    }
+    assert_eq!(sealed(&db).await, before);
+    assert_eq!(key_of(&store(&db), &alice()).await.as_deref(), Some(KEY));
+}
+
+/// Keys from before the address was sealed in keep working, and only here.
+#[tokio::test]
+async fn a_key_saved_without_an_address_is_bound_by_its_first_use() {
+    let db = TestDatabase::new().await;
+    save(&store_at(&db, None), &alice(), KEY).await;
+    let unbound = sealed(&db).await;
+    assert_eq!(key_of(&store(&db), &alice()).await.as_deref(), Some(KEY));
+
+    assert_ne!(sealed(&db).await, unbound);
+    assert_eq!(
+        last_four_of(&store(&db), &alice()).await.as_deref(),
+        Some("_Zq9")
+    );
+    assert_eq!(key_of(&store(&db), &alice()).await.as_deref(), Some(KEY));
+    assert_eq!(key_of(&store_at(&db, ELSEWHERE), &alice()).await, None);
+}
+
+#[tokio::test]
+async fn binding_leaves_a_key_replaced_meanwhile_alone() {
+    let db = TestDatabase::new().await;
+    let keys = store(&db);
+    save(&store_at(&db, None), &alice(), KEY).await;
+    let unbound = sealed(&db).await;
+    save(&keys, &alice(), OTHER_KEY).await;
+    let person = person_id(&db, &alice()).await;
+    keys.reseal(person, CYBERWEALTH, &unbound, KEY)
+        .await
+        .unwrap();
+    assert_eq!(key_of(&keys, &alice()).await.as_deref(), Some(OTHER_KEY));
 }
 
 #[tokio::test]

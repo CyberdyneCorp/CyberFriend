@@ -5,6 +5,7 @@
 mod asks_extraction;
 mod embeddings;
 mod endpoint;
+mod extraction_requests;
 #[allow(dead_code)]
 #[path = "../federation/support.rs"]
 mod federation;

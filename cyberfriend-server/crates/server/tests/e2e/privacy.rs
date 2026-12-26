@@ -13,7 +13,7 @@ use crate::{
 };
 
 const EMAIL: &str = "leo.privacy@example.com";
-const PHONE: &str = "+5521980703795";
+const PHONE: &str = "+5521999990123";
 
 async fn leo_with_facts(bot: &E2EBot) -> Person {
     let leo = bot.person("Leo").await;
@@ -71,7 +71,7 @@ async fn in_a_channel_counts_and_kinds_only_then_details_by_dm() {
         "{}",
         shown.text()
     );
-    shown.assert_hides(&[EMAIL, PHONE, "980703795"]);
+    shown.assert_hides(&[EMAIL, PHONE, "999990123"]);
 
     let ana = bot.person("Ana").await;
     let intruder = bot

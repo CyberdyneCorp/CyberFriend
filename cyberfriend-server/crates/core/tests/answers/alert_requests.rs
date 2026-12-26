@@ -32,7 +32,7 @@ use crate::support::{
     person,
 };
 
-const TYPED: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+const TYPED: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 const EN: AlertLanguage = AlertLanguage::English;
 const PT: AlertLanguage = AlertLanguage::Portuguese;
 

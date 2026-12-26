@@ -29,13 +29,13 @@ const PT: Language = Language::Portuguese;
 
 const VALUES: [(FactKind, &str); 7] = [
     (FactKind::Email, "leo@example.com"),
-    (FactKind::Phone, "+5521980703795"),
+    (FactKind::Phone, "+5521999990123"),
     (FactKind::HomeAddress, "Rua das Flores 12"),
-    (FactKind::BirthDate, "1981-06-21"),
-    (FactKind::FullName, "Leonardo Araujo"),
+    (FactKind::BirthDate, "1990-07-17"),
+    (FactKind::FullName, "Leonardo Moreira"),
     (
         FactKind::EthWallet,
-        "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0",
+        "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0",
     ),
     (FactKind::PreferredName, "Leo"),
 ];
@@ -208,8 +208,8 @@ fn the_dm_view_shows_the_values() {
         &in_dm(&inventory()),
         &[
             "`leo@example.com`",
-            "+5521980703795",
-            "21 June 1981",
+            "+5521999990123",
+            "17 July 1990",
             "when is the secret launch?",
             "**7** - every 24h - any news on the treasury report? (found nothing)",
             "**3** - LP range - base `…1234`",

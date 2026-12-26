@@ -216,7 +216,7 @@ fn a_first_name_matches_everyone_who_has_it_accents_aside() {
 
 #[test]
 fn a_prefix_and_a_surname_match() {
-    let leo = candidate(41, "Leonardo Araujo");
+    let leo = candidate(41, "Leonardo Moreira");
     let people = [leo.clone(), ana()];
     assert_eq!(
         matching("Leo", people.clone(), 6),

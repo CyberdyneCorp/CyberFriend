@@ -12,7 +12,7 @@ use super::asked;
 
 const RANGE: AlertKind = AlertKind::LpRange;
 const HEALTH: AlertKind = AlertKind::AaveHealth;
-const ADDRESS: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+const ADDRESS: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 
 fn requested(text: &str) -> AlertIntent {
     alert_intent(text, &[]).unwrap_or_else(|| panic!("{text:?} is not a request"))

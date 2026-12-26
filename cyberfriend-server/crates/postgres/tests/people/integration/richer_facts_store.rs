@@ -56,13 +56,13 @@ async fn saving_a_second_wallet_adds_it() {
 async fn every_other_kind_is_still_replaced() {
     let db = TestDatabase::new().await;
     let store = PostgresFactStore::new(db.pool());
-    save(&store, &leo(), FactKind::HomeAddress, "Vargem Grande").await;
+    save(&store, &leo(), FactKind::HomeAddress, "Campo Belo").await;
     save(&store, &leo(), FactKind::HomeAddress, "Rio de Janeiro").await;
-    save(&store, &leo(), FactKind::BirthDate, "21/06/1981").await;
+    save(&store, &leo(), FactKind::BirthDate, "17/07/1990").await;
     let address = values(&store, &leo(), FactKind::HomeAddress).await;
     assert_eq!(address, ["Rio de Janeiro"]);
     let born = values(&store, &leo(), FactKind::BirthDate).await;
-    assert_eq!(born, ["1981-06-21"]);
+    assert_eq!(born, ["1990-07-17"]);
 }
 
 #[tokio::test]
@@ -104,10 +104,10 @@ async fn forgetting_the_wallet_kind_forgets_every_wallet() {
     for number in 1..=3 {
         save(&store, &leo(), FactKind::EthWallet, &wallet(number)).await;
     }
-    save(&store, &leo(), FactKind::Phone, "+5521980703795").await;
+    save(&store, &leo(), FactKind::Phone, "+5521999990123").await;
     let forgotten = store.forget_fact(&leo(), FactKind::EthWallet, None).await;
     assert!(forgotten.unwrap());
     assert!(values(&store, &leo(), FactKind::EthWallet).await.is_empty());
     let phone = values(&store, &leo(), FactKind::Phone).await;
-    assert_eq!(phone, ["+5521980703795"]);
+    assert_eq!(phone, ["+5521999990123"]);
 }

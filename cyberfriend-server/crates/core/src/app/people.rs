@@ -6,7 +6,7 @@
 //! 1. the whole name equals a person's name ("João Silva" is João Silva, even when a João Silveira
 //!    exists);
 //! 2. otherwise, the name starts a person's name, word by word, the last typed word allowed to be a
-//!    prefix ("Leo" for "Leonardo Araujo", "João S" for "João Silva"), or is one of the words of it
+//!    prefix ("Leo" for "Leonardo Moreira", "João S" for "João Silva"), or is one of the words of it
 //!    ("Silva").
 //!
 //! Several matches in the winning tier are returned together; choosing between them is the asker's

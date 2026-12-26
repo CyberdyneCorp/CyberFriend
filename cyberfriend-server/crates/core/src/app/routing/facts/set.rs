@@ -24,7 +24,7 @@ fn is_or_shaped(shape: &str) -> String {
     format!(r"(?:\s*:?\s+{IS}|\s*:|(?=\s+{shape}(?!.*\?)))")
 }
 
-/// A date that starts with a digit ("21/06/1981") or a month name ("June 21").
+/// A date that starts with a digit ("17/07/1990") or a month name ("July 17").
 const DATE_SHAPE: &str = r"(?:\d|[a-zç]+\.?\s+\d)";
 
 /// The first that matches with a plausible value wins, so Bitcoin comes before Ethereum: "my btc
@@ -223,8 +223,8 @@ fn plausible(kind: FactKind, value: &str) -> bool {
 }
 
 /// Where a name stops: a comma, a semicolon or a sentence-ending period (not the one in "A.
-/// Santos"), and a connector. "Leo, tenho 45 anos" and "Leo e sou dev" are the name Leo and
-/// something else. A full name keeps " e " before a capitalised word, because "Araujo e Silva" is
+/// Santos"), and a connector. "Leo, tenho 36 anos" and "Leo e sou dev" are the name Leo and
+/// something else. A full name keeps " e " before a capitalised word, because "Moreira e Silva" is
 /// one surname.
 static NAME_END: LazyLock<Pattern> =
     LazyLock::new(|| Pattern::with_lookaround(r"[,;!?]|(?<=\w\w)\.(?=\s|$)"));
@@ -233,7 +233,7 @@ static FULL_NAME_CONNECTOR: LazyLock<Pattern> =
     LazyLock::new(|| Pattern::with_lookaround(r"\s(?:e|and)\s(?=[a-zà-ÿ])"));
 
 // The part of a value that has the kind's shape, when the rest of the clause is something else:
-// "+5521980703795 morro no Rio".
+// "+5521999990123 morro no Rio".
 static PHONE_PREFIX: LazyLock<Pattern> =
     LazyLock::new(|| Pattern::new(r"\A\+?\(?\d[\d\s\-().]*\d"));
 static BIRTH_DATE_PREFIX: LazyLock<Pattern> = LazyLock::new(|| {

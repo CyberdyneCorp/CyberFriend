@@ -44,6 +44,16 @@ WHERE s.",
   AND NOT EXISTS (SELECT 1 FROM person_opt_out o WHERE o.person_id = s.person_id)"
 );
 
+/// The same key under another seal. Keyed on the ciphertext that was opened, so a key replaced or
+/// forgotten in between is left as it is.
+///
+/// Binds: person_id, kind, the ciphertext read, the new one.
+/// No viewer: write; the same key sealed with its server's address, keyed on the person, the kind
+/// and the ciphertext just read for its owner's call. Returns no row.
+pub const RESEAL_KEY: &str = "\
+UPDATE person_secret SET ciphertext = $4
+WHERE person_id = $1 AND kind = $2 AND ciphertext = $3";
+
 /// Binds: platform, platform_user_id.
 /// No viewer: write; /forget and the like, keyed on the requester's own platform identity. Returns
 /// no row.

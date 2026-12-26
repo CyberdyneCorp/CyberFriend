@@ -140,7 +140,7 @@ fn a_blank_optional_setting_falls_back_to_its_default() {
     .unwrap();
     assert_eq!(settings.window_max_messages, 10);
     assert_eq!(settings.window_gap_seconds, 900);
-    assert_eq!(settings.chat_model, "gpt-4o");
+    assert_eq!(settings.chat_model, "gpt-6-luna");
     assert!(settings.indexed_channel_ids.is_empty());
     assert!(settings.infura_key.is_none());
 }
@@ -423,7 +423,7 @@ fn a_later_source_wins() {
     let all = [&BASE[..], &file, &process].concat();
     let owned = all.iter().map(|(k, v)| (k.to_string(), v.to_string()));
     let settings = Settings::from_variables(owned).unwrap();
-    assert_eq!(settings.chat_model, "gpt-4o");
+    assert_eq!(settings.chat_model, "gpt-6-luna");
     assert_eq!(settings.embedding_model, "from-process");
 }
 

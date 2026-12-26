@@ -29,22 +29,19 @@ use crate::logs::Logs;
 
 const KEY: &[u8] = &[b'k'; 32];
 const EMAIL: &str = "leo@example.com";
-const FULL_NAME: &str = "Leonardo Araujo dos Santos";
+const FULL_NAME: &str = "Leonardo Moreira dos Anjos";
 const CODE: &str = "abc123";
 
 const EVERYTHING: [(FactKind, &str); 7] = [
     (FactKind::FullName, FULL_NAME),
     (FactKind::PreferredName, "Leo"),
     (FactKind::Email, EMAIL),
-    (FactKind::Phone, "+5521980703795"),
-    (
-        FactKind::HomeAddress,
-        "Rio de Janeiro Brasil, Vargem Grande",
-    ),
-    (FactKind::BirthDate, "1981-06-21"),
+    (FactKind::Phone, "+5521999990123"),
+    (FactKind::HomeAddress, "Rio de Janeiro Brasil, Campo Belo"),
+    (FactKind::BirthDate, "1990-07-17"),
     (
         FactKind::EthWallet,
-        "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0",
+        "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0",
     ),
 ];
 

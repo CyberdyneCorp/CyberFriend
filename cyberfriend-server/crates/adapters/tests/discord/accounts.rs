@@ -17,7 +17,7 @@ use crate::support::person;
 
 const CONSENT_EN: &str = "\
     **Create my CyberdyneAuth account**\nI'll send CyberdyneAuth exactly this, and nothing \
-    else about you:\n• Name: Leonardo Araujo dos Santos\n• Email: leo@example.com\n• \
+    else about you:\n• Name: Leonardo Moreira dos Anjos\n• Email: leo@example.com\n• \
     Language: English\n\nCyberdyneAuth will email an invitation to that address. The \
     account works only once the invitation is accepted, so nobody gets an account through \
     an address they don't control.\n\nThe CyberdyneAuth account, with this name and email, \
@@ -27,7 +27,7 @@ const CONSENT_EN: &str = "\
 
 const CONSENT_PT: &str = "\
     **Criar minha conta CyberdyneAuth**\nVou enviar à CyberdyneAuth exatamente isto, e nada \
-    mais sobre você:\n• Nome: Leonardo Araujo dos Santos\n• Email: leo@example.com\n• \
+    mais sobre você:\n• Nome: Leonardo Moreira dos Anjos\n• Email: leo@example.com\n• \
     Idioma: português\n\nA CyberdyneAuth vai mandar um convite para esse endereço. A conta \
     só funciona depois que o convite for aceito, então ninguém ganha uma conta com um \
     endereço que não controla.\n\nA conta CyberdyneAuth, com este nome e email, **não** é \
@@ -47,7 +47,7 @@ fn draft(name: &str, language: Language) -> ConsentDraft {
 fn the_consent_text() {
     for (language, expected) in [(English, CONSENT_EN), (Portuguese, CONSENT_PT)] {
         assert_eq!(
-            consent_text(&draft("Leonardo Araujo dos Santos", language)),
+            consent_text(&draft("Leonardo Moreira dos Anjos", language)),
             expected
         );
     }

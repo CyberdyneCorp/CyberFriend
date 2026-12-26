@@ -94,6 +94,15 @@ pub fn is_secure(url: &str) -> bool {
     url.scheme() == "https" || (url.scheme() == "http" && local)
 }
 
+/// Scheme, host and port: the server an address reaches, whatever the path. `None` when it is not
+/// the address of a server.
+pub fn origin(url: &str) -> Option<String> {
+    let url = Url::parse(url).ok()?;
+    let host = url.host_str()?.trim_matches(['[', ']']);
+    let port = url.port_or_known_default()?;
+    Some(format!("{}://{host}:{port}", url.scheme()))
+}
+
 /// Every `FEDERATION_AUTH_*` credential, by server name.
 ///
 /// Fails for a key naming no configured server, a half-written credential, or a bearer that would

@@ -27,7 +27,7 @@ const CLOCKS: [(&str, &str, Tz); 5] = [
     ("_long_day", "2026-11-02T17:00:00Z", America::New_York),
 ];
 
-const ADDRESS: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+const ADDRESS: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 
 fn before() -> [(&'static str, Vec<String>); 3] {
     let asked = |questions: &[&str]| questions.iter().map(|q| (*q).to_owned()).collect();
@@ -52,7 +52,7 @@ fn people() -> Vec<PersonCandidate> {
         "Joao Silveira",
         "Leo",
         "leo",
-        "Leonardo Araujo",
+        "Leonardo Moreira",
         "Ana",
         "Ana Maria",
         "Bea",

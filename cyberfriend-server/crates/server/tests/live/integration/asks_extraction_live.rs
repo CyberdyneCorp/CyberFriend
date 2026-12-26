@@ -33,7 +33,7 @@ fn variable(name: &str, default: &str) -> String {
 /// Which model, and where. The heading of each report.
 fn measured_at() -> (String, String) {
     (
-        variable("ASK_EXTRACTION_MODEL", "gpt-4o-mini"),
+        variable("ASK_EXTRACTION_MODEL", "gpt-6-luna"),
         variable("LLM_BASE_URL", OPENAI),
     )
 }

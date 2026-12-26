@@ -11,9 +11,9 @@ use cyberfriend_core::app::reasoning::{
         MissingCapabilityError, ModelCapability, Stage, missing_capabilities,
         required_capabilities, validate_model_capabilities,
     },
-    ports::ChatModel,
+    ports::{ChatModel, ToolDefinition},
 };
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 use super::support::{FakeServer, chat, completion, config, saying};
 
@@ -93,6 +93,41 @@ fn a_declared_capable_model_constructs() {
     let (chat, _) = evaluating("{}");
     assert_eq!(chat.model(), "local-qwen3");
     assert_eq!(*chat.provides(), FULL.into());
+}
+
+// --- models that reason by default -------------------------------------
+
+/// `gpt-6-luna` refuses `temperature` and tools while it reasons, which it does by default. Another
+/// endpoint may refuse the parameter itself.
+#[tokio::test]
+async fn reasoning_is_switched_off_only_for_a_model_that_needs_it() {
+    let tool = ToolDefinition {
+        name: "issues:search".into(),
+        description: String::new(),
+        input_schema: Map::new(),
+    };
+    let calls = json!([{"id": "1", "function": {"name": "ping", "arguments": "{}"}}]);
+    for (model, sent) in [("gpt-6-luna", json!("none")), ("local-qwen3", Value::Null)] {
+        let server = FakeServer::answering(&completion(&json!(r#"{"ok": true}"#), &calls));
+        let config = ChatConfig {
+            provides: Some(FULL.into()),
+            ..ChatConfig::new(model, [Stage::Evaluate, Stage::FederatedTools])
+        };
+        let chat = OpenAICompatibleChat::new(server.endpoint(), config).unwrap();
+        chat.complete_text("sys", "user").await.unwrap();
+        verdict(&chat).await.unwrap();
+        let tools = [tool.clone()];
+        let answer = chat.complete_with_tools("sys", "user", &tools);
+        answer.await.unwrap();
+        chat.probe().await.unwrap();
+
+        let bodies = server.bodies();
+        assert_eq!(bodies.len(), 5);
+        for body in bodies {
+            assert_eq!(body["reasoning_effort"], sent, "{body}");
+            assert_eq!(body["temperature"], 0.0);
+        }
+    }
 }
 
 // --- reading responses -------------------------------------------------

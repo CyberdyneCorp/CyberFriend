@@ -7,7 +7,7 @@ use cyberfriend_core::app::{
 
 use super::asked;
 
-const ADDRESS: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+const ADDRESS: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
 const MY_WEEK: &str = "what did my wallet do this week?";
 
 /// The query, if it is about activity.
@@ -205,8 +205,8 @@ fn what_happened_to_my_wallet_is_still_activity() {
 #[test]
 fn joined_o_que_is_an_activity_question() {
     let cases = [
-        "oque essa carteira fez nos ultimos dias? 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
-        "oq essa carteira fez essa semana? 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
+        "oque essa carteira fez nos ultimos dias? 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
+        "oq essa carteira fez essa semana? 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
     ];
     for text in cases {
         assert!(activity(text, &[]).is_some(), "{text:?}");

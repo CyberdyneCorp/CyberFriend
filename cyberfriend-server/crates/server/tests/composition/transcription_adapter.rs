@@ -17,7 +17,7 @@ fn voice_questions_are_off_by_default_with_the_documented_limits() {
     assert_eq!(settings.voice_max_seconds, 120);
     assert_eq!(settings.voice_person_monthly_minutes, 60);
     assert_eq!(settings.media_audio_monthly_minutes, 1500);
-    assert_eq!(settings.media_audio_model, "gpt-4o-mini-transcribe");
+    assert_eq!(settings.media_audio_model, "gpt-transcribe");
     assert_eq!(settings.media_base_url, "https://api.openai.com/v1");
 }
 

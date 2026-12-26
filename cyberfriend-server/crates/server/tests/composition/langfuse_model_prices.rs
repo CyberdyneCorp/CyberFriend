@@ -10,7 +10,6 @@ fn model<'a>(settings: &'a Settings, name: &str) -> &'a str {
         "CHAT_MODEL" => &settings.chat_model,
         "EXTRACTION_MODEL" => &settings.extraction_model,
         "EMBEDDING_MODEL" => &settings.embedding_model,
-        "MEDIA_AUDIO_MODEL" => &settings.media_audio_model,
         other => panic!("no such setting: {other}"),
     }
 }

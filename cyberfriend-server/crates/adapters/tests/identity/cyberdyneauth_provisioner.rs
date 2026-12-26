@@ -215,7 +215,7 @@ impl Rig {
 fn request() -> ProvisioningRequest {
     ProvisioningRequest {
         email: "leo@example.com".into(),
-        name: Some("Leo Araujo".into()),
+        name: Some("Leo Moreira".into()),
         locale: Some("pt-BR".into()),
     }
 }
@@ -244,7 +244,7 @@ async fn a_202_is_accepted_and_only_email_name_and_locale_are_sent() {
     let sent = rig.provisions().await;
     assert_eq!(sent.len(), 1);
     let body: Value = sent[0].body_json().unwrap();
-    let expected = json!({"email": "leo@example.com", "name": "Leo Araujo", "locale": "pt-BR"});
+    let expected = json!({"email": "leo@example.com", "name": "Leo Moreira", "locale": "pt-BR"});
     assert_eq!(body, expected);
     assert_eq!(authorization(&sent[0]), Some("Bearer tok-1"));
 }
@@ -554,7 +554,7 @@ async fn nothing_personal_or_secret_is_logged() {
         "{written}"
     );
     written += &format!("{refusal} {refusal:?} {:?}", rig.adapter);
-    for value in ["leo@example.com", "Leo Araujo", "s3cret", "tok-1"] {
+    for value in ["leo@example.com", "Leo Moreira", "s3cret", "tok-1"] {
         assert!(!written.contains(value), "{value} in {written}");
     }
 }

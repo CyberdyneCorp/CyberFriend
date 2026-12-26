@@ -8,7 +8,7 @@ use cyberfriend_adapters::chain::activity_explorer::Row;
 use serde_json::{Value, json};
 
 pub const WALLET: &str = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68";
-pub const OTHER_WALLET: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+pub const OTHER_WALLET: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 
 pub const ZERO: &str = "0x0000000000000000000000000000000000000000";
 pub const USDC: &str = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";

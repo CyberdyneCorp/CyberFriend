@@ -19,7 +19,7 @@ use crate::support::{
     front::Recording,
 };
 
-const PHONE: &str = "+55 21 980703795";
+const PHONE: &str = "+55 21 999990123";
 
 async fn with_phone() -> Desk {
     let desk = Desk::new();
@@ -84,12 +84,12 @@ async fn what_can_be_remembered_is_listed_not_searched() {
 #[tokio::test]
 async fn me_chamo_is_a_full_name() {
     let desk = Desk::new();
-    let introduction = "Oi me chamo Leonardo Araujo, pode me chamar de Leo, eu moro no Brasil em \
-                        vargem grande";
+    let introduction = "Oi me chamo Leonardo Moreira, pode me chamar de Leo, eu moro no Brasil em \
+                        campo belo";
     let text = desk.dm(introduction).await;
-    assert_eq!(desk.saved(FactKind::FullName), ["Leonardo Araujo"]);
+    assert_eq!(desk.saved(FactKind::FullName), ["Leonardo Moreira"]);
     assert_eq!(desk.saved(FactKind::PreferredName), ["Leo"]);
-    assert!(text.contains("Nome completo: **Leonardo Araujo**"));
+    assert!(text.contains("Nome completo: **Leonardo Moreira**"));
 }
 
 #[tokio::test]

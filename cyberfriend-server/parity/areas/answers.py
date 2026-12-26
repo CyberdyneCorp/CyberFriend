@@ -137,16 +137,16 @@ def fact_replies_to(text):
 
 # --- facts --------------------------------------------------------------------
 
-SAVED = ("0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0", "0xdd8a0000000000000000000000000000000063d6")
+SAVED = ("0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0", "0xdd8a0000000000000000000000000000000063d6")
 SAMPLES = [
-    (FactKind.FULL_NAME, "Leonardo Araujo"),
+    (FactKind.FULL_NAME, "Leonardo Moreira"),
     (FactKind.PREFERRED_NAME, "Leo"),
     (FactKind.PREFERRED_LANGUAGE, "portuguese"),
     (FactKind.PREFERRED_CURRENCY, "BRL"),
     (FactKind.EMAIL, "leo_a@example.com"),
     (FactKind.PHONE, "+55 11 91234-5678"),
     (FactKind.HOME_ADDRESS, "Rua das Flores, 123"),
-    (FactKind.BIRTH_DATE, "1981-06-21"),
+    (FactKind.BIRTH_DATE, "1990-07-17"),
     (FactKind.ETH_WALLET, SAVED[0]),
     (FactKind.ETH_WALLET, SAVED[1]),
     (FactKind.BTC_WALLET, "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq"),

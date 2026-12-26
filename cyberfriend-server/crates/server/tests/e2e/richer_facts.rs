@@ -5,25 +5,25 @@
 
 use crate::harness::{E2EBot, GENERAL, NOW};
 
-pub const INTRODUCTION: &str = "Oi Me chamo Leonardo Araujo dos Santos pode me Chamar de Leo, tenho 45 anos \
-     nasci em 21/06/1981 meu telefone e +5521980703795 morro no Rio de Janeiro \
-     Brasil, Vargem Grande minha walet e 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0 \
-     meu email leonardoaraujo.santos@gmail.com";
-pub const EMAIL: &str = "leonardoaraujo.santos@gmail.com";
-const WALLET: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+pub const INTRODUCTION: &str = "Oi Me chamo Leonardo Moreira dos Anjos pode me Chamar de Leo, tenho 36 anos \
+     nasci em 17/07/1990 meu telefone e +5521999990123 morro no Rio de Janeiro \
+     Brasil, Campo Belo minha walet e 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0 \
+     meu email leo.moreira@example.com";
+pub const EMAIL: &str = "leo.moreira@example.com";
+const WALLET: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 const OTHER_WALLET: &str = "0xd8da6bf26964af9d7eed9e03e53415d37aa96045";
-const PHONE: &str = "+5521980703795";
-const ADDRESS: &str = "Rio de Janeiro Brasil, Vargem Grande";
+const PHONE: &str = "+5521999990123";
+const ADDRESS: &str = "Rio de Janeiro Brasil, Campo Belo";
 const STORED: [(&str, &str); 7] = [
-    ("full_name", "Leonardo Araujo dos Santos"),
+    ("full_name", "Leonardo Moreira dos Anjos"),
     ("preferred_name", "Leo"),
-    ("birth_date", "1981-06-21"),
+    ("birth_date", "1990-07-17"),
     ("phone", PHONE),
     ("home_address", ADDRESS),
     ("eth_wallet", WALLET),
     ("email", EMAIL),
 ];
-const PRIVATE: [&str; 6] = ["980703795", "Vargem", "1981", "junho", WALLET, EMAIL];
+const PRIVATE: [&str; 6] = ["999990123", "Campo Belo", "1990", "julho", WALLET, EMAIL];
 
 fn owned(facts: &[(&str, &str)]) -> Vec<(String, String)> {
     facts
@@ -51,9 +51,9 @@ async fn the_production_introduction_in_a_dm_stores_every_fact() {
         lines,
         [
             "Aqui está o que salvei:",
-            "✓ Nome completo: **Leonardo Araujo dos Santos**",
+            "✓ Nome completo: **Leonardo Moreira dos Anjos**",
             "✓ Nome preferido: **Leo**",
-            "✓ Data de nascimento: **21 de junho de 1981**",
+            "✓ Data de nascimento: **17 de julho de 1990**",
             &format!("✓ Telefone: **{PHONE}**"),
             &format!("✓ Endereço: **{ADDRESS}**"),
             &format!("✓ Carteira Ethereum: **{WALLET}**"),
@@ -82,9 +82,9 @@ async fn what_do_you_know_about_me_lists_everything_in_a_dm() {
             .starts_with("Aqui está o que você me pediu para guardar:")
     );
     turn.assert_says(&[
-        "Leonardo Araujo dos Santos",
+        "Leonardo Moreira dos Anjos",
         "**Leo**",
-        "21 de junho de 1981",
+        "17 de julho de 1990",
         PHONE,
         ADDRESS,
         WALLET,
@@ -115,7 +115,7 @@ async fn in_a_channel_it_is_stored_but_nothing_private_is_shown() {
             "✓ {hidden}: salvo (mostrado só em mensagem direta)"
         )]);
     }
-    turn.assert_says(&["Leonardo Araujo dos Santos"]);
+    turn.assert_says(&["Leonardo Moreira dos Anjos"]);
 
     let shown = general.say("o que você sabe sobre mim?").await;
     shown.assert_hides(&PRIVATE);
@@ -138,7 +138,7 @@ async fn the_channel_message_is_withheld_from_the_corpus() {
 
     let kept: i64 = bot
         .database()
-        .value("SELECT count(*) FROM message WHERE content LIKE '%Vargem%'")
+        .value("SELECT count(*) FROM message WHERE content LIKE '%Campo Belo%'")
         .await;
     assert_eq!(kept, 0);
 }

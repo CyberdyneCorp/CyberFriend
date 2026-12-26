@@ -19,7 +19,7 @@ use crate::{
     },
 };
 
-const OTHER_WALLET: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+const OTHER_WALLET: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 
 /// The production process with alerts on.
 async fn alerts_bot() -> E2EBot {

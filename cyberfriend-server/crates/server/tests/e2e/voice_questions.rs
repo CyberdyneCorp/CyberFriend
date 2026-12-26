@@ -88,7 +88,7 @@ async fn a_portuguese_voice_question_is_answered_as_if_typed() {
     let asked = bot.web.sent_to(MEDIA_HOST);
     assert_eq!(asked.len(), 1);
     let holds = |part: &[u8]| asked[0].body.windows(part.len()).any(|bytes| bytes == part);
-    assert!(holds(&ogg_opus(3)) && holds(b"gpt-4o-mini-transcribe"));
+    assert!(holds(&ogg_opus(3)) && holds(b"gpt-transcribe"));
     assert_eq!(asked[0].headers["authorization"], "Bearer e2e-media");
     // The transcript is remembered as the question. The audio is nowhere.
     let remembered = dm.memory_turns().await;

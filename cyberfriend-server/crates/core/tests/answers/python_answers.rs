@@ -34,7 +34,7 @@ const CLOCKS: [(&str, &str, Tz); 2] = [
 ];
 
 fn before() -> [(&'static str, Vec<String>); 2] {
-    let pools = "liquidity pools of 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
+    let pools = "liquidity pools of 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
     [
         ("", Vec::new()),
         ("_after_address", vec![pools.into(), "obrigado".into()]),

@@ -90,7 +90,7 @@ async fn consent_link_user_area_and_delete_everything() {
     assert_eq!(prompt, "login");
 
     let told = announce(&bot).await;
-    told.assert_says(&[r"l\*\*\*@gmail.com", "Not you?"]);
+    told.assert_says(&[r"l\*\*\*@example.com", "Not you?"]);
     assert_eq!(told.only().labels(), ["Unlink"]);
     assert!(announce(&bot).await.sent.is_empty(), "announced once");
 

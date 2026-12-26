@@ -85,7 +85,7 @@ fn window_text_uses_a_name_not_an_account_id() {
     let author = PersonRef::new("discord", 713763086305329162);
     let at = Utc.with_ymd_and_hms(2026, 9, 15, 0, 0, 0).unwrap();
     let message = Message {
-        author_display: "leonardoaraujos".into(),
+        author_display: "leonardomoreira".into(),
         ..Message::new(
             1,
             channel(GENERAL),
@@ -95,6 +95,6 @@ fn window_text_uses_a_name_not_an_account_id() {
         )
     };
     let windows = WindowBuilder::default().build(&channel(GENERAL), &[message]);
-    assert!(windows[0].text.contains("leonardoaraujos:"));
+    assert!(windows[0].text.contains("leonardomoreira:"));
     assert!(!windows[0].text.contains("713763086305329162"));
 }

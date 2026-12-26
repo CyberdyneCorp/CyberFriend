@@ -70,7 +70,7 @@ fn contact_details_are_found() {
         ("leo (at) gmail (dot) com", Email),
         ("fullwidth leo＠gmail.com", Email),
         ("call +５５ １１ ９８７６５-４３２１", Phone),
-        ("contact me on telegram @leoaraujo", Contact),
+        ("contact me on telegram @leomoreira", Contact),
         ("add me on discord leo#1234", Contact),
     ] {
         assert_eq!(contact_in(text), Some(kind), "{text}");

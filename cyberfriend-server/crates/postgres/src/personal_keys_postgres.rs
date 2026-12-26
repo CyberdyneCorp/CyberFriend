@@ -1,9 +1,13 @@
 //! Implements [`PersonalKeyStore`]: keys sealed with AES-GCM.
 //!
 //! The key is sealed under `PERSONAL_SECRETS_KEY` before it reaches a statement, with
-//! `person_secret:<person id>:<kind>` as associated data, so a ciphertext copied onto another
-//! person's row, or read back under another kind, fails to open instead of being used as that
-//! person's bearer. Only the last four characters are stored in the clear.
+//! `person_secret:<person id>:<kind>:<server address>` as associated data, so a ciphertext copied
+//! onto another person's row, read back under another kind, or meant for a server that has since
+//! been moved to another address, fails to open instead of being sent. Only the last four
+//! characters are stored in the clear.
+//!
+//! A key saved before the address was part of it, or while no server was configured, opens without
+//! one. It is sealed again with the address the first time it is used.
 use async_trait::async_trait;
 use base64::{
     Engine, alphabet,
@@ -59,18 +63,68 @@ pub fn secrets_cipher(raw: &str) -> Result<TokenCipher, UnusableSecretsKey> {
     Ok(TokenCipher::new(key))
 }
 
-fn context(person_id: i64, kind: &str) -> String {
-    format!("person_secret:{person_id}:{kind}")
+fn context(person_id: i64, kind: &str, address: Option<&str>) -> String {
+    let context = format!("person_secret:{person_id}:{kind}");
+    match address {
+        Some(address) => format!("{context}:{address}"),
+        None => context,
+    }
 }
 
 pub struct PostgresPersonalKeyStore {
     pool: PgPool,
     cipher: TokenCipher,
+    address: Option<String>,
 }
 
 impl PostgresPersonalKeyStore {
-    pub fn new(pool: PgPool, cipher: TokenCipher) -> Self {
-        Self { pool, cipher }
+    /// `address` is where the server the keys are for is reached, `None` while none is configured.
+    pub fn new(pool: PgPool, cipher: TokenCipher, address: Option<String>) -> Self {
+        Self {
+            pool,
+            cipher,
+            address,
+        }
+    }
+
+    /// The associated data of a key sealed now.
+    fn bound(&self, person_id: i64, kind: &str) -> String {
+        context(person_id, kind, self.address.as_deref())
+    }
+
+    /// The key of a row sealed without an address, sealed again with the one configured.
+    async fn bind(
+        &self,
+        person_id: i64,
+        kind: &str,
+        sealed: &[u8],
+    ) -> anyhow::Result<Option<String>> {
+        let unbound = context(person_id, kind, None);
+        let Ok(key) = self.cipher.open(sealed, &unbound) else {
+            return Ok(None);
+        };
+        self.reseal(person_id, kind, sealed, &key).await?;
+        Ok(Some(key))
+    }
+
+    /// Seal a key again with the address, unless it was replaced meanwhile.
+    #[doc(hidden)]
+    pub async fn reseal(
+        &self,
+        person_id: i64,
+        kind: &str,
+        sealed: &[u8],
+        key: &str,
+    ) -> anyhow::Result<()> {
+        sqlx::query(personal_keys_sql::RESEAL_KEY)
+            .bind(person_id)
+            .bind(kind)
+            .bind(sealed)
+            .bind(self.cipher.seal(key, &self.bound(person_id, kind)))
+            .execute(&self.pool)
+            .await?;
+        tracing::info!(service = kind, "personal_keys.bound_to_address");
+        Ok(())
     }
 }
 
@@ -84,7 +138,7 @@ impl PersonalKeyStore for PostgresPersonalKeyStore {
     ) -> anyhow::Result<Option<HeldKey>> {
         let mut tx = self.pool.begin().await?;
         let person_id = person_id(&mut tx, person).await?;
-        let sealed = self.cipher.seal(key, &context(person_id, service));
+        let sealed = self.cipher.seal(key, &self.bound(person_id, service));
         let created: Option<DateTime<Utc>> = sqlx::query_scalar(personal_keys_sql::UPSERT_KEY)
             .bind(person_id)
             .bind(service)
@@ -110,13 +164,18 @@ impl PersonalKeyStore for PostgresPersonalKeyStore {
         let Some((person_id, sealed)) = row else {
             return Ok(None);
         };
-        let key = self.cipher.open(&sealed, &context(person_id, service));
-        if key.is_err() {
-            // A rotated PERSONAL_SECRETS_KEY or a tampered row. Treated as no key: the person is
-            // asked to connect again, nothing is sent.
+        let key = match self.cipher.open(&sealed, &self.bound(person_id, service)) {
+            Ok(key) => Some(key),
+            Err(_) if self.address.is_some() => self.bind(person_id, service, &sealed).await?,
+            Err(_) => None,
+        };
+        if key.is_none() {
+            // The server was moved to another address, PERSONAL_SECRETS_KEY was rotated, or the row
+            // was tampered with. Treated as no key: the person is asked to connect again, nothing
+            // is sent.
             tracing::error!(person = %person, service, "personal_keys.unreadable");
         }
-        Ok(key.ok())
+        Ok(key)
     }
 
     async fn held(&self, person: &PersonRef, service: &str) -> anyhow::Result<Option<HeldKey>> {

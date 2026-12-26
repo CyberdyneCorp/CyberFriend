@@ -88,12 +88,12 @@ pub fn rememberable(language: Language) -> String {
     say!(
         language,
         "I can remember these about you, if you tell me yourself:\n\
-         - your full name (`my name is Leonardo Araujo`)\n\
+         - your full name (`my name is Leonardo Moreira`)\n\
          - the name you'd like me to call you (`call me Leo`)\n\
          - your email address (`my email is ...`)\n\
          - your phone number (`my phone is ...`)\n\
          - your home address (`I live in ...`)\n\
-         - your birth date (`I was born on 21/06/1981`)\n\
+         - your birth date (`I was born on 17/07/1990`)\n\
          - the language you'd like answers in (`reply to me in Portuguese`)\n\
          - a currency to see money in besides US dollars (`my currency is euro`)\n\
          - your Ethereum wallets, up to 5 (`my wallet is 0x...`), and your Bitcoin wallets \
@@ -104,12 +104,12 @@ pub fn rememberable(language: Language) -> String {
          Your email, phone, address, birth date and wallets I only ever show you, in a direct \
          message.",
         "Posso guardar estas informações sobre você, se você mesmo me disser:\n\
-         - seu nome completo (`meu nome é Leonardo Araujo`)\n\
+         - seu nome completo (`meu nome é Leonardo Moreira`)\n\
          - como quer ser chamado (`pode me chamar de Leo`)\n\
          - seu e-mail (`meu email é ...`)\n\
          - seu telefone (`meu telefone é ...`)\n\
          - seu endereço (`moro em ...`)\n\
-         - sua data de nascimento (`nasci em 21/06/1981`)\n\
+         - sua data de nascimento (`nasci em 17/07/1990`)\n\
          - o idioma das respostas (`responda em português`)\n\
          - uma moeda para ver valores além do dólar (`prefiro ver em reais`)\n\
          - suas carteiras Ethereum, até 5 (`minha carteira é 0x...`), e suas carteiras Bitcoin \
@@ -233,8 +233,8 @@ fn malformed(kind: FactKind, language: Language) -> String {
         ),
         FactKind::BirthDate => say!(
             language,
-            "it isn't a past date I can read - try `21/06/1981` or `1981-06-21`",
-            "não é uma data passada que eu consiga ler - tente `21/06/1981` ou `1981-06-21`",
+            "it isn't a past date I can read - try `17/07/1990` or `1990-07-17`",
+            "não é uma data passada que eu consiga ler - tente `17/07/1990` ou `1990-07-17`",
         ),
         FactKind::PreferredCurrency => {
             let supported = supported_list();
@@ -428,8 +428,8 @@ const MONTHS: [(&str, &str); 12] = [
     ("December", "dezembro"),
 ];
 
-/// A stored value as it reads to its owner: a birth date spelled out, since "1981-06-21" and
-/// "06/21" both read wrongly to somebody, and a currency named as well as coded.
+/// A stored value as it reads to its owner: a birth date spelled out, since "1990-07-17" and
+/// "07/17" both read wrongly to somebody, and a currency named as well as coded.
 pub fn shown_value(kind: FactKind, value: &str, language: Language) -> String {
     let spelled = match kind {
         FactKind::PreferredCurrency => currency_name(value, language),

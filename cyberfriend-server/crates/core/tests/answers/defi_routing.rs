@@ -26,7 +26,7 @@ use crate::support::{
     },
 };
 
-const REPORT: &str = "Liquidity positions for `0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0`\n\n\
+const REPORT: &str = "Liquidity positions for `0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0`\n\n\
                       **Base**\n• Uniswap v3 #4558505 · WETH/USDC 0.05% · 🟢 in range\n  \
                       Range: 2,156.02 – 4,500.67 USDC per WETH · now 2,720.99";
 const FOLLOW_UP: &str = "Show me details of the Uniswap v4 open position";

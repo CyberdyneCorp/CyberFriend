@@ -42,7 +42,13 @@ pub const FULL: [ModelCapability; 3] = ModelCapability::ALL;
 /// A hint, not an authority. It covers models whose behaviour is known; anything else must be
 /// declared by the deployment, because a self-hosted stack serving a model of the same name may not
 /// support the same things.
-const FULLY_CAPABLE: [&str; 4] = ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini"];
+const FULLY_CAPABLE: [&str; 5] = [
+    "gpt-6-luna",
+    "gpt-4o",
+    "gpt-4o-mini",
+    "gpt-4.1",
+    "gpt-4.1-mini",
+];
 
 /// What a model is assumed to provide when nothing was declared.
 pub fn capabilities_for(model: &str) -> BTreeSet<ModelCapability> {
@@ -198,12 +204,17 @@ impl OpenAICompatibleChat {
 
     async fn probe_tool_calling(&self) -> anyhow::Result<()> {
         let parameters = json!({"type": "object", "properties": {}});
-        let body = json!({
+        let mut body = json!({
             "model": self.model,
             "messages": [{"role": "user", "content": "Call the ping tool."}],
-            "temperature": 0.0,
-            "tools": [tool_param("ping", "Answer a capability probe.", &parameters)],
         });
+        completion::switch_reasoning_off(&mut body);
+        body["temperature"] = json!(0.0);
+        body["tools"] = json!([tool_param(
+            "ping",
+            "Answer a capability probe.",
+            &parameters
+        )]);
         let answer = Completion(self.endpoint.post(completion::PATH, &body).await?);
         if !answer.has_tool_calls() {
             return Err(self.missing(format!(
@@ -226,6 +237,7 @@ impl OpenAICompatibleChat {
             "messages": completion::messages(system, user),
         });
         // The order in which the vendor's SDK writes the fields.
+        completion::switch_reasoning_off(&mut body);
         let mut extra = extra;
         for (name, value) in [
             ("response_format", extra["response_format"].take()),

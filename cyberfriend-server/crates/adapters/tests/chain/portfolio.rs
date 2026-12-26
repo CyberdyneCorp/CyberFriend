@@ -41,7 +41,7 @@ use crate::support::{
 };
 
 const WALLET: &str = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68";
-const SECOND: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+const SECOND: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 
 fn weth() -> TokenInfo {
     TokenInfo::new(WETH, "WETH", 18)

@@ -113,20 +113,24 @@ fn tools() -> [ToolDefinition; 2] {
 async fn a_chat_request_is_the_one_the_sdk_sends() {
     let (fixture, sent) = (Fixture::load(), Sent::default());
     let (system, user) = (&*fixture.system, &*fixture.user);
-    let config = ChatConfig::new("gpt-4o", [Stage::FederatedTools]);
-    let chat = OpenAICompatibleChat::new(sent.endpoint(true), config).unwrap();
+    // One is told not to reason, the other is not asked.
+    for model in ["gpt-4o", "gpt-6-luna"] {
+        let config = ChatConfig::new(model, [Stage::FederatedTools]);
+        let chat = OpenAICompatibleChat::new(sent.endpoint(true), config).unwrap();
+        let compare = |kind| fixture.compare(&format!("{model}/{kind}"), &sent);
 
-    let answer = chat.complete_json(system, user, &CRITIC_SCHEMA, "evidence_verdict");
-    answer.await.unwrap();
-    fixture.compare("json", &sent);
-    chat.complete_text(system, user).await.unwrap();
-    fixture.compare("text", &sent);
-    let tools = tools();
-    let answer = chat.complete_with_tools(system, user, &tools);
-    answer.await.unwrap();
-    fixture.compare("tools", &sent);
-    chat.probe().await.unwrap();
-    fixture.compare("probe", &sent);
+        let answer = chat.complete_json(system, user, &CRITIC_SCHEMA, "evidence_verdict");
+        answer.await.unwrap();
+        compare("json");
+        chat.complete_text(system, user).await.unwrap();
+        compare("text");
+        let tools = tools();
+        let answer = chat.complete_with_tools(system, user, &tools);
+        answer.await.unwrap();
+        compare("tools");
+        chat.probe().await.unwrap();
+        compare("probe");
+    }
 }
 
 #[tokio::test]

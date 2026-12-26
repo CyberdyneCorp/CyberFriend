@@ -420,7 +420,7 @@ async fn forget_here_keeps_facts() {
 /// Name and language everywhere; email and phone only where the one reader is their owner.
 #[tokio::test]
 async fn facts_reach_the_prompt_fenced_and_contact_details_only_in_a_dm() {
-    const PHONE: &str = "+55 21 98070 3795";
+    const PHONE: &str = "+55 21 99999 0123";
     let question = "what was decided about the deploy?";
     for (request, contact_shown) in [
         (in_general(LEO, question), false),

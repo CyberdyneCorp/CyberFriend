@@ -29,17 +29,17 @@ use crate::support::{
     routing::{ALL, Stack, WALLET as WALLET_TOOL, asking, calling},
 };
 
-const PRODUCTION: &str = "Oi Me chamo Leonardo Araujo dos Santos pode me Chamar de Leo, tenho 45 \
-                          anos nasci em 21/06/1981 meu telefone e +5521980703795 morro no Rio de \
-                          Janeiro Brasil, Vargem Grande minha walet e \
-                          0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0 meu email \
-                          leonardoaraujo.santos@gmail.com";
-const TYPED: &str = "0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0";
-const WALLET: &str = "0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0";
+const PRODUCTION: &str = "Oi Me chamo Leonardo Moreira dos Anjos pode me Chamar de Leo, tenho 36 \
+                          anos nasci em 17/07/1990 meu telefone e +5521999990123 morro no Rio de \
+                          Janeiro Brasil, Campo Belo minha walet e \
+                          0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0 meu email \
+                          leo.moreira@example.com";
+const TYPED: &str = "0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0";
+const WALLET: &str = "0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0";
 const OTHER: &str = "0xd8da6bf26964af9d7eed9e03e53415d37aa96045";
 const BTC: &str = "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq";
-const EMAIL: &str = "leonardoaraujo.santos@gmail.com";
-const ADDRESS: &str = "Rio de Janeiro Brasil, Vargem Grande";
+const EMAIL: &str = "leo.moreira@example.com";
+const ADDRESS: &str = "Rio de Janeiro Brasil, Campo Belo";
 
 fn stated<const N: usize>(facts: [(FactKind, &str); N]) -> Vec<(FactKind, String)> {
     let owned = |(kind, value): (FactKind, &str)| (kind, value.to_owned());
@@ -72,10 +72,10 @@ fn the_production_introduction_is_every_fact_it_states() {
     assert_eq!(
         intent.sets,
         stated([
-            (FactKind::FullName, "Leonardo Araujo dos Santos"),
+            (FactKind::FullName, "Leonardo Moreira dos Anjos"),
             (FactKind::PreferredName, "Leo"),
-            (FactKind::BirthDate, "21/06/1981"),
-            (FactKind::Phone, "+5521980703795"),
+            (FactKind::BirthDate, "17/07/1990"),
+            (FactKind::Phone, "+5521999990123"),
             (FactKind::HomeAddress, ADDRESS),
             (FactKind::EthWallet, TYPED),
             (FactKind::Email, EMAIL),
@@ -90,11 +90,11 @@ async fn the_production_introduction_is_saved_and_confirmed_in_portuguese() {
     let text = desk.dm(PRODUCTION).await;
     assert!(desk.answers.seen().is_empty());
     for (kind, value) in [
-        (FactKind::FullName, "Leonardo Araujo dos Santos"),
+        (FactKind::FullName, "Leonardo Moreira dos Anjos"),
         (FactKind::PreferredName, "Leo"),
-        (FactKind::Phone, "+5521980703795"),
+        (FactKind::Phone, "+5521999990123"),
         (FactKind::HomeAddress, ADDRESS),
-        (FactKind::BirthDate, "1981-06-21"),
+        (FactKind::BirthDate, "1990-07-17"),
         (FactKind::Email, EMAIL),
         (FactKind::EthWallet, WALLET),
     ] {
@@ -102,14 +102,14 @@ async fn the_production_introduction_is_saved_and_confirmed_in_portuguese() {
     }
     let expected = [
         "Aqui está o que salvei:",
-        "✓ Nome completo: **Leonardo Araujo dos Santos**",
+        "✓ Nome completo: **Leonardo Moreira dos Anjos**",
         "✓ Nome preferido: **Leo**",
-        "✓ Data de nascimento: **21 de junho de 1981**",
-        "✓ Telefone: **+5521980703795**",
-        "✓ Endereço: **Rio de Janeiro Brasil, Vargem Grande**",
+        "✓ Data de nascimento: **17 de julho de 1990**",
+        "✓ Telefone: **+5521999990123**",
+        "✓ Endereço: **Rio de Janeiro Brasil, Campo Belo**",
         // "Ethereum" keeps its capital.
-        "✓ Carteira Ethereum: **0xb26b933a075fbb3d4e8b0925cad4f2bc345475e0**",
-        "✓ E-mail: `leonardoaraujo.santos@gmail.com`",
+        "✓ Carteira Ethereum: **0xa11ce5d0c4f27b9e6308d1f5a2e4b7c96d0875e0**",
+        "✓ E-mail: `leo.moreira@example.com`",
         "✗ Idade: não guardo, ela vem da sua data de nascimento",
     ];
     assert_eq!(text.lines().collect::<Vec<_>>(), expected);
@@ -120,12 +120,12 @@ async fn in_a_channel_nothing_private_from_the_introduction_is_repeated() {
     let desk = Desk::new();
     let text = desk.channel(PRODUCTION).await;
     assert_eq!(desk.saved(FactKind::HomeAddress), [ADDRESS]);
-    for private in ["980703795", "Vargem", "1981", WALLET, EMAIL] {
+    for private in ["999990123", "Campo Belo", "1990", WALLET, EMAIL] {
         assert!(!text.contains(private), "{private}");
     }
     assert!(text.contains("✓ Endereço: salvo (mostrado só em mensagem direta)"));
     assert!(text.contains("✓ Data de nascimento: salvo (mostrado só em mensagem direta)"));
-    assert!(text.contains("Leonardo Araujo dos Santos"));
+    assert!(text.contains("Leonardo Moreira dos Anjos"));
 }
 
 #[test]
@@ -136,8 +136,8 @@ fn the_production_introduction_is_withheld_from_the_corpus() {
 #[test]
 fn an_address_or_birth_date_alone_is_withheld_from_the_corpus() {
     for text in [
-        "moro em Vargem Grande, Rio de Janeiro",
-        "nasci em 21/06/1981",
+        "moro em Campo Belo, Rio de Janeiro",
+        "nasci em 17/07/1990",
         "i live in Lisbon",
     ] {
         assert!(states_own_contact(text), "{text}");
@@ -154,12 +154,12 @@ fn a_value_stops_where_the_person_moved_on() {
         ("pode me chamar de Leo, sou dev", PreferredName, "Leo"),
         ("call me Leo and I'm a dev", PreferredName, "Leo"),
         ("me chamo Leo e sou dev", PreferredName, "Leo"),
-        ("meu nome é Leonardo Araujo e sou dev", FullName, "Leonardo Araujo"),
+        ("meu nome é Leonardo Moreira e sou dev", FullName, "Leonardo Moreira"),
         // " e " before a capitalised word is part of a Brazilian surname.
-        ("meu nome é Maria Araujo e Silva", FullName, "Maria Araujo e Silva"),
+        ("meu nome é Maria Moreira e Silva", FullName, "Maria Moreira e Silva"),
         ("my name is Leonardo A. Santos", FullName, "Leonardo A. Santos"),
-        ("meu telefone é +55 (21) 98070-3795 me liga", Phone, "+55 (21) 98070-3795"),
-        ("nasci em 21/06/1981 no Rio", BirthDate, "21/06/1981"),
+        ("meu telefone é +55 (21) 99999-0123 me liga", Phone, "+55 (21) 99999-0123"),
+        ("nasci em 17/07/1990 no Rio", BirthDate, "17/07/1990"),
     ];
     for (text, kind, value) in cases {
         states_only(text, kind, value);
@@ -169,7 +169,7 @@ fn a_value_stops_where_the_person_moved_on() {
 #[test]
 fn an_introduction_clause_does_not_run_the_name_into_the_age() {
     assert_eq!(
-        sets("me chamo Leo, tenho 45 anos, meu email é leo@example.com"),
+        sets("me chamo Leo, tenho 36 anos, meu email é leo@example.com"),
         stated([
             (FactKind::PreferredName, "Leo"),
             (FactKind::Email, "leo@example.com"),
@@ -208,11 +208,11 @@ fn a_value_of_the_right_shape_needs_no_verb() {
             "leo@example.com",
         ),
         (
-            "meu telefone +5521980703795",
+            "meu telefone +5521999990123",
             FactKind::Phone,
-            "+5521980703795",
+            "+5521999990123",
         ),
-        ("my phone 021 98070 3795", FactKind::Phone, "021 98070 3795"),
+        ("my phone 021 99999 0123", FactKind::Phone, "021 99999 0123"),
     ] {
         states_only(text, kind, value);
     }
@@ -222,7 +222,7 @@ fn a_value_of_the_right_shape_needs_no_verb() {
 fn a_home_address_in_either_language() {
     for (text, value) in [
         ("morro no Rio de Janeiro", "Rio de Janeiro"),
-        ("moro em Vargem Grande", "Vargem Grande"),
+        ("moro em Campo Belo", "Campo Belo"),
         ("eu moro na Rua das Flores, 12", "Rua das Flores, 12"),
         (
             "meu endereço é Rua das Flores 12, Rio",
@@ -241,12 +241,12 @@ fn a_home_address_in_either_language() {
 #[test]
 fn a_birth_date_in_either_language() {
     for (text, value) in [
-        ("nasci em 21/06/1981", "21/06/1981"),
-        ("nasci em 21 de junho de 1981", "21 de junho de 1981"),
-        ("minha data de nascimento é 1981-06-21", "1981-06-21"),
-        ("I was born on June 21 1981", "June 21 1981"),
-        ("born on 21 June 1981", "21 June 1981"),
-        ("my birthday is 21-06-1981", "21-06-1981"),
+        ("nasci em 17/07/1990", "17/07/1990"),
+        ("nasci em 17 de julho de 1990", "17 de julho de 1990"),
+        ("minha data de nascimento é 1990-07-17", "1990-07-17"),
+        ("I was born on July 17 1990", "July 17 1990"),
+        ("born on 17 July 1990", "17 July 1990"),
+        ("my birthday is 17-07-1990", "17-07-1990"),
     ] {
         states_only(text, FactKind::BirthDate, value);
     }
@@ -259,7 +259,7 @@ fn what_is_not_a_fact_statement() {
         "morro de medo de aranha",
         "my email bounced",
         "what's my wallet balance?",
-        "tenho 45 anos",
+        "tenho 36 anos",
         "why does everyone say I live in the office?",
     ] {
         let found = action(text);
@@ -347,9 +347,9 @@ fn portuguese_possessives_agree() {
 
 #[test]
 fn a_birth_date_is_shown_spelled_out() {
-    let shown = |language| shown_value(FactKind::BirthDate, "1981-06-21", language);
-    assert_eq!(shown(English), "21 June 1981");
-    assert_eq!(shown(Portuguese), "21 de junho de 1981");
+    let shown = |language| shown_value(FactKind::BirthDate, "1990-07-17", language);
+    assert_eq!(shown(English), "17 July 1990");
+    assert_eq!(shown(Portuguese), "17 de julho de 1990");
 }
 
 #[test]
@@ -375,7 +375,7 @@ async fn every_wallet_reaches_a_direct_message_prompt_whole() {
         .collect();
     let facts = AskerFacts {
         home_address: Some(ADDRESS.into()),
-        birth_date: Some("1981-06-21".into()),
+        birth_date: Some("1990-07-17".into()),
         eth_wallets: wallets.clone(),
         ..AskerFacts::new(person(LEO))
     };
@@ -384,7 +384,7 @@ async fn every_wallet_reaches_a_direct_message_prompt_whole() {
     let block = asker_block(&block);
     assert_eq!(block["eth_wallets"], json!(wallets));
     assert_eq!(block["home_address"], ADDRESS);
-    assert_eq!(block["birth_date"], "1981-06-21");
+    assert_eq!(block["birth_date"], "1990-07-17");
 }
 
 const ORDINARY: &str = "what did the team decide yesterday?";
@@ -396,7 +396,7 @@ async fn a_channel_prompt_holds_no_address_birth_date_or_wallet() {
     desk.channel(ORDINARY).await;
     let (system, user) = desk.answers.last_prompt();
     assert!(user.contains("Leo"));
-    for private in ["Vargem", "1981", WALLET, EMAIL, "980703795"] {
+    for private in ["Campo Belo", "1990", WALLET, EMAIL, "999990123"] {
         assert!(
             !system.contains(private) && !user.contains(private),
             "{private}"
@@ -411,7 +411,7 @@ async fn a_direct_message_prompt_holds_every_saved_fact() {
     desk.dm(&format!("my wallet is {OTHER}")).await;
     desk.dm(ORDINARY).await;
     let (_, user) = desk.answers.last_prompt();
-    for private in [ADDRESS, "1981-06-21", WALLET, OTHER, EMAIL] {
+    for private in [ADDRESS, "1990-07-17", WALLET, OTHER, EMAIL] {
         assert!(user.contains(private), "{private}");
     }
 }
@@ -533,8 +533,8 @@ fn a_short_age_does_not_hide_the_contact_after_it() {
     for text in [
         "I'm 45, my email is a@b.com",
         "I'm 45 my email is a@b.com",
-        "I'm 45, my phone is +55 21 98070-3795",
-        "i am 30, my phone is +55 21 98070-3795",
+        "I'm 45, my phone is +55 21 99999-0123",
+        "i am 30, my phone is +55 21 99999-0123",
     ] {
         assert!(states_own_contact(text), "{text}");
     }
@@ -587,10 +587,10 @@ fn the_home_address_is_still_shown_when_asked_for_by_name() {
 #[test]
 fn a_verbless_value_asked_as_a_question_is_not_saved() {
     for text in [
-        "minha carteira 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0?",
-        "my wallet 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0?",
+        "minha carteira 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0?",
+        "my wallet 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0?",
         "my email x@y.com?",
-        "meu telefone 21980703795?",
+        "meu telefone 21999990123?",
     ] {
         assert_ne!(action(text), Some(FactAction::Set), "{text}");
     }
@@ -601,7 +601,7 @@ fn loose_phrases_are_not_an_address_or_an_age() {
     for text in [
         "I live in fear of liquidation",
         "Subi o morro no domingo, meu email é a@b.com",
-        "I'm 100% sure my wallet is 0xB26B933a075fBB3D4E8b0925CAd4f2bc345475e0",
+        "I'm 100% sure my wallet is 0xa11Ce5d0C4F27B9E6308d1f5a2E4B7C96D0875e0",
         "I'm 5 minutes away, my email is a@b.com",
     ] {
         let Some(intent) = fact_intent(text) else {

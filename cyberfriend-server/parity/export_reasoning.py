@@ -246,18 +246,19 @@ async def bodies() -> dict[str, object]:
         http_client=httpx.AsyncClient(transport=httpx.MockTransport(answer)),
     )
     system, user = TEXTS[3], TEXTS[1] + TEXTS[2] + TEXTS[4][:12]
-    chat = OpenAICompatibleChat(
-        api_key="k", base_url="", model="gpt-4o", stages=(Stage.FEDERATED_TOOLS,),
-        provides=FULL, client=client,
-    )  # fmt: skip
-    kind = "json"
-    await chat.complete_json(system, user, stages.CRITIC_SCHEMA, "evidence_verdict")
-    kind = "text"
-    await chat.complete_text(system, user)
-    kind = "tools"
-    await chat.complete_with_tools(system, user, TOOLS)
-    kind = "probe"
-    await chat._probe_tool_calling()  # noqa: SLF001
+    for model in ("gpt-4o", "gpt-6-luna"):
+        chat = OpenAICompatibleChat(
+            api_key="k", base_url="", model=model, stages=(Stage.FEDERATED_TOOLS,),
+            provides=FULL, client=client,
+        )  # fmt: skip
+        kind = f"{model}/json"
+        await chat.complete_json(system, user, stages.CRITIC_SCHEMA, "evidence_verdict")
+        kind = f"{model}/text"
+        await chat.complete_text(system, user)
+        kind = f"{model}/tools"
+        await chat.complete_with_tools(system, user, TOOLS)
+        kind = f"{model}/probe"
+        await chat._probe_tool_calling()  # noqa: SLF001
 
     kind = "embeddings"
     embeddings = OpenAICompatibleEmbeddings("k", "", "text-embedding-3-small", 2)

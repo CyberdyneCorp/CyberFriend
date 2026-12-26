@@ -45,10 +45,10 @@
 ## 7. End to end and packaging
 
 - [x] 7.1 Port the end-to-end harness and scenarios; snapshots match
-- [ ] 7.2 Dockerfile, compose files, justfile, CI, `docs/` and README
+- [x] 7.2 Dockerfile, compose files, justfile, CI, `docs/` and README
 - [x] 7.3 `parity/tests.py` passes with every exception explained
 - [x] 7.4 Cognitive complexity at or below 15, or listed with a reason (the list is in `design.md`)
-- [ ] 7.5 Security review; every finding fixed or accepted by the owner
+- [x] 7.5 Security review; every finding fixed or accepted by the owner
 
 ## 8. Cutover (each step needs the owner's approval)
 

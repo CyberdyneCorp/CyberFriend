@@ -3,6 +3,7 @@ use std::sync::Arc;
 
 use cyberfriend_adapters::{
     accounts::cyberdyneauth::{CyberdyneAuthProvisioner, ProvisioningClient},
+    mcp_client::service_auth::origin,
     oidc_client::IssuerHttp,
 };
 use cyberfriend_core::{
@@ -10,7 +11,7 @@ use cyberfriend_core::{
         accounts::{AccountRecordsRetention, AccountService, LinkAnnouncements},
         clock::Clock,
         facts::PersonalFactsService,
-        personal_keys::PersonalKeys,
+        personal_keys::{CYBERWEALTH, PersonalKeys},
     },
     ports::accounts::{AccountProvisioner, ProvisioningLimits},
 };
@@ -21,6 +22,7 @@ use cyberfriend_postgres::{
 };
 use sqlx::PgPool;
 
+use super::allowlist::parse_server;
 use crate::config::Settings;
 
 /// People's own connected-app keys, sealed under `PERSONAL_SECRETS_KEY`.
@@ -31,7 +33,8 @@ pub fn build_personal_keys(settings: &Settings, pool: &PgPool) -> Option<Persona
     let key = settings.personal_secrets_key.as_ref()?;
     match secrets_cipher(key.expose()) {
         Ok(cipher) => {
-            let store = PostgresPersonalKeyStore::new(pool.clone(), cipher);
+            let store =
+                PostgresPersonalKeyStore::new(pool.clone(), cipher, cyberwealth_address(settings));
             Some(PersonalKeys::new(Arc::new(store)))
         }
         Err(error) => {
@@ -39,6 +42,18 @@ pub fn build_personal_keys(settings: &Settings, pool: &PgPool) -> Option<Persona
             None
         }
     }
+}
+
+/// Where people's keys may be sent, or `None` while no usable server is configured. What is wrong
+/// with a malformed entry is reported by the federation.
+pub fn cyberwealth_address(settings: &Settings) -> Option<String> {
+    let servers = settings
+        .federation_servers
+        .iter()
+        .map(|entry| parse_server(entry));
+    let servers: Vec<_> = servers.collect::<Result<_, _>>().ok()?;
+    let cyberwealth = servers.iter().find(|server| server.name == CYBERWEALTH)?;
+    origin(&cyberwealth.target)
 }
 
 pub fn build_personal_facts(pool: &PgPool) -> PersonalFactsService {
