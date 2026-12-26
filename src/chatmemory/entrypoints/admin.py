@@ -261,8 +261,10 @@ def _setting(environ: Mapping[str, str], field: str) -> Any:
     default = info.get_default(call_default_factory=True)
     if not raw:
         return default
+    # Declared optional by pydantic, but every `Settings` field has one.
+    annotation: Any = info.annotation
     try:
-        return TypeAdapter(info.annotation).validate_python(raw)
+        return TypeAdapter(annotation).validate_python(raw)
     except ValidationError:
         log.warning("admin.environment_value_rejected", setting=field)
         return default
