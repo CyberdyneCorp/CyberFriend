@@ -24,7 +24,7 @@ import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Protocol, cast
+from typing import Protocol, TypeVar, cast
 
 import discord
 import structlog
@@ -45,7 +45,13 @@ PLATFORM = "discord"
 DEFAULT_RETRY_SECONDS = 5.0
 MAX_RATE_LIMIT_ATTEMPTS = 5
 
+# Discord's error code for a message that does not exist, as opposed to a
+# channel that does not (10003) or one we may not read (50001).
+UNKNOWN_MESSAGE = 10008
+
 Sleeper = Callable[[float], Awaitable[None]]
+
+T = TypeVar("T")
 
 
 # --- the shape of a platform message ------------------------------------
@@ -266,17 +272,23 @@ def retry_after(error: BaseException) -> float | None:
 
 
 class HistoryReader(Protocol):
-    """One page of raw platform history, newest first."""
-
     async def fetch(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
-    ) -> Sequence[RawMessage]: ...
+    ) -> Sequence[RawMessage]:
+        """One page of raw platform history, newest first."""
+        ...
+
+    async def fetch_one(self, channel: ChannelRef, message_id: int) -> RawMessage | None:
+        """One message, or None only when the platform says it does not exist."""
+        ...
 
 
 class HistoryChannel(Protocol):
     def history(
         self, *, limit: int, before: object | None, oldest_first: bool
     ) -> AsyncIterator[RawMessage]: ...
+
+    async def fetch_message(self, id: int, /) -> RawMessage: ...
 
 
 ChannelProvider = Callable[[int], HistoryChannel | None]
@@ -294,6 +306,23 @@ class DiscordHistoryReader:
     async def fetch(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
     ) -> Sequence[RawMessage]:
+        target = self._reachable(channel)
+        before = discord.Object(id=before_message_id) if before_message_id else None
+        # Ordering is stated explicitly: discord.py's default flips depending
+        # on which bound is supplied, and a page that arrives oldest-first
+        # walks the cursor the wrong way.
+        pages = target.history(limit=limit, before=before, oldest_first=False)
+        return [raw async for raw in pages]
+
+    async def fetch_one(self, channel: ChannelRef, message_id: int) -> RawMessage | None:
+        try:
+            return await self._reachable(channel).fetch_message(message_id)
+        except Exception as error:
+            if getattr(error, "code", None) == UNKNOWN_MESSAGE:
+                return None
+            raise
+
+    def _reachable(self, channel: ChannelRef) -> HistoryChannel:
         target = self._channels(channel.platform_channel_id)
         if target is None:
             # Not cached yet, or the bot lost access. Either way this is not
@@ -302,13 +331,32 @@ class DiscordHistoryReader:
             # fully imported, so the caller is told it could not be asked.
             log.warning("backfill.channel_unavailable", channel=str(channel))
             raise SourceUnavailable(str(channel))
+        return target
 
-        before = discord.Object(id=before_message_id) if before_message_id else None
-        # Ordering is stated explicitly: discord.py's default flips depending
-        # on which bound is supplied, and a page that arrives oldest-first
-        # walks the cursor the wrong way.
-        pages = target.history(limit=limit, before=before, oldest_first=False)
-        return [raw async for raw in pages]
+
+@dataclass(frozen=True, slots=True)
+class HistoryPage:
+    """What we keep of a page, and how far back the page itself reached.
+
+    The two differ: a page of 100 with one bot message keeps 99. Taking the
+    kept messages for the page makes a busy channel look exhausted.
+    """
+
+    messages: Sequence[Message]
+    oldest_id: int | None
+    oldest_at: datetime | None
+    is_last: bool
+
+
+def history_page(raw: Sequence[RawMessage], limit: int) -> HistoryPage:
+    converted = (to_message(r) for r in raw if is_ingestable(r))
+    oldest = min(raw, key=lambda r: r.id, default=None)
+    return HistoryPage(
+        messages=[m for m in converted if m is not None],
+        oldest_id=oldest.id if oldest is not None else None,
+        oldest_at=oldest.created_at if oldest is not None else None,
+        is_last=len(raw) < limit,
+    )
 
 
 class DiscordChatSource:
@@ -328,11 +376,28 @@ class DiscordChatSource:
     async def backfill(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
     ) -> Sequence[Message]:
+        return (await self.history_page(channel, before_message_id, limit)).messages
+
+    async def history_page(
+        self, channel: ChannelRef, before_message_id: int | None, limit: int
+    ) -> HistoryPage:
+        raw = await self._asked(
+            channel, lambda: self._reader.fetch(channel, before_message_id, limit)
+        )
+        return history_page(raw, limit)
+
+    async def message(self, channel: ChannelRef, message_id: int) -> Message | None:
+        """One message as we would index it, or None when it is gone or withheld."""
+        raw = await self._asked(channel, lambda: self._reader.fetch_one(channel, message_id))
+        return to_message(raw) if raw is not None and is_ingestable(raw) else None
+
+    async def _asked(self, channel: ChannelRef, ask: Callable[[], Awaitable[T]]) -> T:
+        """Ask until the platform answers something other than "wait"."""
         attempt = 0
         while True:
             attempt += 1
             try:
-                page = await self._reader.fetch(channel, before_message_id, limit)
+                return await ask()
             except Exception as error:
                 wait = retry_after(error)
                 if wait is None or attempt >= self._max_attempts:
@@ -346,9 +411,6 @@ class DiscordChatSource:
                     attempt=attempt,
                 )
                 await self._sleep(wait)
-                continue
-            converted = (to_message(raw) for raw in page if is_ingestable(raw))
-            return [m for m in converted if m is not None]
 
     def publish(self, message: Message) -> None:
         """Hand a live message to the stream. Called from the gateway handler."""
@@ -378,7 +440,17 @@ class RevisionLedger(Protocol):
     async def stored_revisions(
         self, channel: ChannelRef, since: datetime
     ) -> Mapping[int, datetime]:
-        """Message id -> revision, for messages stored since `since`."""
+        """Message id -> revision, for messages stored since `since`.
+
+        Only those posted in the channel itself: its history does not list
+        what was said in its threads.
+        """
+        ...
+
+    async def stored_thread_revisions(
+        self, channel: ChannelRef, since: datetime
+    ) -> Mapping[int, Mapping[int, datetime]]:
+        """Thread id -> the same, for what was posted in the channel's threads."""
         ...
 
 
@@ -393,9 +465,11 @@ class CorrectionSink(Protocol):
 
 
 class HistorySource(Protocol):
-    async def backfill(
+    async def history_page(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
-    ) -> Sequence[Message]: ...
+    ) -> HistoryPage: ...
+
+    async def message(self, channel: ChannelRef, message_id: int) -> Message | None: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -410,9 +484,11 @@ class Reconciler:
     """Re-reads recent history and repairs what the gateway could not tell us.
 
     An edit or deletion that happens while the process is down is never
-    replayed on reconnect: the event is simply lost. Absence from a re-read of
-    live history is therefore the only evidence a message was deleted, and a
-    changed revision the only evidence it was edited.
+    replayed on reconnect: the event is simply lost. A changed revision is the
+    only evidence a message was edited. Absence from a re-read is only a hint
+    that one was deleted -- history also omits threads, and a pass may stop
+    before the end -- so the platform is asked about that message itself
+    before anything is withdrawn.
     """
 
     def __init__(
@@ -432,8 +508,32 @@ class Reconciler:
         self._now = now
 
     async def reconcile(self, channel: ChannelRef, since: datetime) -> ReconcileReport:
-        live = await self._read_since(channel, since)
+        # Read before the history is: a message posted between the two reads
+        # would otherwise be stored and not live, as a deleted one is.
         stored = await self._ledger.stored_revisions(channel, since)
+        threads = await self._ledger.stored_thread_revisions(channel, since)
+
+        reports = [await self._compare(channel, stored, since)]
+        for thread_id, revisions in threads.items():
+            thread = ChannelRef(channel.platform, thread_id)
+            try:
+                reports.append(await self._compare(thread, revisions, since))
+            except SourceUnavailable:
+                # An archived thread leaves the cache until somebody writes in
+                # it again. Nothing is known about it, so nothing is changed.
+                continue
+        return ReconcileReport(
+            channel,
+            scanned=sum(r.scanned for r in reports),
+            updated=sum(r.updated for r in reports),
+            deleted=sum(r.deleted for r in reports),
+        )
+
+    async def _compare(
+        self, place: ChannelRef, stored: Mapping[int, datetime], since: datetime
+    ) -> ReconcileReport:
+        """Compare one channel or thread with its own history."""
+        live, reached = await self._read_since(place, since)
 
         updated = 0
         for message in live.values():
@@ -446,37 +546,47 @@ class Reconciler:
         deleted = 0
         at = self._now()
         for message_id in stored:
-            if message_id not in live:
-                await self._sink.handle_delete(message_id, at)
-                deleted += 1
+            if message_id in live or message_id < reached:
+                continue
+            if await self._source.message(place, message_id) is not None:
+                log.warning(
+                    "reconcile.missing_but_not_deleted",
+                    channel=str(place),
+                    message_id=message_id,
+                )
+                continue
+            await self._sink.handle_delete(message_id, at)
+            deleted += 1
 
         if updated or deleted:
             log.info(
                 "reconcile.repaired",
-                channel=str(channel),
+                channel=str(place),
                 updated=updated,
                 deleted=deleted,
             )
-        return ReconcileReport(channel, len(live), updated, deleted)
+        return ReconcileReport(place, len(live), updated, deleted)
 
     async def _read_since(
-        self, channel: ChannelRef, since: datetime
-    ) -> dict[int, Message]:
-        """Live messages newer than `since`, walking back a page at a time."""
+        self, place: ChannelRef, since: datetime
+    ) -> tuple[dict[int, Message], int]:
+        """Live messages newer than `since`, and the oldest id that was reached.
+
+        Zero when the whole span was read. Otherwise nothing is known about
+        messages older than that id, and their absence means nothing.
+        """
         seen: dict[int, Message] = {}
         before: int | None = None
         for _ in range(self._max_pages):
-            page = await self._source.backfill(channel, before, self._page_size)
-            if not page:
-                break
-            for message in page:
+            page = await self._source.history_page(place, before, self._page_size)
+            for message in page.messages:
                 if message.created_at >= since:
                     seen[message.platform_message_id] = message
-            oldest = min(page, key=lambda m: m.platform_message_id)
-            if oldest.created_at < since or len(page) < self._page_size:
-                break
-            before = oldest.platform_message_id
-        return seen
+            if page.is_last or page.oldest_at is None or page.oldest_at < since:
+                return seen, 0
+            before = page.oldest_id
+        log.warning("reconcile.window_not_read_whole", channel=str(place), down_to=before)
+        return seen, before or 0
 
 
 def reconcile_window(lookback: timedelta, now: datetime | None = None) -> datetime:

@@ -9,7 +9,6 @@ or withdraws what hangs off it.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -18,7 +17,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from chatmemory.adapters.discord.source import Reconciler
+from chatmemory.adapters.discord.source import HistoryPage, Reconciler
 from chatmemory.adapters.store.postgres import PostgresStore
 from chatmemory.adapters.store.retention_sql import PostgresRetentionStore
 from chatmemory.app.optout import OptOutService
@@ -113,15 +112,24 @@ class LiveHistory:
     def __init__(self, *messages: Message) -> None:
         self._messages = sorted(messages, key=lambda m: -m.platform_message_id)
 
-    async def backfill(
+    async def history_page(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
-    ) -> Sequence[Message]:
+    ) -> HistoryPage:
         older = [
             m
             for m in self._messages
             if before_message_id is None or m.platform_message_id < before_message_id
         ]
-        return older[:limit]
+        page = older[:limit]
+        return HistoryPage(
+            messages=page,
+            oldest_id=page[-1].platform_message_id if page else None,
+            oldest_at=page[-1].created_at if page else None,
+            is_last=len(page) < limit,
+        )
+
+    async def message(self, channel: ChannelRef, message_id: int) -> Message | None:
+        return next((m for m in self._messages if m.platform_message_id == message_id), None)
 
 
 class StoreSink:

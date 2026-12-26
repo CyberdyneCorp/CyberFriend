@@ -285,13 +285,16 @@ WHERE id = :person_id AND display_name IS DISTINCT FROM :display_name
 # timestamps and ids -- never a word of message text -- so it cannot become a
 # way to read the corpus unfiltered.
 STORED_REVISIONS = text("""
-SELECT m.id, COALESCE(m.edited_at, m.created_at) AS revision
+SELECT m.id, m.thread_id, COALESCE(m.edited_at, m.created_at) AS revision
 FROM message m
 WHERE m.channel_id = :channel_id
   -- Tombstoned messages are already withdrawn. Reporting them would make
   -- every pass rediscover the same deletion and re-apply it forever.
   AND m.deleted_at IS NULL
   AND m.created_at >= CAST(:since AS timestamptz)
+  -- A message in a thread is stored under the parent channel, whose history
+  -- does not list it. Compared with that history it looks deleted.
+  AND (m.thread_id IS NOT NULL) = :threaded
 """)
 
 # --- retrieval ---------------------------------------------------------
