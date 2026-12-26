@@ -123,6 +123,7 @@ from chatmemory.adapters.mcp_client.service_auth import (
     ServiceTokenSource,
     authenticated_session_factory,
     is_secure,
+    origin,
     service_credentials,
 )
 from chatmemory.adapters.store.accounts_postgres import PostgresAccountStore
@@ -2128,7 +2129,16 @@ def build_personal_keys(settings: Settings, engine: AsyncEngine) -> PersonalKeys
     except UnusableSecretsKey as exc:
         log.error("composition.personal_keys.misconfigured", error=str(exc))
         return None
-    return PersonalKeys(PostgresPersonalKeyStore(engine, cipher))
+    return PersonalKeys(PostgresPersonalKeyStore(engine, cipher, _cyberwealth_address(settings)))
+
+
+def _cyberwealth_address(settings: Settings) -> str | None:
+    """Where people's keys may be sent, or None while no usable server is configured."""
+    try:
+        servers = [parse_server(entry) for entry in settings.federation_servers]
+        return next((origin(s.target) for s in servers if s.name == CYBERWEALTH), None)
+    except (ValueError, FederationConfigurationError):
+        return None  # `build_federation` reports what is wrong with it
 
 
 def memory_policy(settings: Settings) -> MemoryPolicy:
