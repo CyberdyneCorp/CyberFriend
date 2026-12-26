@@ -44,7 +44,7 @@ from chatmemory.app.decisions.model import ExtractedDecision
 pytestmark = pytest.mark.asyncio
 
 BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1")
-MODEL = os.environ.get("ASK_EXTRACTION_MODEL", "gpt-4o-mini")
+MODEL = os.environ.get("ASK_EXTRACTION_MODEL", "gpt-6-luna")
 
 #: Published per-million prices for the default model, used only to express the
 #: measured token counts as money. Override when pointing at another endpoint.

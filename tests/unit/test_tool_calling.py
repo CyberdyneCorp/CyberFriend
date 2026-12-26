@@ -22,6 +22,7 @@ from typing import Any
 import pytest
 from mcp.client import Client
 from mcp.server.mcpserver import MCPServer
+from openai import omit
 from openai.types.chat.chat_completion_message_function_tool_call import (
     ChatCompletionMessageFunctionToolCall,
     Function,
@@ -283,7 +284,8 @@ async def test_nothing_provider_specific_is_sent() -> None:
     endpoint = ScriptedCompletions()
     await build(endpoint).complete_with_tools("sys", "q", [definition("wiki:search")])
 
-    assert set(endpoint.calls[0]) == {"model", "temperature", "messages", "tools", "tool_choice"}
+    sent = {name for name, value in endpoint.calls[0].items() if value is not omit}
+    assert sent == {"model", "temperature", "messages", "tools", "tool_choice"}
     assert endpoint.calls[0]["tools"][0]["type"] == "function"
 
 

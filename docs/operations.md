@@ -457,19 +457,31 @@ curl -s -u "$LANGFUSE_PUBLIC_KEY:$LANGFUSE_SECRET_KEY" \
 The bot logs `composition.tracing enabled=true` at startup when a destination
 is configured, and `reasoning.trace_failed` when an export is dropped.
 
+### Models
+
+`gpt-6-luna` answers, scores and extracts; `gpt-transcribe` hears voice
+questions. OpenAI shuts down `gpt-4o`, `gpt-4o-mini`, `gpt-4.1` and
+`gpt-4.1-mini` on 14 January 2027, and `gpt-4o-mini-transcribe` on 26 February
+2027 ([deprecations](https://developers.openai.com/api/docs/deprecations)): a
+deployment that sets `CHAT_MODEL`, `EXTRACTION_MODEL` or `MEDIA_AUDIO_MODEL` to
+one of them must change it before then. Deploy a release that knows
+`gpt-6-luna` first: it reasons unless told not to, and then refuses the
+`temperature` every request carries, and tools. Such models are listed in
+`adapters/llm/models.py`. `EMBEDDING_MODEL` stays `text-embedding-3-small`.
+
 ### Model prices
 
 Langfuse prices `gpt-4o`, `gpt-4o-mini` and `text-embedding-3-small` itself.
 For the models it does not know -- the self-hosted AminiLLM models (`chat-v1`,
-`vision-v1`, `embed-v1`) and `gpt-4o-mini-transcribe` -- prices live in the
+`vision-v1`, `embed-v1`), `gpt-6-luna` and `gpt-4o-mini-transcribe` -- prices live in the
 checked-in table `scripts/langfuse_model_prices.json` (USD per million
 tokens, reviewed like code). AminiLLM is on-prem and is listed at zero, so its
 calls are matched and counted without inventing a cost.
 
 The script also checks the **configured** models: `CHAT_MODEL`,
-`EXTRACTION_MODEL`, `EMBEDDING_MODEL` and `MEDIA_AUDIO_MODEL` (their defaults
-when unset), read from its own environment, so export them as the deployment
-has them. Each must be priced by a table row, by a Langfuse-managed
+`EXTRACTION_MODEL` and `EMBEDDING_MODEL` (their defaults when unset; no
+transcription reaches Langfuse), read from its own environment, so export them
+as the deployment has them. Each must be priced by a table row, by a Langfuse-managed
 definition, by `--price NAME=INPUT,OUTPUT` (USD per million input and
 output tokens, from the provider's price list), or by a definition an earlier
 `--price` left in Langfuse (reported as "priced by an earlier --price" and
@@ -478,10 +490,9 @@ is written**: prices are never guessed. A `--price` registers the model with
 the pattern `(?i)^(openai/)?(<name>)(-YYYY-MM-DD)?$` and replaces a table row
 of the same name; add it to the table so a changed price is reviewed like code.
 
-Production runs `gpt-5.4-mini` (chat and extraction) and
-`text-embedding-3-small`. Langfuse prices the embedding model; whether it
-prices `gpt-5.4-mini` depends on its version, and the script says so. If it
-does not, pass the price from OpenAI's price list.
+The default is `gpt-6-luna` for chat and extraction, which the table prices,
+and `text-embedding-3-small`, which Langfuse prices. For any other model
+Langfuse does not know, pass the price from the provider's price list.
 
 Applying prices is a manual ops step, not run at startup. It is idempotent:
 a second run reports every model `unchanged`. A changed price deletes our
@@ -490,10 +501,10 @@ itself are never touched.
 
 ```bash
 export LANGFUSE_HOST=... LANGFUSE_PUBLIC_KEY=... LANGFUSE_SECRET_KEY=...
-export CHAT_MODEL=gpt-5.4-mini EXTRACTION_MODEL=gpt-5.4-mini \
+export CHAT_MODEL=gpt-6-luna EXTRACTION_MODEL=gpt-6-luna \
        EMBEDDING_MODEL=text-embedding-3-small
 uv run python scripts/langfuse_models.py --dry-run   # report only
-uv run python scripts/langfuse_models.py --price gpt-5.4-mini=<input>,<output>
+uv run python scripts/langfuse_models.py
 ```
 
 Run it after changing the table or pointing any of those settings at a new
@@ -1709,7 +1720,7 @@ mentions the bot in a channel gets the ordinary capabilities reply.
 | | |
 |---|---|
 | `VOICE_QUESTIONS_ENABLED` | Off by default. Bot only. Needs `MEDIA_API_KEY`, or the bot refuses to start |
-| `MEDIA_BASE_URL`, `MEDIA_API_KEY`, `MEDIA_AUDIO_MODEL` | Where audio is sent: `{MEDIA_BASE_URL}/audio/transcriptions`, default OpenAI `gpt-4o-mini-transcribe` |
+| `MEDIA_BASE_URL`, `MEDIA_API_KEY`, `MEDIA_AUDIO_MODEL` | Where audio is sent: `{MEDIA_BASE_URL}/audio/transcriptions`, default OpenAI `gpt-transcribe` |
 | `VOICE_MAX_SECONDS`, `VOICE_MAX_BYTES` | Longest and largest accepted: 120 s and 10 MB |
 | `VOICE_PERSON_MONTHLY_MINUTES` | Per person per calendar month (UTC): 60 |
 | `MEDIA_AUDIO_MONTHLY_MINUTES` | Everybody, per month: 1500. Shared with any later channel transcription |
@@ -1766,9 +1777,9 @@ self-hosted OpenAI-compatible Whisper to keep voice inside the network.
 
 ### What it costs
 
-`gpt-4o-mini-transcribe` is about $0.003 per minute (check current pricing). At
-the default ceiling of 1,500 minutes a month that is at most about $4.50; a
-person at their 60-minute cap costs about $0.18.
+`gpt-transcribe` is $0.0045 per minute (check current pricing). At
+the default ceiling of 1,500 minutes a month that is at most about $6.75; a
+person at their 60-minute cap costs about $0.27.
 
 
 ## Channel media

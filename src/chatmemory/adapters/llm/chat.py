@@ -42,6 +42,7 @@ from openai.types.chat import (
 )
 from openai.types.shared_params import ResponseFormatJSONSchema
 
+from chatmemory.adapters.llm.models import reasoning_effort
 from chatmemory.app.reasoning.capabilities import (
     MissingCapabilityError,
     ModelCapability,
@@ -65,6 +66,7 @@ FULL = frozenset(
 )
 
 KNOWN_MODEL_CAPABILITIES: Mapping[str, frozenset[ModelCapability]] = {
+    "gpt-6-luna": FULL,
     "gpt-4o": FULL,
     "gpt-4o-mini": FULL,
     "gpt-4.1": FULL,
@@ -395,6 +397,7 @@ class OpenAICompatibleChat:
         response = await self._client.chat.completions.create(
             model=self._model,
             temperature=self._temperature,
+            reasoning_effort=reasoning_effort(self._model),
             messages=probe_messages,
             tools=[
                 cast(
@@ -423,13 +426,17 @@ class OpenAICompatibleChat:
         if response_format is None:
             return await self._send(
                 lambda: self._client.chat.completions.create(
-                    model=self._model, temperature=self._temperature, messages=messages
+                    model=self._model,
+                    temperature=self._temperature,
+                    reasoning_effort=reasoning_effort(self._model),
+                    messages=messages,
                 )
             )
         return await self._send(
             lambda: self._client.chat.completions.create(
                 model=self._model,
                 temperature=self._temperature,
+                reasoning_effort=reasoning_effort(self._model),
                 messages=messages,
                 response_format=response_format,
             )
@@ -443,6 +450,7 @@ class OpenAICompatibleChat:
             lambda: self._client.chat.completions.create(
                 model=self._model,
                 temperature=self._temperature,
+                reasoning_effort=reasoning_effort(self._model),
                 messages=messages,
                 tools=list(tools),
                 # "auto", not "required": the model must be free to answer

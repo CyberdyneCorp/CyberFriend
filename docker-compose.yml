@@ -174,7 +174,7 @@ services:
       - MEDIA_AUDIO_MONTHLY_MINUTES=${MEDIA_AUDIO_MONTHLY_MINUTES:-1500}
       - MEDIA_BASE_URL=${MEDIA_BASE_URL}
       - MEDIA_API_KEY=${MEDIA_API_KEY}
-      - MEDIA_AUDIO_MODEL=${MEDIA_AUDIO_MODEL:-gpt-4o-mini-transcribe}
+      - MEDIA_AUDIO_MODEL=${MEDIA_AUDIO_MODEL:-gpt-transcribe}
       - MEDIA_TIMEOUT_SECONDS=${MEDIA_TIMEOUT_SECONDS:-30}
       # The calendar "ontem" and "semana passada" are read in. Defaulted here
       # rather than left blank: the team is in Brazil, and a day cut at UTC
