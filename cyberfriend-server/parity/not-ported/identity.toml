@@ -1,0 +1,2 @@
+# Settings, logging, health and OpenID Connect. See ../tests.py.
+"unit/cyberdyneauth_provisioner::202_is_accepted_and_only_email_name_and_locale_are_sent" = "Ported as a_202_is_accepted_and_only_email_name_and_locale_are_sent: a Rust name cannot begin with a digit."

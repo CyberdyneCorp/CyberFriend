@@ -1,0 +1,10 @@
+pub mod alert_prices;
+pub mod arguments;
+pub mod cache;
+pub mod coingecko;
+pub mod frankfurter;
+pub mod google_finance;
+pub mod provider;
+pub mod quotes;
+pub mod registration;
+pub mod usd_rates;

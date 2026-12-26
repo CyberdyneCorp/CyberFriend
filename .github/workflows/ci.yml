@@ -93,6 +93,73 @@ jobs:
           E2E_REQUIRE_DB: "1"
         run: pytest tests/e2e -q --durations=10
 
+  # The Rust server. Its integration tests create their own databases, so it needs a server and not a
+  # schema. TEST_DATABASE_URL is required: without it those tests fail rather than skip.
+  server:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: chatmemory
+          POSTGRES_PASSWORD: chatmemory
+          POSTGRES_DB: chatmemory
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U chatmemory"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql://chatmemory:chatmemory@localhost:5432/chatmemory
+    defaults:
+      run:
+        working-directory: cyberfriend-server
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml names the version and the components.
+      - name: Toolchain
+        run: rustup show
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cyberfriend-server
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      # Left out of --all-targets and of `cargo test`: these tests reach the network and cost money.
+      - name: Clippy (live tests)
+        run: cargo clippy --locked -p cyberfriend-server --test live -- -D warnings
+
+      - name: Test
+        run: cargo test --locked --workspace
+
+      # Known vulnerabilities in the locked dependencies.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: Audit
+        run: cargo audit
+
+      # Every Python test has a Rust counterpart, or a written reason for having none.
+      - name: Parity
+        run: python3 parity/tests.py
+
+  # The image the platform will build.
+  server-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f cyberfriend-server/Dockerfile -t cyberfriend-server:ci .
+      - run: docker run --rm cyberfriend-server:ci --version
+
   # The operator console: lint (with the cognitive-complexity limit), its tests
   # -- the layer rule and the browser-storage guard that keeps the admin token
   # in memory among them -- and the build the image runs. A job of its own so a

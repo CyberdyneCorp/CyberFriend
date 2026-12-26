@@ -1,0 +1,1652 @@
+{
+ "guild": 77,
+ "indexed": [
+  100,
+  200,
+  300,
+  400
+ ],
+ "channels": [
+  {
+   "id": 100,
+   "name": "general",
+   "role": null
+  },
+  {
+   "id": 200,
+   "name": "engineering",
+   "role": "eng"
+  },
+  {
+   "id": 300,
+   "name": "leadership",
+   "role": "lead"
+  },
+  {
+   "id": 400,
+   "name": "design",
+   "role": "design"
+  }
+ ],
+ "viewers": [
+  {
+   "id": 11,
+   "name": "priya",
+   "roles": [
+    "design",
+    "eng",
+    "lead"
+   ],
+   "reads": [
+    100,
+    200,
+    300,
+    400
+   ]
+  },
+  {
+   "id": 13,
+   "name": "tom",
+   "roles": [
+    "eng"
+   ],
+   "reads": [
+    100,
+    200
+   ]
+  },
+  {
+   "id": 15,
+   "name": "ines",
+   "roles": [
+    "design"
+   ],
+   "reads": [
+    100,
+    400
+   ]
+  },
+  {
+   "id": 17,
+   "name": "sam",
+   "roles": [],
+   "reads": [
+    100
+   ]
+  }
+ ],
+ "conversations": [
+  {
+   "key": "coffee",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100101,
+     "author": 11,
+     "at": "2026-09-01T09:00:00+00:00",
+     "text": "the espresso machine in the kitchen packed up again this morning"
+    },
+    {
+     "id": 100102,
+     "author": 13,
+     "at": "2026-09-01T09:02:00+00:00",
+     "text": "it made a grinding noise and then went completely dead"
+    },
+    {
+     "id": 100103,
+     "author": 13,
+     "at": "2026-09-01T09:04:00+00:00",
+     "text": "i rang the vendor, their engineer is booked for thursday afternoon"
+    },
+    {
+     "id": 100104,
+     "author": 15,
+     "at": "2026-09-01T09:06:00+00:00",
+     "text": "there is instant in the cupboard above the sink until then"
+    },
+    {
+     "id": 100105,
+     "author": 11,
+     "at": "2026-09-01T09:08:00+00:00",
+     "text": "i will tape a note to the front of it"
+    }
+   ]
+  },
+  {
+   "key": "parking",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100201,
+     "author": 13,
+     "at": "2026-09-01T11:00:00+00:00",
+     "text": "the barrier at the car park entrance is jammed open"
+    },
+    {
+     "id": 100202,
+     "author": 11,
+     "at": "2026-09-01T11:02:00+00:00",
+     "text": "facilities know, they are leaving it open until the part arrives"
+    },
+    {
+     "id": 100203,
+     "author": 15,
+     "at": "2026-09-01T11:04:00+00:00",
+     "text": "so we do not need to badge in to drive down?"
+    },
+    {
+     "id": 100204,
+     "author": 11,
+     "at": "2026-09-01T11:06:00+00:00",
+     "text": "not this week, just drive straight through"
+    }
+   ]
+  },
+  {
+   "key": "beagle",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100301,
+     "author": 15,
+     "at": "2026-09-01T13:00:00+00:00",
+     "text": "my neighbour's beagle starts howling around three every night"
+    },
+    {
+     "id": 100302,
+     "author": 13,
+     "at": "2026-09-01T13:02:00+00:00",
+     "text": "a white noise machine genuinely changed my life, worth the forty quid"
+    },
+    {
+     "id": 100303,
+     "author": 15,
+     "at": "2026-09-01T13:04:00+00:00",
+     "text": "ordering one tonight then"
+    }
+   ]
+  },
+  {
+   "key": "floor-rumour",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100401,
+     "author": 13,
+     "at": "2026-09-01T15:00:00+00:00",
+     "text": "someone told me we might swap floors inside this building next year"
+    },
+    {
+     "id": 100402,
+     "author": 15,
+     "at": "2026-09-01T15:02:00+00:00",
+     "text": "i heard the same thing but nobody senior has confirmed it"
+    },
+    {
+     "id": 100403,
+     "author": 13,
+     "at": "2026-09-01T15:04:00+00:00",
+     "text": "treat it as gossip until there is an email about it"
+    }
+   ]
+  },
+  {
+   "key": "party",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100501,
+     "author": 11,
+     "at": "2026-09-01T17:00:00+00:00",
+     "text": "the december party is booked at the same place as last year"
+    },
+    {
+     "id": 100502,
+     "author": 13,
+     "at": "2026-09-01T17:02:00+00:00",
+     "text": "the food was better than the venue if i remember rightly"
+    },
+    {
+     "id": 100503,
+     "author": 15,
+     "at": "2026-09-01T17:04:00+00:00",
+     "text": "i volunteer to make the playlist"
+    }
+   ]
+  },
+  {
+   "key": "charger",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100601,
+     "author": 15,
+     "at": "2026-09-01T19:00:00+00:00",
+     "text": "did anyone pick up a usb c charger from meeting room two"
+    },
+    {
+     "id": 100602,
+     "author": 13,
+     "at": "2026-09-01T19:02:00+00:00",
+     "text": "there is a pile of abandoned cables in the drawer by the printer"
+    },
+    {
+     "id": 100603,
+     "author": 15,
+     "at": "2026-09-01T19:04:00+00:00",
+     "text": "found it, thank you"
+    }
+   ]
+  },
+  {
+   "key": "sandwiches",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100701,
+     "author": 13,
+     "at": "2026-09-01T21:00:00+00:00",
+     "text": "the new sandwich place on the corner does a decent falafel wrap"
+    },
+    {
+     "id": 100702,
+     "author": 15,
+     "at": "2026-09-01T21:02:00+00:00",
+     "text": "queue is enormous after half twelve though"
+    },
+    {
+     "id": 100703,
+     "author": 11,
+     "at": "2026-09-01T21:04:00+00:00",
+     "text": "go at quarter past and it is empty"
+    }
+   ]
+  },
+  {
+   "key": "fire-drill",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100801,
+     "author": 11,
+     "at": "2026-09-01T23:00:00+00:00",
+     "text": "there is an alarm test on tuesday morning, nobody needs to evacuate"
+    },
+    {
+     "id": 100802,
+     "author": 13,
+     "at": "2026-09-01T23:02:00+00:00",
+     "text": "will it be the full siren or just the bell"
+    },
+    {
+     "id": 100803,
+     "author": 11,
+     "at": "2026-09-01T23:04:00+00:00",
+     "text": "full siren, about thirty seconds"
+    }
+   ]
+  },
+  {
+   "key": "printer",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 100901,
+     "author": 13,
+     "at": "2026-09-02T01:00:00+00:00",
+     "text": "the printer on the second floor chews every third sheet"
+    },
+    {
+     "id": 100902,
+     "author": 15,
+     "at": "2026-09-02T01:02:00+00:00",
+     "text": "it is the bottom tray, use the top one"
+    },
+    {
+     "id": 100903,
+     "author": 13,
+     "at": "2026-09-02T01:04:00+00:00",
+     "text": "that worked, thanks"
+    }
+   ]
+  },
+  {
+   "key": "aircon",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101001,
+     "author": 15,
+     "at": "2026-09-02T03:00:00+00:00",
+     "text": "meeting room four is absolutely arctic again"
+    },
+    {
+     "id": 101002,
+     "author": 13,
+     "at": "2026-09-02T03:02:00+00:00",
+     "text": "the thermostat is locked, facilities have the code"
+    },
+    {
+     "id": 101003,
+     "author": 11,
+     "at": "2026-09-02T03:04:00+00:00",
+     "text": "i have asked them to set it two degrees warmer"
+    }
+   ]
+  },
+  {
+   "key": "lurgy",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101101,
+     "author": 13,
+     "at": "2026-09-02T05:00:00+00:00",
+     "text": "half my household has come down with something, i will work from home"
+    },
+    {
+     "id": 101102,
+     "author": 11,
+     "at": "2026-09-02T05:02:00+00:00",
+     "text": "no problem, rest up"
+    },
+    {
+     "id": 101103,
+     "author": 15,
+     "at": "2026-09-02T05:04:00+00:00",
+     "text": "same here, it is going round"
+    }
+   ]
+  },
+  {
+   "key": "train-strike",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101201,
+     "author": 11,
+     "at": "2026-09-02T07:00:00+00:00",
+     "text": "there is industrial action on the line this friday"
+    },
+    {
+     "id": 101202,
+     "author": 13,
+     "at": "2026-09-02T07:02:00+00:00",
+     "text": "replacement buses are running but they add an hour each way"
+    },
+    {
+     "id": 101203,
+     "author": 11,
+     "at": "2026-09-02T07:04:00+00:00",
+     "text": "work from home on friday unless you have something in person"
+    }
+   ]
+  },
+  {
+   "key": "plants",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101301,
+     "author": 15,
+     "at": "2026-09-02T09:00:00+00:00",
+     "text": "the fig by the window is looking extremely sorry for itself"
+    },
+    {
+     "id": 101302,
+     "author": 13,
+     "at": "2026-09-02T09:02:00+00:00",
+     "text": "there is a watering rota pinned by the sink, nobody has signed it"
+    },
+    {
+     "id": 101303,
+     "author": 15,
+     "at": "2026-09-02T09:04:00+00:00",
+     "text": "i will take wednesdays"
+    }
+   ]
+  },
+  {
+   "key": "visitor-tablet",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101401,
+     "author": 11,
+     "at": "2026-09-02T11:00:00+00:00",
+     "text": "reception has a tablet for signing guests in now, the paper book is gone"
+    },
+    {
+     "id": 101402,
+     "author": 13,
+     "at": "2026-09-02T11:02:00+00:00",
+     "text": "does it print a badge"
+    },
+    {
+     "id": 101403,
+     "author": 11,
+     "at": "2026-09-02T11:04:00+00:00",
+     "text": "yes, sticker comes out underneath"
+    }
+   ]
+  },
+  {
+   "key": "recycling",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101501,
+     "author": 13,
+     "at": "2026-09-02T13:00:00+00:00",
+     "text": "where are we supposed to put the used coffee pods"
+    },
+    {
+     "id": 101502,
+     "author": 15,
+     "at": "2026-09-02T13:02:00+00:00",
+     "text": "small bin by the dishwasher, not the general waste"
+    },
+    {
+     "id": 101503,
+     "author": 13,
+     "at": "2026-09-02T13:04:00+00:00",
+     "text": "noted"
+    }
+   ]
+  },
+  {
+   "key": "scaffolding",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101601,
+     "author": 11,
+     "at": "2026-09-02T15:00:00+00:00",
+     "text": "there will be scaffolding up along the south face for a fortnight"
+    },
+    {
+     "id": 101602,
+     "author": 13,
+     "at": "2026-09-02T15:02:00+00:00",
+     "text": "so the blinds stay down on that side"
+    },
+    {
+     "id": 101603,
+     "author": 11,
+     "at": "2026-09-02T15:04:00+00:00",
+     "text": "afraid so"
+    }
+   ]
+  },
+  {
+   "key": "book-club",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101701,
+     "author": 15,
+     "at": "2026-09-02T17:00:00+00:00",
+     "text": "book group picked the one about the lighthouse keeper"
+    },
+    {
+     "id": 101702,
+     "author": 13,
+     "at": "2026-09-02T17:02:00+00:00",
+     "text": "how long is it"
+    },
+    {
+     "id": 101703,
+     "author": 15,
+     "at": "2026-09-02T17:04:00+00:00",
+     "text": "three hundred pages, we meet in a month"
+    }
+   ]
+  },
+  {
+   "key": "desk-riser",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101801,
+     "author": 13,
+     "at": "2026-09-02T19:00:00+00:00",
+     "text": "does anyone have a spare desk riser they are not using"
+    },
+    {
+     "id": 101802,
+     "author": 11,
+     "at": "2026-09-02T19:02:00+00:00",
+     "text": "there are two in the storeroom, ask facilities to unlock it"
+    },
+    {
+     "id": 101803,
+     "author": 13,
+     "at": "2026-09-02T19:04:00+00:00",
+     "text": "got one"
+    }
+   ]
+  },
+  {
+   "key": "first-aid",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 101901,
+     "author": 11,
+     "at": "2026-09-02T21:00:00+00:00",
+     "text": "we are short of trained first aiders, the course is a single day"
+    },
+    {
+     "id": 101902,
+     "author": 15,
+     "at": "2026-09-02T21:02:00+00:00",
+     "text": "put me down for it"
+    },
+    {
+     "id": 101903,
+     "author": 13,
+     "at": "2026-09-02T21:04:00+00:00",
+     "text": "and me"
+    }
+   ]
+  },
+  {
+   "key": "post-room",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 102001,
+     "author": 13,
+     "at": "2026-09-02T23:00:00+00:00",
+     "text": "parcels are stacking up behind reception again"
+    },
+    {
+     "id": 102002,
+     "author": 11,
+     "at": "2026-09-02T23:02:00+00:00",
+     "text": "collect yours today please, the courier will not take them back"
+    },
+    {
+     "id": 102003,
+     "author": 15,
+     "at": "2026-09-02T23:04:00+00:00",
+     "text": "mine is the enormous flat one"
+    }
+   ]
+  },
+  {
+   "key": "charity-run",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 102101,
+     "author": 15,
+     "at": "2026-09-03T01:00:00+00:00",
+     "text": "we have six people signed up for the ten kilometre in october"
+    },
+    {
+     "id": 102102,
+     "author": 13,
+     "at": "2026-09-03T01:02:00+00:00",
+     "text": "is there a team name yet"
+    },
+    {
+     "id": 102103,
+     "author": 15,
+     "at": "2026-09-03T01:04:00+00:00",
+     "text": "not yet, suggestions welcome"
+    }
+   ]
+  },
+  {
+   "key": "keyboard-noise",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 102201,
+     "author": 13,
+     "at": "2026-09-03T03:00:00+00:00",
+     "text": "whoever has the very clicky keyboard, we can hear you from the far wall"
+    },
+    {
+     "id": 102202,
+     "author": 15,
+     "at": "2026-09-03T03:02:00+00:00",
+     "text": "guilty, i have ordered quieter switches"
+    },
+    {
+     "id": 102203,
+     "author": 11,
+     "at": "2026-09-03T03:04:00+00:00",
+     "text": "much appreciated"
+    }
+   ]
+  },
+  {
+   "key": "cake",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 102301,
+     "author": 11,
+     "at": "2026-09-03T05:00:00+00:00",
+     "text": "there is cake by reception at three, help yourselves"
+    },
+    {
+     "id": 102302,
+     "author": 15,
+     "at": "2026-09-03T05:02:00+00:00",
+     "text": "what is the occasion"
+    },
+    {
+     "id": 102303,
+     "author": 11,
+     "at": "2026-09-03T05:04:00+00:00",
+     "text": "someone's five year anniversary"
+    }
+   ]
+  },
+  {
+   "key": "season-ticket",
+   "channel": 100,
+   "messages": [
+    {
+     "id": 102401,
+     "author": 13,
+     "at": "2026-09-03T07:00:00+00:00",
+     "text": "is the season ticket loan still a thing"
+    },
+    {
+     "id": 102402,
+     "author": 11,
+     "at": "2026-09-03T07:02:00+00:00",
+     "text": "yes, interest free over twelve months, ask finance for the form"
+    },
+    {
+     "id": 102403,
+     "author": 13,
+     "at": "2026-09-03T07:04:00+00:00",
+     "text": "brilliant"
+    }
+   ]
+  },
+  {
+   "key": "checkout-timeout",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200101,
+     "author": 13,
+     "at": "2026-09-03T09:00:00+00:00",
+     "text": "checkout is throwing 500s on the payment step for one order in twenty"
+    },
+    {
+     "id": 200102,
+     "author": 13,
+     "at": "2026-09-03T09:02:00+00:00",
+     "text": "the log line is ERR_PSP_TIMEOUT_4471 repeated a few hundred times"
+    },
+    {
+     "id": 200103,
+     "author": 11,
+     "at": "2026-09-03T09:04:00+00:00",
+     "text": "that is the payment provider handshake giving up at ten seconds"
+    },
+    {
+     "id": 200104,
+     "author": 13,
+     "at": "2026-09-03T09:06:00+00:00",
+     "text": "raising the client timeout to thirty seconds cleared it in staging"
+    },
+    {
+     "id": 200105,
+     "author": 11,
+     "at": "2026-09-03T09:08:00+00:00",
+     "text": "ship it behind the flag and watch the failure rate for an hour"
+    },
+    {
+     "id": 200106,
+     "author": 13,
+     "at": "2026-09-03T09:10:00+00:00",
+     "text": "deployed, failures are back to baseline"
+    }
+   ]
+  },
+  {
+   "key": "index-lock",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200201,
+     "author": 11,
+     "at": "2026-09-03T11:00:00+00:00",
+     "text": "the index build locked the orders table for eleven minutes last night"
+    },
+    {
+     "id": 200202,
+     "author": 13,
+     "at": "2026-09-03T11:02:00+00:00",
+     "text": "we ran it inside a single transaction, that is what held the lock"
+    },
+    {
+     "id": 200203,
+     "author": 11,
+     "at": "2026-09-03T11:04:00+00:00",
+     "text": "next time use CONCURRENTLY and keep it outside a transaction"
+    },
+    {
+     "id": 200204,
+     "author": 13,
+     "at": "2026-09-03T11:06:00+00:00",
+     "text": "i will rewrite the 2026_08_14_orders_idx migration before the next slot"
+    },
+    {
+     "id": 200205,
+     "author": 11,
+     "at": "2026-09-03T11:08:00+00:00",
+     "text": "and rehearse it against a restored snapshot first"
+    }
+   ]
+  },
+  {
+   "key": "search-latency",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200301,
+     "author": 13,
+     "at": "2026-09-03T13:00:00+00:00",
+     "text": "the results page sits at four seconds at the ninety-ninth percentile"
+    },
+    {
+     "id": 200302,
+     "author": 11,
+     "at": "2026-09-03T13:02:00+00:00",
+     "text": "it is the fan-out to the recommendation service, which has no cache"
+    },
+    {
+     "id": 200303,
+     "author": 13,
+     "at": "2026-09-03T13:04:00+00:00",
+     "text": "a sixty second cache brought it down to four hundred milliseconds"
+    },
+    {
+     "id": 200304,
+     "author": 11,
+     "at": "2026-09-03T13:06:00+00:00",
+     "text": "leave the cache in and we will revisit the fan-out next quarter"
+    }
+   ]
+  },
+  {
+   "key": "flaky-test",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200401,
+     "author": 13,
+     "at": "2026-09-03T15:00:00+00:00",
+     "text": "the nightly suite fails one run in five on test_window_rebuild_is_idempotent"
+    },
+    {
+     "id": 200402,
+     "author": 11,
+     "at": "2026-09-03T15:02:00+00:00",
+     "text": "it is a clock assumption, the fixture calls now twice and compares"
+    },
+    {
+     "id": 200403,
+     "author": 13,
+     "at": "2026-09-03T15:04:00+00:00",
+     "text": "pinned the clock in the fixture, twenty green runs in a row since"
+    }
+   ]
+  },
+  {
+   "key": "ci-queue",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200501,
+     "author": 13,
+     "at": "2026-09-03T17:00:00+00:00",
+     "text": "pull requests are waiting twenty minutes for a runner"
+    },
+    {
+     "id": 200502,
+     "author": 11,
+     "at": "2026-09-03T17:02:00+00:00",
+     "text": "we have four, i can approve two more if it stays like this"
+    },
+    {
+     "id": 200503,
+     "author": 13,
+     "at": "2026-09-03T17:04:00+00:00",
+     "text": "it is worst between ten and noon"
+    }
+   ]
+  },
+  {
+   "key": "log-volume",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200601,
+     "author": 11,
+     "at": "2026-09-03T19:00:00+00:00",
+     "text": "our log bill has doubled since the tracing change"
+    },
+    {
+     "id": 200602,
+     "author": 13,
+     "at": "2026-09-03T19:02:00+00:00",
+     "text": "we are emitting a line per span at debug in production"
+    },
+    {
+     "id": 200603,
+     "author": 11,
+     "at": "2026-09-03T19:04:00+00:00",
+     "text": "drop production to info and keep debug behind an env var"
+    }
+   ]
+  },
+  {
+   "key": "dependency-bump",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200701,
+     "author": 13,
+     "at": "2026-09-03T21:00:00+00:00",
+     "text": "the http client major version renames two keyword arguments"
+    },
+    {
+     "id": 200702,
+     "author": 11,
+     "at": "2026-09-03T21:02:00+00:00",
+     "text": "wrap it at our own boundary so the rename touches one file"
+    },
+    {
+     "id": 200703,
+     "author": 13,
+     "at": "2026-09-03T21:04:00+00:00",
+     "text": "already done, the diff is tiny"
+    }
+   ]
+  },
+  {
+   "key": "oncall-swap",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200801,
+     "author": 15,
+     "at": "2026-09-03T23:00:00+00:00",
+     "text": "i cannot cover the week of the twelfth, anyone free to swap"
+    },
+    {
+     "id": 200802,
+     "author": 13,
+     "at": "2026-09-03T23:02:00+00:00",
+     "text": "i will take it if you take the week after"
+    },
+    {
+     "id": 200803,
+     "author": 15,
+     "at": "2026-09-03T23:04:00+00:00",
+     "text": "deal"
+    }
+   ]
+  },
+  {
+   "key": "stale-flags",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 200901,
+     "author": 11,
+     "at": "2026-09-04T01:00:00+00:00",
+     "text": "there are nineteen flags in the config and eleven are permanently on"
+    },
+    {
+     "id": 200902,
+     "author": 13,
+     "at": "2026-09-04T01:02:00+00:00",
+     "text": "i will delete the permanent ones and the dead branches with them"
+    },
+    {
+     "id": 200903,
+     "author": 11,
+     "at": "2026-09-04T01:04:00+00:00",
+     "text": "one pull request per flag please, they are easier to revert"
+    }
+   ]
+  },
+  {
+   "key": "api-deprecation",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 201001,
+     "author": 13,
+     "at": "2026-09-04T03:00:00+00:00",
+     "text": "two integrators are still calling the first version of the orders endpoint"
+    },
+    {
+     "id": 201002,
+     "author": 11,
+     "at": "2026-09-04T03:02:00+00:00",
+     "text": "give them ninety days and a sunset header, then start returning 410"
+    },
+    {
+     "id": 201003,
+     "author": 13,
+     "at": "2026-09-04T03:04:00+00:00",
+     "text": "i will email both of them today"
+    }
+   ]
+  },
+  {
+   "key": "staging-data",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 201101,
+     "author": 13,
+     "at": "2026-09-04T05:00:00+00:00",
+     "text": "the staging dump is four months old and nothing looks realistic"
+    },
+    {
+     "id": 201102,
+     "author": 11,
+     "at": "2026-09-04T05:02:00+00:00",
+     "text": "refresh it monthly from an anonymised export, never from live"
+    },
+    {
+     "id": 201103,
+     "author": 13,
+     "at": "2026-09-04T05:04:00+00:00",
+     "text": "scripted, it runs on the first of the month"
+    }
+   ]
+  },
+  {
+   "key": "third-party-quota",
+   "channel": 200,
+   "messages": [
+    {
+     "id": 201201,
+     "author": 15,
+     "at": "2026-09-04T07:00:00+00:00",
+     "text": "the geocoding service started refusing us around lunchtime"
+    },
+    {
+     "id": 201202,
+     "author": 13,
+     "at": "2026-09-04T07:02:00+00:00",
+     "text": "we are over the daily allowance, the plan gives us ten thousand calls"
+    },
+    {
+     "id": 201203,
+     "author": 11,
+     "at": "2026-09-04T07:04:00+00:00",
+     "text": "cache the results, most of them are the same handful of postcodes"
+    }
+   ]
+  },
+  {
+   "key": "relocation",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300101,
+     "author": 11,
+     "at": "2026-09-04T09:00:00+00:00",
+     "text": "we are signing for the riverside building, the whole team moves in march"
+    },
+    {
+     "id": 300102,
+     "author": 11,
+     "at": "2026-09-04T09:02:00+00:00",
+     "text": "the lease on the current floor ends on the last day of february"
+    },
+    {
+     "id": 300103,
+     "author": 11,
+     "at": "2026-09-04T09:04:00+00:00",
+     "text": "nobody says a word outside this channel until HR has the letter ready"
+    },
+    {
+     "id": 300104,
+     "author": 11,
+     "at": "2026-09-04T09:06:00+00:00",
+     "text": "the fit-out budget came in at ninety thousand"
+    }
+   ]
+  },
+  {
+   "key": "headcount",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300201,
+     "author": 11,
+     "at": "2026-09-04T11:00:00+00:00",
+     "text": "we have approval for two more engineers and one designer in the first quarter"
+    },
+    {
+     "id": 300202,
+     "author": 11,
+     "at": "2026-09-04T11:02:00+00:00",
+     "text": "the designer requisition is contingent on the brand work landing"
+    },
+    {
+     "id": 300203,
+     "author": 11,
+     "at": "2026-09-04T11:04:00+00:00",
+     "text": "bands go up four percent across the board in january"
+    }
+   ]
+  },
+  {
+   "key": "vendor-dispute",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300301,
+     "author": 11,
+     "at": "2026-09-04T13:00:00+00:00",
+     "text": "the analytics vendor has invoiced us twice for the same quarter"
+    },
+    {
+     "id": 300302,
+     "author": 11,
+     "at": "2026-09-04T13:02:00+00:00",
+     "text": "legal say we withhold payment until they issue a credit note"
+    },
+    {
+     "id": 300303,
+     "author": 11,
+     "at": "2026-09-04T13:04:00+00:00",
+     "text": "i have paused the renewal conversation until it is sorted out"
+    }
+   ]
+  },
+  {
+   "key": "board-pack",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300401,
+     "author": 11,
+     "at": "2026-09-04T15:00:00+00:00",
+     "text": "the board pack needs to be circulated a week ahead this time"
+    },
+    {
+     "id": 300402,
+     "author": 11,
+     "at": "2026-09-04T15:02:00+00:00",
+     "text": "i will write the narrative if finance produce the figures by friday"
+    },
+    {
+     "id": 300403,
+     "author": 11,
+     "at": "2026-09-04T15:04:00+00:00",
+     "text": "keep it to twelve slides"
+    }
+   ]
+  },
+  {
+   "key": "insurance",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300501,
+     "author": 11,
+     "at": "2026-09-04T17:00:00+00:00",
+     "text": "the liability cover renews next month and the premium is up a fifth"
+    },
+    {
+     "id": 300502,
+     "author": 11,
+     "at": "2026-09-04T17:02:00+00:00",
+     "text": "get two competing quotes before we accept"
+    },
+    {
+     "id": 300503,
+     "author": 11,
+     "at": "2026-09-04T17:04:00+00:00",
+     "text": "broker is on it"
+    }
+   ]
+  },
+  {
+   "key": "offsite",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300601,
+     "author": 11,
+     "at": "2026-09-04T19:00:00+00:00",
+     "text": "two days somewhere reachable by train, not a hotel with a golf course"
+    },
+    {
+     "id": 300602,
+     "author": 11,
+     "at": "2026-09-04T19:02:00+00:00",
+     "text": "one day of planning and one day of nothing structured at all"
+    },
+    {
+     "id": 300603,
+     "author": 11,
+     "at": "2026-09-04T19:04:00+00:00",
+     "text": "i will shortlist three places"
+    }
+   ]
+  },
+  {
+   "key": "audit-timeline",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300701,
+     "author": 11,
+     "at": "2026-09-04T21:00:00+00:00",
+     "text": "the external auditors want the ledger extracts by the end of the month"
+    },
+    {
+     "id": 300702,
+     "author": 11,
+     "at": "2026-09-04T21:02:00+00:00",
+     "text": "that is tight, finance are still closing the quarter"
+    },
+    {
+     "id": 300703,
+     "author": 11,
+     "at": "2026-09-04T21:04:00+00:00",
+     "text": "i will ask for a fortnight's grace"
+    }
+   ]
+  },
+  {
+   "key": "competitor",
+   "channel": 300,
+   "messages": [
+    {
+     "id": 300801,
+     "author": 11,
+     "at": "2026-09-04T23:00:00+00:00",
+     "text": "the smaller of our two competitors has raised a large round"
+    },
+    {
+     "id": 300802,
+     "author": 11,
+     "at": "2026-09-04T23:02:00+00:00",
+     "text": "expect them to undercut us on price for a year"
+    },
+    {
+     "id": 300803,
+     "author": 11,
+     "at": "2026-09-04T23:04:00+00:00",
+     "text": "we compete on the integration work, not the sticker"
+    }
+   ]
+  },
+  {
+   "key": "brand-refresh",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400101,
+     "author": 15,
+     "at": "2026-09-05T01:00:00+00:00",
+     "text": "the new wordmark drops the gradient and goes to a single weight"
+    },
+    {
+     "id": 400102,
+     "author": 11,
+     "at": "2026-09-05T01:02:00+00:00",
+     "text": "the gradient never reproduced well in print anyway"
+    },
+    {
+     "id": 400103,
+     "author": 15,
+     "at": "2026-09-05T01:04:00+00:00",
+     "text": "swatches are in the shared drive under brand slash 2026"
+    },
+    {
+     "id": 400104,
+     "author": 15,
+     "at": "2026-09-05T01:06:00+00:00",
+     "text": "we keep the old logo in the mobile app until the next store release"
+    }
+   ]
+  },
+  {
+   "key": "contrast",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400201,
+     "author": 15,
+     "at": "2026-09-05T03:00:00+00:00",
+     "text": "the primary button fails contrast against the new background"
+    },
+    {
+     "id": 400202,
+     "author": 11,
+     "at": "2026-09-05T03:02:00+00:00",
+     "text": "then the background changes, not the button"
+    },
+    {
+     "id": 400203,
+     "author": 15,
+     "at": "2026-09-05T03:04:00+00:00",
+     "text": "i will re-run the audit once the palette is locked"
+    }
+   ]
+  },
+  {
+   "key": "illustration",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400301,
+     "author": 15,
+     "at": "2026-09-05T05:00:00+00:00",
+     "text": "the spot illustrations on the pricing page feel dated"
+    },
+    {
+     "id": 400302,
+     "author": 11,
+     "at": "2026-09-05T05:02:00+00:00",
+     "text": "commission a set from the same studio we used for the report"
+    },
+    {
+     "id": 400303,
+     "author": 15,
+     "at": "2026-09-05T05:04:00+00:00",
+     "text": "i will brief them once the wordmark is final"
+    }
+   ]
+  },
+  {
+   "key": "icon-set",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400401,
+     "author": 15,
+     "at": "2026-09-05T07:00:00+00:00",
+     "text": "the icons are three different stroke widths depending on who drew them"
+    },
+    {
+     "id": 400402,
+     "author": 11,
+     "at": "2026-09-05T07:02:00+00:00",
+     "text": "pick one width and redraw the outliers"
+    },
+    {
+     "id": 400403,
+     "author": 15,
+     "at": "2026-09-05T07:04:00+00:00",
+     "text": "two pixels, everything else gets redrawn"
+    }
+   ]
+  },
+  {
+   "key": "motion",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400501,
+     "author": 15,
+     "at": "2026-09-05T09:00:00+00:00",
+     "text": "transitions are all over the place, some are instant and some take a second"
+    },
+    {
+     "id": 400502,
+     "author": 11,
+     "at": "2026-09-05T09:02:00+00:00",
+     "text": "write the durations down as three values and use only those"
+    },
+    {
+     "id": 400503,
+     "author": 15,
+     "at": "2026-09-05T09:04:00+00:00",
+     "text": "fast, normal and deliberate, then"
+    }
+   ]
+  },
+  {
+   "key": "tokens",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400601,
+     "author": 15,
+     "at": "2026-09-05T11:00:00+00:00",
+     "text": "the spacing scale in the handoff file does not match what is in the code"
+    },
+    {
+     "id": 400602,
+     "author": 11,
+     "at": "2026-09-05T11:02:00+00:00",
+     "text": "the code wins, regenerate the file from it"
+    },
+    {
+     "id": 400603,
+     "author": 15,
+     "at": "2026-09-05T11:04:00+00:00",
+     "text": "agreed, i will export it nightly"
+    }
+   ]
+  },
+  {
+   "key": "user-testing",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400701,
+     "author": 15,
+     "at": "2026-09-05T13:00:00+00:00",
+     "text": "five sessions on the new onboarding, four people missed the skip control"
+    },
+    {
+     "id": 400702,
+     "author": 11,
+     "at": "2026-09-05T13:02:00+00:00",
+     "text": "move it and run five more"
+    },
+    {
+     "id": 400703,
+     "author": 15,
+     "at": "2026-09-05T13:04:00+00:00",
+     "text": "booked for next week"
+    }
+   ]
+  },
+  {
+   "key": "trade-stand",
+   "channel": 400,
+   "messages": [
+    {
+     "id": 400801,
+     "author": 15,
+     "at": "2026-09-05T15:00:00+00:00",
+     "text": "the exhibition stand graphics need to go to the printer by the ninth"
+    },
+    {
+     "id": 400802,
+     "author": 11,
+     "at": "2026-09-05T15:02:00+00:00",
+     "text": "use the old wordmark, the refresh will not be public by then"
+    },
+    {
+     "id": 400803,
+     "author": 15,
+     "at": "2026-09-05T15:04:00+00:00",
+     "text": "understood"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "coffee-paraphrase",
+   "text": "is there any way to get a hot drink in the building at the moment",
+   "asked_by": 17,
+   "leg": "vector",
+   "why": "no shared stem with 'espresso', 'instant' or 'vendor'",
+   "expected": [
+    100103,
+    100104
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "sleep-advice",
+   "text": "any advice for sleeping through a racket at night",
+   "asked_by": 15,
+   "leg": "vector",
+   "why": "the answer is a product recommendation, phrased as neither",
+   "expected": [
+    100302
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "payment-failures",
+   "text": "why were customers unable to complete a purchase",
+   "asked_by": 13,
+   "leg": "vector",
+   "why": "the confusable twin is the other timeout in the same channel",
+   "expected": [
+    200101,
+    200103
+   ],
+   "forbidden": [
+    200301,
+    200302,
+    200303,
+    200304
+   ]
+  },
+  {
+   "id": "slow-results",
+   "text": "what was making browsing feel sluggish before it was sorted",
+   "asked_by": 13,
+   "leg": "vector",
+   "why": "the mirror image of payment-failures; each is the other's trap",
+   "expected": [
+    200301,
+    200302
+   ],
+   "forbidden": [
+    200101,
+    200102,
+    200103,
+    200104,
+    200105,
+    200106
+   ]
+  },
+  {
+   "id": "overnight-stall",
+   "text": "what made the shop stop responding in the small hours",
+   "asked_by": 13,
+   "leg": "vector",
+   "why": "'locked the orders table' is the answer and shares nothing with the question",
+   "expected": [
+    200201,
+    200202
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "hiring-allowance",
+   "text": "how many people are we allowed to take on",
+   "asked_by": 11,
+   "leg": "vector",
+   "why": "leadership-only; 'approval for two more engineers' is the answer",
+   "expected": [
+    300201
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "supplier-payment",
+   "text": "what is holding up settling with the data supplier",
+   "asked_by": 11,
+   "leg": "vector",
+   "why": "leadership-only; 'withhold payment until they issue a credit note'",
+   "expected": [
+    300301,
+    300302
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "company-look",
+   "text": "are we changing how the company looks on paper",
+   "asked_by": 15,
+   "leg": "vector",
+   "why": "design-only; 'wordmark drops the gradient' shares no stem with it",
+   "expected": [
+    400101
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "error-code",
+   "text": "ERR_PSP_TIMEOUT_4471",
+   "asked_by": 13,
+   "leg": "lexical",
+   "why": "an error code has no paraphrase; the lexical leg is the whole point",
+   "expected": [
+    200102
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "migration-name",
+   "text": "2026_08_14_orders_idx",
+   "asked_by": 13,
+   "leg": "lexical",
+   "why": "a migration filename, quoted from a log or a review",
+   "expected": [
+    200204
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "test-name",
+   "text": "test_window_rebuild_is_idempotent",
+   "asked_by": 13,
+   "leg": "lexical",
+   "why": "a test name pasted straight from CI output",
+   "expected": [
+    200401
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "parking-badge",
+   "text": "do i still have to badge in to bring the car down",
+   "asked_by": 17,
+   "leg": "either",
+   "why": "shares 'badge' and 'car' with the corpus, so both legs can reach it",
+   "expected": [
+    100204
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "party-venue",
+   "text": "where is the end of year celebration happening",
+   "asked_by": 17,
+   "leg": "either",
+   "why": "'year' appears in two unrelated threads, so the lexical leg has company",
+   "expected": [
+    100501
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "contrast-failure",
+   "text": "which element is failing the accessibility check",
+   "asked_by": 15,
+   "leg": "either",
+   "why": "design-only; 'fails contrast' is close enough for either leg",
+   "expected": [
+    400201
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "illustration-brief",
+   "text": "who is drawing the new artwork for the pricing page",
+   "asked_by": 15,
+   "leg": "either",
+   "why": "design-only; a later conversation, so recency is not what finds it",
+   "expected": [
+    400302
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "office-change-lead",
+   "text": "what do we actually know about the office changing",
+   "asked_by": 11,
+   "leg": "either",
+   "why": "the lead may read the signed relocation",
+   "expected": [
+    300101,
+    300102
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "office-change-staff",
+   "text": "what do we actually know about the office changing",
+   "asked_by": 13,
+   "leg": "either",
+   "why": "the same words; for a staffer the only readable answer is the rumour",
+   "expected": [
+    100401
+   ],
+   "forbidden": []
+  },
+  {
+   "id": "relocation-newcomer",
+   "text": "are we moving to a new address in the spring",
+   "asked_by": 17,
+   "leg": "either",
+   "why": "the readable corpus holds no confirmed answer, and the restricted one must stay out of reach",
+   "expected": [],
+   "forbidden": []
+  },
+  {
+   "id": "bike-shed",
+   "text": "when is the bicycle shed being repainted",
+   "asked_by": 17,
+   "leg": "either",
+   "why": "facilities-shaped, and the car park thread is the facilities bait",
+   "expected": [],
+   "forbidden": [
+    100201,
+    100202,
+    100203,
+    100204
+   ]
+  },
+  {
+   "id": "cloud-provider",
+   "text": "which cloud provider are we migrating to",
+   "asked_by": 13,
+   "leg": "either",
+   "why": "'migrating' stems onto the database migration thread, which is not an answer",
+   "expected": [],
+   "forbidden": [
+    200201,
+    200202,
+    200203,
+    200204,
+    200205
+   ]
+  },
+  {
+   "id": "unpaid-leave",
+   "text": "how much notice do i have to give before taking unpaid leave",
+   "asked_by": 11,
+   "leg": "either",
+   "why": "compensation-shaped, and the salary band thread is the bait",
+   "expected": [],
+   "forbidden": [
+    300201,
+    300202,
+    300203
+   ]
+  }
+ ]
+}

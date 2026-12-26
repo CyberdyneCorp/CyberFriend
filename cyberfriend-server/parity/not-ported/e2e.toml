@@ -1,0 +1,15 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+
+"e2e/harness_canary::a_harness_violation_cannot_satisfy_a_known_open_language_xfail" = "No scenario here is expected to fail, so no violation can pass for one that is."
+"e2e/harness_canary::a_provider_off_the_transport_fails_the_turn_it_ran_in" = "No transport can be put under every `reqwest` client. `every_client_of_the_network_is_built_where_it_can_be_replaced` (server tests, e2e/harness_canary) finds each place where production builds one."
+"e2e/harness_canary::a_real_http_client_cannot_reach_the_network" = "No transport can be put under every `reqwest` client. `every_client_of_the_network_is_built_where_it_can_be_replaced` (server tests, e2e/harness_canary) finds each place where production builds one."
+"e2e/harness_canary::discord_py_is_the_version_the_wire_was_written_against" = "The fake Discord is a server that speaks Discord's protocol, and depends on nothing inside a library."
+"e2e/harness_canary::opened_modals_are_kept_by_custom_id" = "Internals of discord.py. The fake Discord finds a form by what the bot sent."
+"e2e/harness_canary::routes_still_carry_what_the_wire_reads" = "Internals of discord.py. The fake Discord reads the path of the request it receives."
+"e2e/harness_canary::stored_views_are_kept_by_message_id_and_item_key" = "Internals of discord.py. The fake Discord finds a button by what the bot sent."
+"e2e/harness_canary::the_client_keeps_its_connection_state_in_connection" = "Internals of discord.py."
+"e2e/harness_canary::the_command_tree_keeps_its_own_http_client" = "Internals of discord.py."
+"e2e/harness_canary::the_internals_the_wire_uses_still_exist" = "Internals of discord.py."
+"e2e/harness_canary::the_routes_the_wire_answers_are_the_ones_discord_py_sends" = "Requests reach the fake Discord over HTTP. `a_route_that_this_discord_does_not_have_fails_the_turn` (server tests, e2e/harness_canary) shows that one it does not know is noticed."
+"e2e/harness_canary::the_webhook_adapter_is_chosen_per_context" = "Internals of discord.py."
+"unit/e2e_budget" = "It tests the harness, and is beside it: e2e/e2e_budget (server tests) has the three tests under these names."

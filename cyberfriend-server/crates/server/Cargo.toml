@@ -1,0 +1,64 @@
+[package]
+name = "cyberfriend-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "cyberfriend"
+path = "src/main.rs"
+
+[dependencies]
+aes-gcm.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+cyberfriend-adapters.workspace = true
+cyberfriend-core.workspace = true
+cyberfriend-postgres.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+indexmap.workspace = true
+rand.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
+sha2.workspace = true
+sqlx.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "query", "tokio"] }
+clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
+percent-encoding = "2"
+rmcp = { version = "3.17", default-features = false, features = ["server", "transport-streamable-http-server"] }
+speedate = "0.19"
+tokio = { workspace = true, features = ["net", "signal"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt", "json"] }
+
+[dev-dependencies]
+ruint = { version = "1", default-features = false, features = ["std"] }
+aws-lc-rs = "1"
+axum = { version = "0.8.9", default-features = false, features = ["ws"] }
+cyberfriend-core = { workspace = true, features = ["testing"] }
+http = "1"
+serde_yaml_ng = "0.10"
+tokio = { workspace = true, features = ["test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+
+[lints]
+workspace = true
+
+# Reaches the network, and spends money where a key is set. `cargo test` leaves it out; run it with
+# `cargo test --test live -- --nocapture`.
+[[test]]
+name = "live"
+path = "tests/live/main.rs"
+test = false

@@ -124,6 +124,28 @@ run-admin: migrate
 run-console:
     cd console && npm run dev
 
+# --- rust server ---------------------------------------------------------
+
+# Everything CI runs for the Rust server. Its tests create their own databases.
+server-check: up
+    cd cyberfriend-server && cargo fmt --check
+    cd cyberfriend-server && cargo clippy --locked --workspace --all-targets -- -D warnings
+    cd cyberfriend-server && cargo clippy --locked -p cyberfriend-server --test live -- -D warnings
+    cd cyberfriend-server && cargo test --locked --workspace
+    cd cyberfriend-server && python3 parity/tests.py
+
+# One crate or one test: `just server-test -p cyberfriend-core recall`
+server-test *ARGS: up
+    cd cyberfriend-server && cargo test {{ ARGS }}
+
+# Any subcommand of the Rust server: `just server ingest`, `just server admin issue-token list`
+server *ARGS: up
+    cargo run --manifest-path cyberfriend-server/Cargo.toml -p cyberfriend-server --bin cyberfriend -- {{ ARGS }}
+
+# The Rust image, as CI builds it.
+server-build:
+    docker build -f cyberfriend-server/Dockerfile -t cyberfriend-server:local .
+
 # --- console -------------------------------------------------------------
 
 console-build:

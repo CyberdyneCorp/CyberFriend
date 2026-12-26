@@ -1,0 +1,2 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+"unit/timespan::a_naive_now_is_refused" = "`now` is a `DateTime<Utc>`, so a time without a zone does not compile."

@@ -1,0 +1,8 @@
+"unit/accounts::an_unexpected_failure_is_uncounted_too" = "AccountProvisioner::request returns ProvisioningFailed and nothing else, so there is no unexpected error; accounts::a_refused_request_says_try_later_and_is_not_counted covers every kind of it."
+"unit/backfill_extraction::the_backlog_query_takes_no_viewer" = "The compiler checks it: Store and ExtractionLedger declare messages_pending_extraction with a limit and channels only."
+"unit/backfill_extraction::the_store_port_declares_the_backlog_methods" = "The compiler refuses an implementation of the Store trait without all of its methods."
+"unit/live_scope::a_literal_set_is_a_static_scope_and_a_provider_passes_through" = "Python accepts a set or a provider in one argument. Rust takes an Arc<dyn ScopeProvider> only, so there is nothing to coerce."
+"unit/obligations_wiring::the_obligation_service_cannot_be_asked_without_a_viewer" = "The compiler checks it: a Rust parameter has no default, and every method takes a &Viewer."
+"unit/obligations_wiring::the_two_classifiers_stay_independent" = "The compiler checks it: classify returns a Route, which is Fixed or Loop."
+"unit/obligations_wiring::the_worker_never_blocks_the_live_loop" = "The compiler checks it: ExtractionWorker::submit is not async, and its callers use the bool it returns."
+"unit/runtime_configuration::every_editable_setting_names_a_field_that_exists" = "The compiler checks it: each setting reads its field of StartingSettings, not an attribute by name."

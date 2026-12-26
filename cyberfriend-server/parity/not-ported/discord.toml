@@ -1,0 +1,5 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+
+"unit/asker_context::a_broken_cache_answers_none_rather_than_raising" = "Makes `get_member` raise. The members are a map, and a lookup in a map has no way to fail."
+"unit/asker_context::malformed_member_attributes_do_not_fail" = "Puts a number where the nickname and the list of roles belong. Neither compiles, and a payload like that is refused where Discord's JSON is read."
+"unit/erasure::every_privacy_string_is_used" = "Looks for unread keys in a table of texts. There is no such table: a text is an argument where it is said. Private ones nobody calls are a compiler warning; the public ones (`intro_channel`, `intro_direct`, `unavailable`) are read by the bot."
