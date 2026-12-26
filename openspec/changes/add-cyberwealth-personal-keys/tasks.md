@@ -5,6 +5,8 @@
 - [x] 1.3 `PostgresPersonalKeyStore`: AES-GCM with `person_secret:<person id>:<kind>` as associated data; unreadable row reads as no key
 - [x] 1.4 Tests (Postgres): sealed at rest, owner-only read, copied ciphertext does not open, rotated key reads nothing, forget, opt-out purge and refusal, `purge_person_derived`, downgrade
 
+- [x] 1.5 Bind keys to the server's address (scheme, host, port); bind keys stored without one on first use; tests for a moved server, first use and a key replaced meanwhile
+
 ## 2. Taking a key
 
 - [x] 2.1 `find_key` (CyberWealth's shape, exactly one) and `mentions_key` (`cwk_` anywhere); `PersonalKeys.connect` only from a DM

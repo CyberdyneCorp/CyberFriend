@@ -88,6 +88,13 @@ def is_secure(url: str) -> bool:
     )
 
 
+def origin(url: str) -> str:
+    """Scheme, host and port: the server an address reaches, whatever the path."""
+    parts = urlsplit(url)
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    return f"{parts.scheme}://{parts.hostname or ''}:{port}"
+
+
 def _gather(
     servers: Mapping[str, ServerConfig], environ: Mapping[str, str]
 ) -> dict[str, dict[str, str]]:

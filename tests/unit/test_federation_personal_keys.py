@@ -16,6 +16,8 @@ from typing import Any
 
 import httpx2
 import pytest
+from pydantic import SecretStr
+from sqlalchemy.ext.asyncio import create_async_engine
 from structlog.testing import capture_logs
 
 from chatmemory.adapters.mcp_client.client import Failure, connect
@@ -26,6 +28,7 @@ from chatmemory.adapters.mcp_client.config import (
 )
 from chatmemory.adapters.mcp_client.registry import FederationStartupError
 from chatmemory.adapters.mcp_client.routing import RoutedTools
+from chatmemory.adapters.mcp_client.service_auth import origin
 from chatmemory.app.audit import AuditOutcome
 from chatmemory.app.authorization import (
     ActionOrigin,
@@ -35,7 +38,12 @@ from chatmemory.app.authorization import (
     ToolEffect,
 )
 from chatmemory.app.personal_keys import CYBERWEALTH, PersonalKeys
-from chatmemory.composition import FederatedTools, build_federation, with_personal_keys
+from chatmemory.composition import (
+    FederatedTools,
+    build_federation,
+    build_personal_keys,
+    with_personal_keys,
+)
 from chatmemory.domain.identity import PersonRef
 from tests.unit.test_composition import settings
 from tests.unit.test_federation_service_auth import (
@@ -270,3 +278,38 @@ async def test_keys_are_turned_on_for_cyberwealth_over_https_only() -> None:
     assert any(e["event"] == "composition.federation.personal_keys_refused" for e in logs)
     assert with_personal_keys(other, keys) == (other, None)
     assert with_personal_keys(https, None) == (https, None)
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://cw.example/mcp", "https://cw.example:443"),
+        ("https://CW.example:443/other?x=1", "https://cw.example:443"),
+        ("https://cw.example:8443/mcp", "https://cw.example:8443"),
+        ("http://cw.example/mcp", "http://cw.example:80"),
+        ("https://cw.example@elsewhere.example/mcp", "https://elsewhere.example:443"),
+    ],
+)
+def test_an_origin_is_the_server_an_address_reaches(url: str, expected: str) -> None:
+    assert origin(url) == expected
+
+
+@pytest.mark.parametrize(
+    ("servers", "address"),
+    [
+        ("cyberwealth=https://cw.example/mcp", "https://cw.example:443"),
+        ("issues=https://i.example,cyberwealth=https://cw.example/mcp", "https://cw.example:443"),
+        ("issues=https://i.example", None),
+        ("", None),
+        ("cyberwealth", None),  # malformed: federation reports it, keys stay unbound
+    ],
+)
+def test_keys_are_bound_to_the_configured_cyberwealth_server(
+    servers: str, address: str | None
+) -> None:
+    configured = settings(
+        personal_secrets_key=SecretStr("A" * 43 + "="), federation_servers=servers
+    )
+    keys = build_personal_keys(configured, create_async_engine("postgresql+asyncpg://unused/db"))
+    assert keys is not None
+    assert keys._store._address == address  # type: ignore[attr-defined]  # noqa: SLF001

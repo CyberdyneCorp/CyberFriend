@@ -36,11 +36,22 @@ four characters MAY be shown, and only to its owner.
 - WHEN a person sends a key in a direct message
 - THEN no model SHALL be called and no conversation turn SHALL be recorded for it
 
-### Requirement: Keys are encrypted at rest and bound to their owner
+### Requirement: Keys are encrypted at rest and bound to their owner and server
 
 The system SHALL store a key only encrypted under a server secret, with the
-person and the key kind bound into the encryption, and SHALL keep the key
-feature off when the server secret is not configured or unusable.
+person, the key kind and the address (scheme, host and port) of the configured
+CyberWealth server bound into the encryption, and SHALL keep the key feature
+off when the server secret is not configured or unusable. A key stored without
+an address SHALL be bound to the configured one when it is first used.
+
+#### Scenario: Server moved to another address
+- WHEN the `cyberwealth` server is configured at an address other than the one a key was bound to
+- THEN the key SHALL NOT decrypt and SHALL NOT be sent
+- AND the person SHALL be treated as having no key until they connect again or the address is restored
+
+#### Scenario: Key stored before keys were bound to an address
+- WHEN such a key is first used
+- THEN it SHALL be sent to the configured server and stored bound to its address
 
 #### Scenario: Ciphertext moved to another person
 - WHEN a stored ciphertext is copied onto another person's row
