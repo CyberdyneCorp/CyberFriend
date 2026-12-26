@@ -61,6 +61,9 @@ def test_the_postgres_store_is_a_revision_ledger() -> None:
     assert _parameters(PostgresStore.stored_revisions) == _parameters(
         RevisionLedger.stored_revisions
     )
+    assert _parameters(PostgresStore.stored_thread_revisions) == _parameters(
+        RevisionLedger.stored_thread_revisions
+    )
 
 
 def test_the_entrypoint_no_longer_probes_for_the_ledger() -> None:

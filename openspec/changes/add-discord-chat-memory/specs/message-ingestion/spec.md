@@ -67,6 +67,17 @@ The system SHALL stop returning content that has been deleted at the source, so 
 - WHEN the system next reconciles that channel
 - THEN the system SHALL mark the message deleted
 
+#### Scenario: Message missing from re-read history but not deleted
+- GIVEN a stored message is absent from the history the system re-reads
+- WHEN Discord, asked for that message, does not answer that it is unknown
+- THEN the system SHALL NOT mark the message deleted, unless its content may no longer be indexed
+
+#### Scenario: Message in a public thread
+- GIVEN a message was posted in a public thread of an indexed channel
+- WHEN the system reconciles that channel
+- THEN the system SHALL compare the message with the history of the thread, not of the channel
+- AND SHALL leave it unchanged when the thread cannot be read
+
 ### Requirement: Canonical identity resolution
 
 The system SHALL represent each person independently of the platform account they used, so that a single person referenced from multiple platforms resolves to one identity.

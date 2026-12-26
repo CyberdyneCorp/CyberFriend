@@ -572,20 +572,42 @@ class PostgresStore:
     async def stored_revisions(
         self, channel: ChannelRef, since: datetime
     ) -> Mapping[int, datetime]:
-        """Message id -> revision, for messages stored since `since`.
+        """Message id -> revision, for messages posted in the channel itself.
 
         Satisfies `RevisionLedger`. It returns no content and therefore binds
         no viewer -- see `sql.STORED_REVISIONS` for why that is safe here and
         nowhere else.
         """
+        rows = await self._revisions(channel, since, threaded=False)
+        return {message_id: revision for message_id, _, revision in rows}
+
+    async def stored_thread_revisions(
+        self, channel: ChannelRef, since: datetime
+    ) -> Mapping[int, Mapping[int, datetime]]:
+        """Thread id -> message id -> revision, for the channel's threads."""
+        threads: dict[int, dict[int, datetime]] = {}
+        for message_id, thread_id, revision in await self._revisions(
+            channel, since, threaded=True
+        ):
+            threads.setdefault(thread_id, {})[message_id] = revision
+        return threads
+
+    async def _revisions(
+        self, channel: ChannelRef, since: datetime, threaded: bool
+    ) -> list[tuple[int, int, datetime]]:
         async with self._engine.connect() as conn:
             rows = await conn.execute(
                 sql.STORED_REVISIONS,
-                {"channel_id": channel.platform_channel_id, "since": since},
+                {
+                    "channel_id": channel.platform_channel_id,
+                    "since": since,
+                    "threaded": threaded,
+                },
             )
-            return {
-                int(r["id"]): cast(datetime, r["revision"]) for r in rows.mappings()
-            }
+            return [
+                (int(r["id"]), int(r["thread_id"] or 0), cast(datetime, r["revision"]))
+                for r in rows.mappings()
+            ]
 
 
 AUTHOR_CANDIDATES = 200
