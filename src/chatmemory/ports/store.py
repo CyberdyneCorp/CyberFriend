@@ -89,9 +89,11 @@ class Store(Protocol):
     ) -> Mapping[int, datetime]:
         """Message id -> revision, for reconciliation.
 
-        The one method on this port that returns something without a viewer,
-        and the reason it may: revisions are timestamps, so this can never
-        become a way to read content unfiltered.
+        Of messages posted in the channel itself, not in its threads.
+
+        This and the method below are the only ones on this port that return
+        something without a viewer, and the reason they may: revisions are
+        timestamps, so they can never become a way to read content unfiltered.
 
         It is part of the port rather than probed for at runtime because
         reconciliation is not optional. A gateway event fired while the
@@ -99,6 +101,16 @@ class Store(Protocol):
         reconciliation leaves a message deleted during a deploy retrievable
         indefinitely -- the same class of defect as a process that silently
         does not embed.
+        """
+        ...
+
+    async def stored_thread_revisions(
+        self, channel: ChannelRef, since: datetime
+    ) -> Mapping[int, Mapping[int, datetime]]:
+        """Thread id -> message id -> revision, for the channel's threads.
+
+        Apart, because a thread has a history of its own: the channel's does
+        not list it, and absence from the wrong history proves nothing.
         """
         ...
 

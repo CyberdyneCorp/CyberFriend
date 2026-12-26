@@ -18,14 +18,21 @@ logged one line and ran without it forever.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import AsyncIterator, Sequence
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from chatmemory.adapters.discord.source import Reconciler
+from chatmemory.adapters.discord.source import (
+    DiscordChatSource,
+    DiscordHistoryReader,
+    HistoryPage,
+    Reconciler,
+)
 from chatmemory.adapters.store import sql
 from chatmemory.adapters.store.postgres import PostgresStore
 from chatmemory.app.ingest import IngestService
@@ -81,15 +88,24 @@ class FakeHistory:
     def __init__(self, *messages: Message) -> None:
         self._messages = sorted(messages, key=lambda m: -m.platform_message_id)
 
-    async def backfill(
+    async def history_page(
         self, channel: ChannelRef, before_message_id: int | None, limit: int
-    ) -> Sequence[Message]:
+    ) -> HistoryPage:
         candidates = [
             m
             for m in self._messages
             if before_message_id is None or m.platform_message_id < before_message_id
         ]
-        return candidates[:limit]
+        page = candidates[:limit]
+        return HistoryPage(
+            messages=page,
+            oldest_id=page[-1].platform_message_id if page else None,
+            oldest_at=page[-1].created_at if page else None,
+            is_last=len(page) < limit,
+        )
+
+    async def message(self, channel: ChannelRef, message_id: int) -> Message | None:
+        return next((m for m in self._messages if m.platform_message_id == message_id), None)
 
 
 async def setup(engine: AsyncEngine) -> tuple[IngestService, PostgresStore]:
@@ -404,3 +420,50 @@ async def test_reconciliation_is_idempotent_once_it_has_repaired(
     again = await reconciler.reconcile(CH, T0 - timedelta(hours=1))
     assert (again.updated, again.deleted) == (0, 0)
     assert await store.dirty_channels() == []
+
+
+async def test_messages_in_a_public_thread_survive_reconciliation(clean: AsyncEngine) -> None:
+    """They are stored under the parent channel, whose history omits them.
+
+    Over the real store and the real source: the loss was in how the two fit
+    together. The store offered threaded messages for comparison with a
+    history that never lists them, so each pass withdrew all of them.
+    """
+    service, store = await setup(clean)
+    thread_id = 7719
+    in_channel = msg(KEEP, 0, "the standup moved to nine")
+    in_thread = replace(msg(LATER, 2, "and the room is booked"), thread_id=thread_id)
+    for message in (in_channel, in_thread):
+        await service.capture(message)
+    await settle(service, store)
+
+    def raw(message: Message) -> SimpleNamespace:
+        threaded = message.thread_id is not None
+        return SimpleNamespace(
+            id=message.platform_message_id,
+            content=message.content,
+            created_at=message.created_at,
+            edited_at=None,
+            author=SimpleNamespace(id=AUTHOR.platform_user_id, bot=False),
+            mentions=[],
+            channel=SimpleNamespace(
+                id=message.thread_id if threaded else CH_ID, parent_id=CH_ID if threaded else None
+            ),
+            reference=None,
+        )
+
+    class Place:
+        def __init__(self, message: Message) -> None:
+            self._message = message
+
+        async def history(self, **_: object) -> AsyncIterator[SimpleNamespace]:
+            yield raw(self._message)
+
+    places = {CH_ID: Place(in_channel), thread_id: Place(in_thread)}
+    source = DiscordChatSource(DiscordHistoryReader(places.get))  # type: ignore[arg-type]
+    reconciler = Reconciler(source=source, ledger=store, sink=service, now=lambda: DELETED_AT)
+
+    report = await reconciler.reconcile(CH, T0 - timedelta(hours=1))
+
+    assert (report.scanned, report.updated, report.deleted) == (2, 0, 0)
+    assert "room is booked" in " ".join(await live_window_texts(clean))
