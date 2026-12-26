@@ -1,0 +1,5 @@
+# The target is 15 per function. The lint also counts the branches of expanded log macros, which
+# grow when a dependency enables the `log` feature of `tracing`, as in a build of the workspace.
+# `CLIPPY_CONF_DIR=parity/strict cargo clippy -p cyberfriend-core` measures without that noise.
+cognitive-complexity-threshold = 25
+allow-unwrap-in-tests = true

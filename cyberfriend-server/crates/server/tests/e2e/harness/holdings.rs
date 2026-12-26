@@ -1,0 +1,198 @@
+//! What a wallet holds in the scenarios about money, and who saved which wallet.
+use chrono::TimeDelta;
+use cyberfriend_adapters::{
+    chain::{deployments::DEPLOYMENTS, node::MULTICALL3},
+    http::Response,
+};
+use cyberfriend_core::{
+    domain::identity::{Channels, Viewer},
+    ports::facts::FactKind,
+    pydecimal::dec,
+};
+use serde_json::{Value, json};
+
+use super::{E2EBot, Person, Turn, bot::person_ref, web::Handler};
+use crate::chain::{
+    AaveAccount, AaveReserve, CBBTC, FakeChain, FakeFeeds, SharedChain, USDC, V3Position, WETH,
+    body, client, serve_chain,
+};
+
+pub const BASE_HOST: &str = "base-mainnet.infura.io";
+pub const MAINNET: &str = "mainnet.infura.io";
+pub const FX_HOST: &str = "api.frankfurter.dev";
+pub const COINGECKO_KEY: &str = "e2e-coingecko-key";
+
+pub const WALLET: &str = "0xdd8ac30cb0a219af4963eab5e30ed065b5e63d68";
+/// A second wallet, with a position and a debt to watch.
+pub const WATCHED: &str = "0xdd8a0000000000000000000000000000000063d6";
+pub const POOL: &str = "0xd0b53d9277642d899df5c87a3966a349a798f224";
+pub const TOKEN_ID: u64 = 4_558_452;
+
+// What `base_chain` adds up to, worked out by hand from its amounts and prices.
+/// Ether, USDC and cbBTC in the wallet.
+pub const WALLET_USD: &str = "79.97";
+pub const AAVE_NET_USD: &str = "12,478.17";
+pub const TOTAL_USD: &str = "12,558.14";
+
+/// A figure as Portuguese writes it.
+pub fn pt(figure: &str) -> String {
+    let swap = |digit| match digit {
+        ',' => '.',
+        '.' => ',',
+        other => other,
+    };
+    figure.chars().map(swap).collect()
+}
+
+/// Reduced from a live read of a real wallet on Base: ether and USDC in the wallet, cbBTC that only
+/// Aave's list of reserves finds, and an Aave account with cbBTC that is no collateral, which the
+/// account's collateral minus its debt would leave out.
+pub fn base_chain() -> FakeChain {
+    let mut chain = FakeChain::new(DEPLOYMENTS[1]);
+    chain.native.insert(WALLET, dec("0.00025"));
+    chain.balances.insert((USDC, WALLET), dec("69.133113"));
+    chain.balances.insert((CBBTC, WALLET), dec("0.00012054"));
+    let prices = [(WETH, "2672.57"), (USDC, "0.99997645"), (CBBTC, "84332.51")];
+    chain
+        .prices
+        .extend(prices.map(|(asset, usd)| (asset, dec(usd))));
+    let not_collateral = AaveReserve {
+        collateral: false,
+        ..AaveReserve::new("0.12717", "0")
+    };
+    chain.lending.extend([
+        ((WALLET, WETH), AaveReserve::new("0.8386", "0")),
+        ((WALLET, USDC), AaveReserve::new("14733.86", "15221.48")),
+        ((WALLET, CBBTC), not_collateral),
+    ]);
+    chain.aave.insert(
+        WALLET,
+        AaveAccount::new("16974.73", "15221.12", Some("1.43")),
+    );
+    chain
+}
+
+/// Base with one liquidity position of [`WATCHED`], in its range.
+pub fn position_chain() -> FakeChain {
+    let mut chain = FakeChain::new(DEPLOYMENTS[1]);
+    let position = V3Position {
+        owner: WATCHED,
+        pool: POOL,
+        tick_lower: -199_560,
+        tick_upper: -195_770,
+        liquidity: 10_u128.pow(15),
+    };
+    chain.v3.insert(TOKEN_ID, position);
+    chain.ticks.insert(POOL.to_owned(), -197_404);
+    chain
+}
+
+/// The same, and a debt at a health factor of 1.43.
+pub fn indebted_chain() -> FakeChain {
+    let mut chain = position_chain();
+    chain.aave.insert(
+        WATCHED,
+        AaveAccount::new("27699.05", "15221.12", Some("1.43")),
+    );
+    chain
+}
+
+/// Chainlink's feeds with these prices.
+pub fn feeds(btc: &str, eth: &str) -> FakeFeeds {
+    FakeFeeds {
+        prices: [("BTC", dec(btc)), ("ETH", dec(eth))].into(),
+        ..FakeFeeds::default()
+    }
+}
+
+/// The feeds behind the node of Ethereum. Any other call reverts, as it would on chain.
+pub fn serve_feeds(feeds: FakeFeeds) -> Handler {
+    client(move |request| {
+        let call = body(request);
+        if call["params"][0]["to"] == MULTICALL3 {
+            return Ok(feeds.handle(request));
+        }
+        let error = json!({"code": -32000, "message": "execution reverted"});
+        Ok(Response::json(
+            200,
+            &json!({"jsonrpc": "2.0", "id": call["id"], "error": error}),
+        ))
+    })
+}
+
+/// CoinGecko's price of both coins, quoted a minute before every scenario starts.
+pub fn coingecko(btc: f64, eth: f64, quoted_at: i64) -> Value {
+    json!({"bitcoin": {"usd": btc, "last_updated_at": quoted_at},
+           "ethereum": {"usd": eth, "last_updated_at": quoted_at}})
+}
+
+pub fn bitcoin() -> Handler {
+    // A whole number, as CoinGecko writes one: the answer shows it as it came.
+    super::web::document(json!({"bitcoin": {"usd": 63210, "last_updated_at": 1_788_263_940}}))
+}
+
+/// What CoinGecko's price endpoint answered everybody in a production outage.
+pub fn coingecko_refused() -> Handler {
+    client(|request| {
+        assert_eq!(request.headers["x-cg-demo-api-key"], COINGECKO_KEY);
+        let page = "<HTML><HEAD><TITLE>ERROR: The request could not be satisfied</TITLE></HEAD><BODY>\
+                    <H1>403 ERROR</H1>Request blocked. Generated by cloudfront (CloudFront)</BODY></HTML>";
+        let mut response = Response::new(403, page);
+        response
+            .headers
+            .insert("content-type", "text/html".parse().unwrap());
+        Ok(response)
+    })
+}
+
+/// The rate of the real. It is asked for by two codes and never told an amount.
+pub fn fx() -> Handler {
+    client(|request| {
+        let asked: Vec<_> = request.url.query_pairs().into_owned().collect();
+        let codes = [("from", "USD"), ("to", "BRL")];
+        assert_eq!(
+            asked,
+            codes.map(|(name, code)| (name.to_owned(), code.to_owned()))
+        );
+        let rate = json!({"base": "USD", "date": "2026-09-01", "rates": {"BRL": 5.46}});
+        Ok(Response::json(200, &rate))
+    })
+}
+
+pub fn fails_with(status: u16) -> Handler {
+    client(move |_| Ok(Response::new(status, "")))
+}
+
+impl E2EBot {
+    /// Somebody saves a wallet, which also makes them known to the bot.
+    pub async fn save_wallet(&self, who: &Person, address: &str) {
+        let asker = Viewer {
+            person: person_ref(who.id),
+            visible_channels: Channels::new(),
+        };
+        self.process
+            .facts
+            .remember(&asker, FactKind::EthWallet, address)
+            .await
+            .unwrap();
+    }
+
+    /// The clock moves on to the next sweep of the alerts, which runs. Never a model, never the archive.
+    pub async fn sweep_alerts(&self) -> Turn {
+        let now = self.clock.advance(TimeDelta::minutes(5));
+        let runner = self.process.sweeps.alerts.as_ref().expect("alerts are on");
+        let sweep = async {
+            runner.run_due(now).await.unwrap();
+        };
+        let turn = self.turn(sweep).await;
+        turn.assert_no_reasoning();
+        turn
+    }
+
+    /// Serves `chain` as the node of Base. Change it through what this returns.
+    pub fn serve_base(&self, chain: FakeChain) -> SharedChain {
+        let chain = chain.shared();
+        self.web.script(BASE_HOST, serve_chain(&chain));
+        chain
+    }
+}

@@ -1,0 +1,4937 @@
+[
+ {
+  "features": [],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "indexing",
+   "notifications",
+   "channel_listing",
+   "schedules",
+   "alerts",
+   "feature_requests",
+   "privacy",
+   "personal_keys",
+   "accounts",
+   "voice"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "account",
+    "description": "Your CyberdyneAuth account",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Create my CyberdyneAuth account",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "link",
+      "description": "DM me a link to link my CyberdyneAuth account",
+      "type": 1,
+      "options": []
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "indexing"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "notifications"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "channel_listing"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "schedules"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "alerts"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "feature_requests"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "privacy"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "personal_keys"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "accounts"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "account",
+    "description": "Your CyberdyneAuth account",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Create my CyberdyneAuth account",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "link",
+      "description": "DM me a link to link my CyberdyneAuth account",
+      "type": 1,
+      "options": []
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "voice"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ },
+ {
+  "features": [
+   "indexing",
+   "notifications",
+   "channel_listing",
+   "schedules",
+   "alerts",
+   "feature_requests",
+   "privacy",
+   "personal_keys",
+   "voice"
+  ],
+  "global": [
+   {
+    "name": "ask",
+    "description": "Ask about what's been said",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "question",
+      "description": "What do you want to know?",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "resolve",
+    "description": "Close or dismiss something I said was asked of you",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "ask",
+      "description": "Which one — pick from your own outstanding asks",
+      "required": true,
+      "autocomplete": true
+     },
+     {
+      "type": 3,
+      "name": "outcome",
+      "description": "What actually happened to it",
+      "required": true,
+      "choices": [
+       {
+        "name": "Done",
+        "value": "done"
+       },
+       {
+        "name": "Not mine",
+        "value": "not_mine"
+       },
+       {
+        "name": "This was never a request",
+        "value": "not_a_request"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "forget",
+    "description": "Erase what I remember of our conversation",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "scope",
+      "description": "Just this conversation, or everywhere",
+      "required": true,
+      "choices": [
+       {
+        "name": "This conversation",
+        "value": "here"
+       },
+       {
+        "name": "Everywhere",
+        "value": "everywhere"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "notifications",
+    "description": "Turn direct messages about things asked of you on or off",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "setting",
+      "description": "Whether I may message you about them",
+      "required": true,
+      "choices": [
+       {
+        "name": "off",
+        "value": "off"
+       },
+       {
+        "name": "on",
+        "value": "on"
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "channels",
+    "description": "List the channels I archive that you can read",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "schedule",
+    "description": "Questions I ask for you on a schedule",
+    "type": 1,
+    "options": [
+     {
+      "name": "create",
+      "description": "Ask me something on a schedule",
+      "type": 1,
+      "options": [
+       {
+        "type": 3,
+        "name": "question",
+        "description": "What I should ask, in your own words",
+        "required": true
+       },
+       {
+        "type": 4,
+        "name": "every_hours",
+        "description": "How often, in hours (1-24)",
+        "required": true
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the questions I ask for you",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your scheduled questions",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "task",
+        "description": "The number shown by `/schedule list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "alert",
+    "description": "Your alerts (LP range and edge, health factor, BTC/ETH price)",
+    "type": 1,
+    "options": [
+     {
+      "name": "list",
+      "description": "Show your alerts",
+      "type": 1,
+      "options": []
+     },
+     {
+      "name": "delete",
+      "description": "Stop one of your alerts",
+      "type": 1,
+      "options": [
+       {
+        "type": 4,
+        "name": "alert",
+        "description": "The number shown by `/alert list`",
+        "required": true
+       }
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggest",
+    "description": "Suggest something I should do",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "text",
+      "description": "What you'd like me to be able to do",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "suggestions",
+    "description": "Show your suggestions and their status",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "privacy",
+    "description": "See what I hold about you",
+    "type": 1,
+    "options": [],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     0,
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   },
+   {
+    "name": "connect",
+    "description": "Connect your CyberWealth key (DM only)",
+    "type": 1,
+    "options": [
+     {
+      "type": 3,
+      "name": "key",
+      "description": "Your CyberWealth connected-app key (cwk_live_...)",
+      "required": true
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": true,
+    "default_member_permissions": null,
+    "contexts": [
+     1
+    ],
+    "integration_types": [
+     0
+    ]
+   }
+  ],
+  "guild": [
+   {
+    "name": "index",
+    "description": "Archive a channel so people who can read it can search it",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   },
+   {
+    "name": "unindex",
+    "description": "Stop archiving a channel and delete what was archived",
+    "type": 1,
+    "options": [
+     {
+      "type": 7,
+      "name": "channel",
+      "description": "The channel to change",
+      "required": true,
+      "channel_types": [
+       0,
+       5
+      ]
+     }
+    ],
+    "nsfw": false,
+    "dm_permission": false,
+    "default_member_permissions": null,
+    "contexts": [
+     0
+    ],
+    "integration_types": null
+   }
+  ]
+ }
+]

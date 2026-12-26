@@ -1,0 +1,4 @@
+"unit/architecture::app_layer_does_not_import_platform_libraries" = "Domain, ports and app are one crate; architecture::core_does_not_import_platform_libraries checks its dependencies."
+"unit/architecture::search_query_is_immutable" = "Python checks that the dataclass is frozen. SearchBackend::search borrows the query immutably, so the compiler refuses a rewriter that changes a shared one."
+"unit/architecture::every_module_is_importable" = "The compiler builds every declared module."
+"unit/architecture::the_postgres_store_satisfies_the_whole_store_port" = "The compiler refuses an implementation of the Store trait without all of its methods."

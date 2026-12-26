@@ -1,0 +1,6 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+
+"unit/injection_corpus::the_authorizer_has_no_parameter_for_content" = "Inspects the signature. `authorize` takes the request, the offered tools and the time, so content does not compile; `hostile_evidence_changes_no_decision` keeps the behaviour."
+"unit/memory::consulted_has_no_default" = "Leaves out a required argument, which does not compile."
+"unit/memory::recall_requires_a_viewer" = "Leaves out a required argument, which does not compile; `the_recall_is_judged_by_what_the_room_can_read` keeps what the viewer decides."
+"unit/trace_features::the_reasoning_service_no_longer_traces_by_itself" = "Inspects the names a code object uses. `a_question_the_wrappers_pass_on_is_traced_once_with_the_reasoning_feature` fails when the service traces too."

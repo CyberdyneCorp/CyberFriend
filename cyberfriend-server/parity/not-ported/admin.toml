@@ -1,0 +1,10 @@
+# The console's HTTP API and its process. See ../tests.py.
+# These ask the running application, over a database, what Python asked of the assembled objects.
+"unit/admin_api_wiring::the_service_is_built_from_the_postgres_adapters" = "Ported under integration/admin_api_wiring.rs: the ports are trait objects, so each is told apart by a row that only the database holds."
+"unit/admin_api_wiring::the_opt_out_service_covers_documents" = "Ported under integration/admin_api_wiring.rs, where an opt-out removes a real document."
+"unit/admin_api_wiring::the_opt_out_service_withdraws_traces" = "Ported under integration/admin_api_wiring.rs, where an opt-out marks a real trace for deletion."
+"unit/admin_api_wiring::the_console_authenticates_with_the_postgres_operator_tokens" = "Ported under integration/admin_api_wiring.rs, where revoking the row refuses the token."
+"unit/admin_api_wiring::configuring_sign_in_makes_every_token_operator_only" = "Ported under integration/admin_api_wiring.rs: Python patched the token lookup, and here a real token is looked up."
+"unit/admin_api_wiring::unsetting_only_the_issuer_is_the_break_glass_rollback" = "Ported under integration/admin_api_wiring.rs: Python patched the token lookup, and here a real token is looked up."
+"unit/admin_api_wiring::without_an_issuer_a_token_stays_admin" = "Ported under integration/admin_api_wiring.rs: Python patched the token lookup, and here a real token is looked up."
+"unit/admin_api_wiring::sign_in_is_wired_to_postgres_and_the_injected_transport" = "Ported under integration/admin_api_wiring.rs: the whole round trip over the real tables, for both shapes of issuer."

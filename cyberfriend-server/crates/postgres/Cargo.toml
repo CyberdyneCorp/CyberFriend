@@ -1,0 +1,37 @@
+[package]
+name = "cyberfriend-postgres"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes-gcm.workspace = true
+anyhow.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+cyberfriend-core.workspace = true
+hex.workspace = true
+indexmap.workspace = true
+rand.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+cyberfriend-core = { workspace = true, features = ["testing"] }
+proc-macro2 = "1"
+regex.workspace = true
+syn = { version = "2", features = ["full", "visit"] }
+
+[lints]
+workspace = true

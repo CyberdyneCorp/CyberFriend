@@ -1,0 +1,74 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/postgres", "crates/adapters", "crates/server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+
+[workspace.dependencies]
+cyberfriend-core = { path = "crates/core" }
+cyberfriend-postgres = { path = "crates/postgres" }
+cyberfriend-adapters = { path = "crates/adapters" }
+aes-gcm = "0.10"
+anyhow = "1"
+async-trait = "0.1"
+base64 = "0.22"
+caseless = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+chrono-tz = "0.10"
+fancy-regex = "0.16"
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+hex = "0.4"
+hmac = "0.12"
+indexmap = { version = "2", features = ["serde"] }
+num-bigint = "0.4"
+rand = "0.8"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "form", "stream", "multipart"] }
+rust_decimal = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+sqlx = { version = "0.9.1", default-features = false, features = ["chrono", "json", "macros", "migrate", "postgres", "runtime-tokio", "rust_decimal", "tls-rustls-aws-lc-rs", "uuid"] }
+subtle = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+unicode-normalization = "0.1"
+url = "2"
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cognitive_complexity = "warn"
+unwrap_used = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies are never stepped through; without this, rebuilds and links are much slower.
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"
+
+# The tests that replay Python's answers run thousands of patterns over thousands of texts.
+[profile.dev.package.regex-automata]
+opt-level = 3
+[profile.dev.package.regex-syntax]
+opt-level = 3
+[profile.dev.package.fancy-regex]
+opt-level = 3
+[profile.dev.package.aho-corasick]
+opt-level = 3
+[profile.dev.package.memchr]
+opt-level = 3

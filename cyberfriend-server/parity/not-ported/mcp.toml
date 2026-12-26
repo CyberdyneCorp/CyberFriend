@@ -1,0 +1,3 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+"unit/token_migration::the_migration_is_chained_where_it_says_it_is" = "Tests the chain of Alembic revisions. The Rust release starts at revision 0037 with one schema file."
+"unit/token_migration::the_migration_and_the_runtime_creator_agree" = "There is no runtime creator: the schema is the only description of mcp_token, and no_service_creates_its_own_token_schema keeps it so."

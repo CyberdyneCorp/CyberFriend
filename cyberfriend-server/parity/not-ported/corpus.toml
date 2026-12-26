@@ -1,0 +1,4 @@
+"integration/erasure::the_upgrade_scrubs_confirmed_traces" = "Tests the data fix inside Alembic migration 0032. The Rust release starts at revision 0037, where it has already run."
+"integration/erasure::downgrading_restores_the_previous_purge_and_guards" = "Tests an Alembic downgrade. The Rust release starts at revision 0037 and has no downgrades."
+"integration/trace_withdrawal_by_asker::upgrading_queues_a_search_for_earlier_opt_outs" = "Tests the data fix inside an Alembic migration. The Rust release starts at revision 0037, where it has already run."
+"integration/trace_withdrawal_by_asker::downgrading_drops_the_asker_column_and_queue" = "Tests an Alembic downgrade. The Rust release starts at revision 0037 and has no downgrades."

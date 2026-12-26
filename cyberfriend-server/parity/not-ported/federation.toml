@@ -1,0 +1,7 @@
+# Python tests without a Rust counterpart, and why. One file per area. See ../tests.py.
+"unit/authorization::a_permit_is_frozen" = "a `compile_fail` doctest on `ToolPermit`: a permit is only reached by shared reference"
+"unit/authorization::invocation_request_requires_its_provenance" = "a `compile_fail` doctest on `InvocationRequest::new`, which has no default origin"
+"unit/authorization_audit::append_is_the_only_method_that_takes_a_write" = "the trait has three methods and only `append` takes a request; `the_trail_exposes_no_way_to_edit_or_delete` lists them"
+"unit/authorization_audit::entries_are_returned_as_an_immutable_snapshot" = "`entries` returns an owned `Vec`, so changing it cannot change the trail"
+"unit/egress::an_authorized_query_cannot_be_built_by_hand" = "a `compile_fail` doctest on `AuthorizedQuery`, whose fields are private"
+"unit/egress_soundness::an_authorized_query_cannot_be_constructed_directly" = "a `compile_fail` doctest on `AuthorizedQuery`, whose fields are private"
