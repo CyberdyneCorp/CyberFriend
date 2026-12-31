@@ -237,16 +237,26 @@ Read [compatibility.md](compatibility.md) first.
 
 1. Stop the Python `ingest` and `bot`. A Python ingest does not take the lock
    that keeps two Rust ones apart, so both would run.
-2. Deploy with both compose files:
+2. Deploy the Rust services. Outside Coolify, use both compose files:
    `docker compose -f docker-compose.yml -f docker-compose.rust.yml up -d --build`.
-   The application above names a single compose file, so Coolify needs this as
-   custom build and start commands, or one merged file. This has not been tried
-   on Coolify yet; settle it in the rehearsal.
+   Coolify deploys one compose file, so point the application at
+   `docker-compose.rust-merged.yml` instead (Configuration → General → Docker
+   Compose Location, or `docker_compose_location` in the API) and deploy. That
+   file is `docker-compose.yml` with the overlay applied: only each service's
+   build, command and health check differ, so the environment, ports and
+   domains carry over. `just compose-rust-check`, which CI runs, fails when it
+   drifts from the two source files.
 3. Verify as in section 5.
+
+On a copy of the production database, `cyberfriend migrate` adopts the Python
+schema at `0037` and adds only its own `_sqlx_migrations` table; running it
+again changes nothing, and the Python release still migrates the database
+afterwards.
 
 ### Going back
 
-Stop the Rust services and deploy `docker-compose.yml` alone. The schema only
+Stop the Rust services and deploy `docker-compose.yml` alone; on Coolify, set
+the Docker Compose Location back to `/docker-compose.yml` and deploy. The schema only
 gains things the Python release ignores, so the database needs no change.
 The Python release's reconciliation can delete messages that still exist; see
 [compatibility.md](compatibility.md#obligations-and-ingest).
