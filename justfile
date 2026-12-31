@@ -171,6 +171,11 @@ compose-up:
 compose-down:
     docker compose down
 
+# Fail when docker-compose.rust-merged.yml, the file Coolify deploys for the Rust
+# server, no longer equals docker-compose.yml with docker-compose.rust.yml applied.
+compose-rust-check:
+    python3 scripts/check_rust_compose.py
+
 # --- operator ------------------------------------------------------------
 
 # One credential per person: the name is what their changes are attributed to.

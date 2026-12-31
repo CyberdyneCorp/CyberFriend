@@ -159,6 +159,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -f cyberfriend-server/Dockerfile -t cyberfriend-server:ci .
       - run: docker run --rm cyberfriend-server:ci --version
+      # Coolify deploys the Rust server from one merged compose file; it must equal the overlay.
+      - run: python3 scripts/check_rust_compose.py
 
   # The operator console: lint (with the cognitive-complexity limit), its tests
   # -- the layer rule and the browser-storage guard that keeps the admin token

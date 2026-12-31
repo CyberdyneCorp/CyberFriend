@@ -1,0 +1,374 @@
+# Generated from docker-compose.yml with docker-compose.rust.yml applied, for hosts such as Coolify
+# that deploy a single compose file. Only each service's build, command and health check differ.
+# Keep it in step with both; scripts/check_rust_compose.py (run in CI) fails when they drift.
+
+# Coolify `dockercompose` build pack.
+#
+# Four services share one image:
+#   ingest - Discord gateway client plus background workers. No domain.
+#   bot    - answers questions in Discord. No domain.
+#   mcp    - HTTP retrieval interface. Published.
+#   admin  - the operator console: API plus its static interface. Published,
+#            on its own domain, and holding database credentials ONLY.
+#
+# The database is NOT defined here: production uses a Coolify-managed
+# "PostgreSQL with pgvector" resource so that scheduled backups apply.
+services:
+  # Runs once per deploy and exits. Everything else waits on it, so the
+  # schema exists before anything queries it. Only this service migrates:
+  # four long-running containers racing the same DDL on every deploy is a
+  # real race, not a theoretical one -- alembic takes no lock of its own.
+  migrate:
+    build:
+      context: .
+      dockerfile: cyberfriend-server/Dockerfile
+    command: ["migrate"]
+    restart: "no"
+    environment:
+      # Only the database. A migration needs no Discord token and no model
+      # key; passing them would let their absence fail the deploy.
+      - DATABASE_URL=${DATABASE_URL}
+
+  ingest:
+    build:
+      context: .
+      dockerfile: cyberfriend-server/Dockerfile
+    command: ["ingest"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # Exactly one. Two containers sharing a bot token both identify to the
+    # Discord gateway and ingest every message twice. Discord does not error;
+    # the corpus silently doubles.
+    deploy:
+      replicas: 1
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - INDEXED_CHANNEL_IDS=${INDEXED_CHANNEL_IDS}
+      - DATABASE_URL=${DATABASE_URL}
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL}
+      - EMBEDDING_DIMENSIONS=${EMBEDDING_DIMENSIONS}
+      - EXTRACTION_MODEL=${EXTRACTION_MODEL}
+      - ASK_EXTRACTION_ENABLED=${ASK_EXTRACTION_ENABLED}
+      - ASK_MIN_CONFIDENCE=${ASK_MIN_CONFIDENCE}
+      - ASK_STALE_AFTER_DAYS=${ASK_STALE_AFTER_DAYS}
+      - ASK_EXTRACTION_WINDOW_MESSAGES=${ASK_EXTRACTION_WINDOW_MESSAGES}
+      - WINDOW_MAX_MESSAGES=${WINDOW_MAX_MESSAGES}
+      - WINDOW_MAX_TOKENS=${WINDOW_MAX_TOKENS}
+      - WINDOW_GAP_SECONDS=${WINDOW_GAP_SECONDS}
+      # Voice notes and images posted in indexed channels are recorded as
+      # pending rows -- metadata only, nothing downloaded -- for messages
+      # created from MEDIA_ENABLED_AT (minus MEDIA_BACKFILL_DAYS). Unset, none.
+      - MEDIA_ENABLED_AT=${MEDIA_ENABLED_AT}
+      - MEDIA_BACKFILL_DAYS=${MEDIA_BACKFILL_DAYS}
+      # How long what people asked the assistant is kept. This process runs
+      # the sweep that deletes it; the bot only reads and writes it.
+      - MEMORY_RETENTION_DAYS=${MEMORY_RETENTION_DAYS}
+      # Notifications. This process only queues them -- extraction runs
+      # here, Discord does not -- so it is given the switch and the two
+      # bounds that decide what may ever enter the queue. NOTIFICATION_MAX_AGE_HOURS
+      # is the one that matters on a first deploy: the backlog pass reads a
+      # year of imported history, and without a floor on how old an
+      # obligation may be, the first sweep would message everybody about
+      # everything they were ever asked.
+      - NOTIFICATIONS_ENABLED=${NOTIFICATIONS_ENABLED}
+      - NOTIFICATION_MAX_AGE_HOURS=${NOTIFICATION_MAX_AGE_HOURS}
+      - NOTIFICATION_EXPIRE_HOURS=${NOTIFICATION_EXPIRE_HOURS}
+      - TRACING_ENABLED=${TRACING_ENABLED}
+      - LANGFUSE_HOST=${LANGFUSE_HOST}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+      # The Langfuse environment exported to and the only one searched on opt-out.
+      - LANGFUSE_ENVIRONMENT=${LANGFUSE_ENVIRONMENT}
+      - TRACING_TIMEOUT_SECONDS=${TRACING_TIMEOUT_SECONDS}
+      # Days an exported trace is kept before ingest deletes it (default 90).
+      - TRACE_RETENTION_DAYS=${TRACE_RETENTION_DAYS:-90}
+      - HEALTH_PORT=8080
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8080/ready"]
+      # /ready, not /health: liveness is deliberately dependency-free, so a
+      # process that serves HTTP while failing to reach Discord reported 200
+      # for as long as it stayed up -- which is precisely how a crash-looping
+      # bot went an hour looking healthy. Readiness reflects the gateway.
+      #
+      # Five retries over a 90s grace tolerates a reconnect without thrashing,
+      # and still marks a service that never connects as unhealthy in ~4
+      # minutes rather than never.
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  bot:
+    build:
+      context: .
+      dockerfile: cyberfriend-server/Dockerfile
+    command: ["bot"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # One replica. A second would answer every question twice.
+    deploy:
+      replicas: 1
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - INDEXED_CHANNEL_IDS=${INDEXED_CHANNEL_IDS}
+      - DATABASE_URL=${DATABASE_URL}
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL}
+      - EMBEDDING_DIMENSIONS=${EMBEDDING_DIMENSIONS}
+      - CHAT_MODEL=${CHAT_MODEL}
+      - EXTRACTION_MODEL=${EXTRACTION_MODEL}
+      - CHAT_MODEL_CAPABILITIES=${CHAT_MODEL_CAPABILITIES}
+      - FEDERATION_SERVERS=${FEDERATION_SERVERS}
+      - FEDERATION_TOOL_ALLOWLIST=${FEDERATION_TOOL_ALLOWLIST}
+      # Who may spend a `:enable-mutation` tool, as server=platform:user_id.
+      # Without it an enabled mutating tool is refused at startup: the two
+      # halves of a grant to change something are declared separately on
+      # purpose, and half a grant is a configuration error, not a default.
+      - FEDERATION_CREDENTIAL_HOLDERS=${FEDERATION_CREDENTIAL_HOLDERS}
+      - FEDERATION_MAX_TOOLS_PER_RUN=${FEDERATION_MAX_TOOLS_PER_RUN}
+      # CyberWealth's CyberdyneAuth service principal. The names carry the
+      # server, so each credentialled server needs its own five lines here;
+      # blank means no credential. Only the bot builds federation.
+      - FEDERATION_AUTH_CYBERWEALTH_ISSUER=${FEDERATION_AUTH_CYBERWEALTH_ISSUER}
+      - FEDERATION_AUTH_CYBERWEALTH_CLIENT_ID=${FEDERATION_AUTH_CYBERWEALTH_CLIENT_ID}
+      - FEDERATION_AUTH_CYBERWEALTH_CLIENT_SECRET=${FEDERATION_AUTH_CYBERWEALTH_CLIENT_SECRET}
+      - FEDERATION_AUTH_CYBERWEALTH_AUDIENCE=${FEDERATION_AUTH_CYBERWEALTH_AUDIENCE}
+      - FEDERATION_AUTH_CYBERWEALTH_SCOPE=${FEDERATION_AUTH_CYBERWEALTH_SCOPE}
+      # Seals people's own CyberWealth connected-app keys at rest (32 bytes,
+      # base64: openssl rand -base64 32). Unset, a key sent in a DM is refused
+      # and never stored. Changing it makes every stored key unreadable.
+      - PERSONAL_SECRETS_KEY=${PERSONAL_SECRETS_KEY}
+      - WEB_TOOLS_ENABLED=${WEB_TOOLS_ENABLED}
+      - SERPAPI_KEY=${SERPAPI_KEY}
+      - WEB_MAX_CALLS_PER_RUN=${WEB_MAX_CALLS_PER_RUN}
+      - WEB_TIMEOUT_SECONDS=${WEB_TIMEOUT_SECONDS}
+      # Market data: BTC/ETH, currency conversion, and the S&P 500 when
+      # SERPAPI_KEY is set. Off unless enabled; lookups are held to closed
+      # vocabularies by the egress guard, never to free text.
+      - MARKET_TOOLS_ENABLED=${MARKET_TOOLS_ENABLED}
+      # Optional CoinGecko Demo-plan key for BTC/ETH (sent as a header, never
+      # logged). Blank: prices come from the Chainlink feeds on mainnet through
+      # INFURA_KEY, since CoinGecko's keyless endpoint refuses every caller.
+      # Also used by price alerts and ether in wallet answers.
+      - COINGECKO_API_KEY=${COINGECKO_API_KEY}
+      - MARKET_MAX_CALLS_PER_RUN=${MARKET_MAX_CALLS_PER_RUN}
+      - MARKET_TIMEOUT_SECONDS=${MARKET_TIMEOUT_SECONDS}
+      - WALLET_TOOLS_ENABLED=${WALLET_TOOLS_ENABLED}
+      - INFURA_KEY=${INFURA_KEY}
+      - WALLET_MAX_CALLS_PER_RUN=${WALLET_MAX_CALLS_PER_RUN}
+      - WALLET_TIMEOUT_SECONDS=${WALLET_TIMEOUT_SECONDS}
+      - POSITIONS_TIMEOUT_SECONDS=${POSITIONS_TIMEOUT_SECONDS:-25}
+      - SCHEDULED_TASKS_ENABLED=${SCHEDULED_TASKS_ENABLED}
+      - SCHEDULED_TASKS_PER_PERSON=${SCHEDULED_TASKS_PER_PERSON}
+      - SCHEDULED_SWEEP_SECONDS=${SCHEDULED_SWEEP_SECONDS}
+      # Position alerts: range and health-factor watches, read from the chain
+      # with INFURA_KEY and sent as direct messages. Off unless enabled.
+      - ALERTS_ENABLED=${ALERTS_ENABLED:-false}
+      - ALERT_SWEEP_SECONDS=${ALERT_SWEEP_SECONDS:-300}
+      # Voice questions: a voice message sent to the bot in a DM is transcribed
+      # at MEDIA_BASE_URL and answered as typed text. Off unless enabled, and
+      # refused at boot without MEDIA_API_KEY. The caps are hard monthly limits.
+      - VOICE_QUESTIONS_ENABLED=${VOICE_QUESTIONS_ENABLED:-false}
+      - VOICE_MAX_SECONDS=${VOICE_MAX_SECONDS:-120}
+      - VOICE_MAX_BYTES=${VOICE_MAX_BYTES:-10000000}
+      - VOICE_PERSON_MONTHLY_MINUTES=${VOICE_PERSON_MONTHLY_MINUTES:-60}
+      - MEDIA_AUDIO_MONTHLY_MINUTES=${MEDIA_AUDIO_MONTHLY_MINUTES:-1500}
+      - MEDIA_BASE_URL=${MEDIA_BASE_URL}
+      - MEDIA_API_KEY=${MEDIA_API_KEY}
+      - MEDIA_AUDIO_MODEL=${MEDIA_AUDIO_MODEL:-gpt-transcribe}
+      - MEDIA_TIMEOUT_SECONDS=${MEDIA_TIMEOUT_SECONDS:-30}
+      # The calendar "ontem" and "semana passada" are read in. Defaulted here
+      # rather than left blank: the team is in Brazil, and a day cut at UTC
+      # midnight is the wrong day for three hours of every evening.
+      - ANSWER_TIMEZONE=${ANSWER_TIMEZONE:-America/Sao_Paulo}
+      # How close a stored decision must be to the question's topic to be listed.
+      - DECISION_MIN_SIMILARITY=${DECISION_MIN_SIMILARITY:-0.4}
+      - TRACING_ENABLED=${TRACING_ENABLED}
+      - LANGFUSE_HOST=${LANGFUSE_HOST}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+      # The Langfuse environment exported to and the only one searched on opt-out.
+      - LANGFUSE_ENVIRONMENT=${LANGFUSE_ENVIRONMENT}
+      - TRACING_TIMEOUT_SECONDS=${TRACING_TIMEOUT_SECONDS}
+      # Conversation memory: turns kept verbatim, and the size past which older
+      # turns are summarised on EXTRACTION_MODEL in the background.
+      - MEMORY_RECENT_TURNS=${MEMORY_RECENT_TURNS}
+      - MEMORY_SUMMARISE_AFTER_TURNS=${MEMORY_SUMMARISE_AFTER_TURNS}
+      # What `/privacy` states. Enforced elsewhere -- the first two by ingest's
+      # sweeps, backups by the platform -- but stated here, so each must match
+      # what is enforced. BACKUP_RETENTION_DAYS unset says no backups are kept.
+      - MEMORY_RETENTION_DAYS=${MEMORY_RETENTION_DAYS}
+      - TRACE_RETENTION_DAYS=${TRACE_RETENTION_DAYS:-90}
+      - BACKUP_RETENTION_DAYS=${BACKUP_RETENTION_DAYS}
+      # `/account` (docs/operations.md, "CyberdyneAuth accounts"). Off unless
+      # enabled; on, it needs the HMAC key for stored email references and the
+      # console URL the sign-in link points at.
+      - ACCOUNT_PROVISIONING_ENABLED=${ACCOUNT_PROVISIONING_ENABLED:-false}
+      - PROVISIONING_EMAIL_KEY=${PROVISIONING_EMAIL_KEY:-}
+      - ADMIN_PUBLIC_URL=${ADMIN_PUBLIC_URL:-}
+      # The provisioning client (client_credentials, scope users:provision
+      # only; not the console's sign-in client). Unset, no request can reach
+      # CyberdyneAuth and `/account` stays hidden.
+      - ACCOUNT_PROVISIONING_ISSUER=${ACCOUNT_PROVISIONING_ISSUER:-}
+      - ACCOUNT_PROVISIONING_CLIENT_ID=${ACCOUNT_PROVISIONING_CLIENT_ID:-}
+      - ACCOUNT_PROVISIONING_CLIENT_SECRET=${ACCOUNT_PROVISIONING_CLIENT_SECRET:-}
+      # Notifications. This process drains the queue, so it is given the
+      # switch and the two bounds that decide how often somebody may be
+      # messaged: the batching window makes several obligations one message,
+      # and the interval is the rate limit. Set here and nowhere else, an
+      # operator's chosen rate would never reach the process that applies it.
+      - NOTIFICATIONS_ENABLED=${NOTIFICATIONS_ENABLED}
+      - NOTIFICATION_BATCH_WINDOW_SECONDS=${NOTIFICATION_BATCH_WINDOW_SECONDS}
+      - NOTIFICATION_MIN_INTERVAL_SECONDS=${NOTIFICATION_MIN_INTERVAL_SECONDS}
+      - NOTIFICATION_MAX_ITEMS=${NOTIFICATION_MAX_ITEMS}
+      - HEALTH_PORT=8082
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8082/ready"]
+      # /ready, not /health: liveness is deliberately dependency-free, so a
+      # process that serves HTTP while failing to reach Discord reported 200
+      # for as long as it stayed up -- which is precisely how a crash-looping
+      # bot went an hour looking healthy. Readiness reflects the gateway.
+      #
+      # Five retries over a 90s grace tolerates a reconnect without thrashing,
+      # and still marks a service that never connects as unhealthy in ~4
+      # minutes rather than never.
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: cyberfriend-server/Dockerfile
+    command: ["mcp"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      # The environment baseline for indexing scope. Stored scope wins once
+      # the console has written one; without this, a deployment that never
+      # used the console served nothing here while the bot answered.
+      - INDEXED_CHANNEL_IDS=${INDEXED_CHANNEL_IDS}
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL}
+      - EMBEDDING_DIMENSIONS=${EMBEDDING_DIMENSIONS}
+      - CHAT_MODEL=${CHAT_MODEL}
+      - MCP_PORT=8081
+      - SERVICE_FQDN_MCP_8081
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8081/ready"]
+      # Same tolerance as the other gateway holders: readiness dips during a
+      # normal reconnect, and restarting on the first dip turns a Discord
+      # blip into a restart loop.
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  # The operator console. Note what is absent from its environment: no
+  # DISCORD_TOKEN, no LLM_API_KEY, no SERPAPI_KEY, no platform credential of
+  # any kind. It changes configuration in the database, which is why stored
+  # configuration exists at all -- a console that could redeploy would need
+  # platform access, which is far more authority than the job requires, and a
+  # console holding the bot token could impersonate the bot everywhere it is
+  # installed.
+  #
+  # The editable settings ARE passed, although this service never acts on
+  # them. They are its environment baseline: the console shows whether a value
+  # came from the database, the environment or a default, and a container that
+  # cannot see the environment would report every unedited setting as
+  # "default" on the one screen built to explain where values come from.
+  # Coolify also only accepts variables a compose file declares, so a setting
+  # missing here is one an operator sets and silently does not get.
+  admin:
+    build:
+      context: .
+      dockerfile: cyberfriend-server/Dockerfile
+    command: ["admin"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # One replica. Nothing breaks with two -- it holds no gateway connection
+    # and no queue -- but two operators editing one list through two replicas
+    # is a read-modify-write race on a setting, and the losing edit is silent.
+    deploy:
+      replicas: 1
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - INDEXED_CHANNEL_IDS=${INDEXED_CHANNEL_IDS}
+      - FEDERATION_SERVERS=${FEDERATION_SERVERS}
+      - FEDERATION_TOOL_ALLOWLIST=${FEDERATION_TOOL_ALLOWLIST}
+      - FEDERATION_CREDENTIAL_HOLDERS=${FEDERATION_CREDENTIAL_HOLDERS}
+      - FEDERATION_MAX_TOOLS_PER_RUN=${FEDERATION_MAX_TOOLS_PER_RUN}
+      - WEB_TOOLS_ENABLED=${WEB_TOOLS_ENABLED}
+      - WEB_MAX_CALLS_PER_RUN=${WEB_MAX_CALLS_PER_RUN}
+      - WEB_TIMEOUT_SECONDS=${WEB_TIMEOUT_SECONDS}
+      - ASK_EXTRACTION_ENABLED=${ASK_EXTRACTION_ENABLED}
+      - ASK_MIN_CONFIDENCE=${ASK_MIN_CONFIDENCE}
+      - ASK_STALE_AFTER_DAYS=${ASK_STALE_AFTER_DAYS}
+      - ASK_EXTRACTION_WINDOW_MESSAGES=${ASK_EXTRACTION_WINDOW_MESSAGES}
+      - WINDOW_MAX_MESSAGES=${WINDOW_MAX_MESSAGES}
+      - WINDOW_MAX_TOKENS=${WINDOW_MAX_TOKENS}
+      - WINDOW_GAP_SECONDS=${WINDOW_GAP_SECONDS}
+      - ADMIN_PORT=8083
+      # Where the image puts the built interface. Absent, the API still serves
+      # and the root page says the bundle is missing -- a deploy that forgot to
+      # build it reads as that rather than as a broken API.
+      - ADMIN_CONSOLE_DIR=/app/console
+      # CyberdyneAuth sign-in (docs/admin-console.md). All five or none: a
+      # partial set refuses to start. Unset, `cfa_` tokens are admin as before;
+      # set, people sign in with CyberdyneAuth and tokens are operator only.
+      - ADMIN_OIDC_ISSUER=${ADMIN_OIDC_ISSUER:-}
+      - ADMIN_OIDC_CLIENT_ID=${ADMIN_OIDC_CLIENT_ID:-}
+      - ADMIN_OIDC_CLIENT_SECRET=${ADMIN_OIDC_CLIENT_SECRET:-}
+      - ADMIN_SESSION_KEY=${ADMIN_SESSION_KEY:-}
+      - ADMIN_PUBLIC_URL=${ADMIN_PUBLIC_URL:-}
+      # Optional; unset means `openid email profile`.
+      - ADMIN_OIDC_SCOPES=${ADMIN_OIDC_SCOPES:-}
+      # The web user area (docs/admin-console.md, "The user area"): on with
+      # sign-in and the same switch and HMAC key as the bot's `/account`,
+      # which `/link` compares the signed-in email with. `/me/privacy` states
+      # retention from the same variables that enforce it elsewhere; unset
+      # BACKUP_RETENTION_DAYS says no backups are kept
+      # (TRACE_RETENTION_DAYS is set below, for the usage screen too).
+      - ACCOUNT_PROVISIONING_ENABLED=${ACCOUNT_PROVISIONING_ENABLED:-false}
+      - PROVISIONING_EMAIL_KEY=${PROVISIONING_EMAIL_KEY:-}
+      - TRACING_ENABLED=${TRACING_ENABLED:-false}
+      - MEMORY_RETENTION_DAYS=${MEMORY_RETENTION_DAYS}
+      - BACKUP_RETENTION_DAYS=${BACKUP_RETENTION_DAYS}
+      # The usage view reads Langfuse live (docs/admin-console.md, "Usage").
+      # The host is also read at startup to warn when Langfuse is not on v3.
+      # The key pair is project-wide and is used server-side only; without it
+      # the usage view says usage is unavailable.
+      - LANGFUSE_HOST=${LANGFUSE_HOST:-}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
+      - LANGFUSE_ENVIRONMENT=${LANGFUSE_ENVIRONMENT:-production}
+      # The usage screen states how long traces are kept; the same period the
+      # ingest sweep enforces and /privacy states.
+      - TRACE_RETENTION_DAYS=${TRACE_RETENTION_DAYS:-90}
+      # Its own domain. Separate from the MCP one so the console can be closed
+      # to the internet without taking retrieval with it.
+      - SERVICE_FQDN_ADMIN_8083
+    healthcheck:
+      test: ["CMD", "cyberfriend", "probe", "http://localhost:8083/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
